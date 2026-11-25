@@ -2,18 +2,28 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [visible, setVisible] = useState(false);
 
-  // Scroll to top on route change
+  // Smooth scroll to anchor if hash is present, otherwise scroll to top
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      setTimeout(() => {
+        const id = hash.replace("#", "");
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 120);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   // Floating button visibility
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 100) {
+      if (window.scrollY > 200) {
         setVisible(true);
       } else {
         setVisible(false);
@@ -40,12 +50,13 @@ export default function ScrollToTop() {
         height: "50px",
         zIndex: 9999,
         border: "none",
+        backgroundColor: "#155D27",
         cursor: "pointer"
       }}
       onClick={scrollToTop}
       aria-label="Scroll to top"
     >
-      <iconify-icon icon="lucide:arrow-up" className="fs-6 text-dark"></iconify-icon>
+      <iconify-icon icon="lucide:arrow-up" className="fs-6 text-white"></iconify-icon>
     </button>
   );
 }

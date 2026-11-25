@@ -1,79 +1,86 @@
 /* ==========================================================================
-   PADIC-AFRICA PREMIUM DESIGN SYSTEM
-   Nature & Conservation Editorial Theme
-   Typography: Playfair Display (Serif Headings) + Plus Jakarta Sans (Body)
-   Palette: Deep Forest Green (#155D27), Midnight Forest (#0A1C12), Amber Gold (#D97706)
+   PADIC-AFRICA CONSERVATION DESIGN SYSTEM
+   Authentic NGO & Conservation Field Architecture
+   Typography: Roboto (Google Fonts) across all Headings, Body & UI Elements
+   Palette: Forest Green (#155D27), Deep Canopy (#0A1C12), Warm Amber (#EB6100)
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
-  /* Core Nature Palette */
-  --padic-forest-deep: #0B2816;
-  --padic-forest: #155D27;
-  --padic-forest-light: #1E7E38;
-  --padic-emerald: #22C55E;
-  --padic-amber: #D97706;
-  --padic-amber-light: #FEF3C7;
-  --padic-midnight: #0A1C12;
-  --padic-charcoal: #1F2E24;
-  --padic-cream: #FAFAF6;
-  --padic-cream-alt: #F2F6F3;
-  --padic-card-border: rgba(21, 93, 39, 0.09);
+  /* WCN (Wildlife Conservation Network) Modern Conservation Palette */
+  --color-black: #03061b;
+  --color-dark-green: #162521;
+  --color-green: #3b6d61;
+  --color-dark-orange: #f18244;
+  --color-orange: #f49c55;
+  --color-light-gray: #f2f2f4;
+  --color-medium-gray: #c0c1c6;
+  --color-dark-gray: #81818d;
+  --color-white: #ffffff;
+  --color-blue: #9dd9fd;
+
+  /* PADIC Conservation Tokens */
+  --padic-forest-deep: #162521;
+  --padic-forest: #3b6d61;
+  --padic-forest-light: #4d887a;
+  --padic-emerald: #22c55e;
+  --padic-amber: #f18244;
+  --padic-amber-light: #fff7ed;
+  --padic-midnight: #03061b;
+  --padic-charcoal: #1e293b;
+  --padic-cream: #ffffff;
+  --padic-cream-alt: #f8f9fa;
+  --padic-card-border: #e2e8f0;
 
   /* Bootstrap Variable Overrides */
-  --bs-font-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --bs-body-font-family: var(--bs-font-sans-serif);
-  --bs-body-font-size: 1.025rem;
-  --bs-body-line-height: 1.68;
-  --bs-body-color: #2D3A31;
-  --bs-body-bg: var(--padic-cream);
+  --bs-font-sans-serif: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --bs-body-font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.65;
+  --bs-body-color: #2D3748;
+  --bs-body-bg: #FFFFFF;
 
-  --bs-primary: #155D27 !important;
-  --bs-primary-rgb: 21, 93, 39 !important;
-  --bs-dark: #0A1C12 !important;
-  --bs-dark-rgb: 10, 28, 18 !important;
-  --bs-light: #F2F6F3 !important;
-  --bs-light-rgb: 242, 246, 243 !important;
-  --bs-secondary: #4A5D52 !important;
-  --bs-border-radius-lg: 1.25rem;
-  --bs-border-radius-xl: 1.75rem;
+  --bs-primary: #3b6d61 !important;
+  --bs-primary-rgb: 59, 109, 97 !important;
+  --bs-dark: #162521 !important;
+  --bs-dark-rgb: 22, 37, 33 !important;
+  --bs-light: #f8f9fa !important;
+  --bs-light-rgb: 248, 249, 250 !important;
+  --bs-secondary: #81818d !important;
+  --bs-border-radius-lg: 0.5rem;
+  --bs-border-radius-xl: 0.75rem;
 }
 
 /* Global Selection */
 ::selection {
-  background-color: var(--padic-forest);
+  background-color: #EB6100;
   color: #FFFFFF;
 }
 
 /* ==========================================================================
-   1. TYPOGRAPHY & FONT ENHANCEMENTS
+   1. TYPOGRAPHY & FONT ENHANCEMENTS - ALL ROBOTO
    ========================================================================== */
 
-body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #2D3A31;
-  background-color: var(--padic-cream);
+html, body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+  color: #2D3748;
+  background-color: #FFFFFF;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.68;
+  line-height: 1.65;
 }
 
-/* Editorial Serif Headings */
-h1, h2, h3, h4,
+/* Headings - Clean, Human, Editorial Roboto */
+h1, h2, h3, h4, h5, h6,
 .font-serif,
+.font-sans,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  color: #0B2816;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+  color: #072011;
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.22;
-}
-
-/* Sans-serif Subheadings and UI Titles */
-h5, h6,
-.font-sans {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.01em;
-  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* Responsive Fluid Display Sizes */
@@ -97,6 +104,14 @@ h5, h6,
 
 .display-6 {
   font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+}
+
+.fs-8 {
+  font-size: 0.8125rem !important;
+}
+
+.fs-9 {
+  font-size: 0.72rem !important;
 }
 
 /* Paragraphs & Lead Text */
@@ -167,13 +182,13 @@ p {
 
 /* Kicker Badges */
 .badge.text-bg-dark {
-  background-color: #0A1C12 !important;
-  color: #E8F5E9 !important;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #072011 !important;
+  color: #FFFFFF !important;
+  font-family: 'Roboto', sans-serif;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 0.5rem 1rem;
-  border-radius: 50rem;
+  letter-spacing: 1px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
   font-size: 0.72rem;
 }
 
@@ -182,10 +197,10 @@ p {
    ========================================================================== */
 
 .btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
   letter-spacing: 0.01em;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s ease;
 }
 
 .btn-primary {
@@ -351,4 +366,249 @@ footer.footer a.text-white-50:hover {
   color: #6EE7B7 !important;
   transform: translateX(3px);
   display: inline-block;
+}
+
+/* ==========================================================================
+   9. HIGH-END CONSERVATION NAVBAR & DROPDOWNS
+   ========================================================================== */
+
+.nav-link-custom {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1F2E24;
+  text-decoration: none;
+  padding: 0.5rem 0.2rem;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.nav-link-custom:hover {
+  color: var(--padic-forest) !important;
+}
+
+.nav-link-custom.active {
+  color: var(--padic-forest) !important;
+  font-weight: 700;
+}
+
+.nav-link-custom.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--padic-forest);
+  border-radius: 2px;
+}
+
+.dropdown-item-custom {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  text-decoration: none;
+  transition: background-color 0.18s ease-in-out;
+}
+
+.dropdown-item-custom:hover {
+  background-color: #F2F6F3;
+}
+
+.dropdown-item-custom:hover strong {
+  color: var(--padic-forest) !important;
+}
+
+.animate-dropdown {
+  animation: dropdownFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hover-white:hover {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+.hover-light:hover {
+  background-color: #F3F4F6 !important;
+  color: var(--padic-forest) !important;
+}
+
+/* ==========================================================================
+   10. RICH CONSERVATION MEGA-DROPDOWN MENUS
+   ========================================================================== */
+
+.nav-dropdown-wrapper {
+  padding-bottom: 12px;
+  margin-bottom: -12px;
+}
+
+.mega-dropdown-menu {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 45px -10px rgba(7, 32, 17, 0.18), 0 0 0 1px rgba(21, 93, 39, 0.08);
+  border: none;
+  padding: 1.25rem;
+  animation: megaDropdownSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes megaDropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.mega-menu-item .item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #EBF5EE;
+  color: #155D27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease-in-out;
+}
+
+.mega-menu-item:hover {
+  background-color: #F2F8F4;
+}
+
+.mega-menu-item:hover .item-icon {
+  background-color: #155D27;
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.mega-menu-item:hover .item-title {
+  color: #155D27 !important;
+}
+
+.mega-menu-item .item-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.2s ease-in-out;
+}
+
+.mega-menu-item:hover .item-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: #155D27;
+}
+
+.mega-spotlight-card {
+  background: linear-gradient(145deg, #072011 0%, #0F3D1F 100%);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-column: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.mega-spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   11. EXACT SMACON-STYLE CLEAN MINIMALIST NAVBAR & DROPDOWNS
+   ========================================================================== */
+
+.smacon-nav-wrapper {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.smacon-nav-link {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: #1A1A1A;
+  transition: color 0.15s ease-in-out;
+}
+
+.smacon-nav-link:hover {
+  color: #EB6100 !important;
+}
+
+.smacon-dropdown-menu {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border-top: none !important;
+}
+
+.smacon-dropdown-item {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: #262626 !important;
+}
+
+.smacon-dropdown-item:hover {
+  background-color: #F8FAFC !important;
+  color: #EB6100 !important;
+  padding-left: 28px !important;
+}
+
+@keyframes smaconFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   12. GENEROUS EDITORIAL SECTION SPACING & BREATHING ROOM
+   ========================================================================== */
+
+section.our-approach-section,
+section.welcome-section,
+section.stats-facts,
+section.featured-projects,
+section.services,
+section.why-choose-us,
+section.community-stewards,
+section.testimonials,
+section.support-tiers-section,
+section.partners,
+section.recent-news,
+section.get-in-touch {
+  padding-top: clamp(4.5rem, 7vw, 7.5rem) !important;
+  padding-bottom: clamp(4.5rem, 7vw, 7.5rem) !important;
 }

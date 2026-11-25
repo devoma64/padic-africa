@@ -1,68 +1,81 @@
 import { Link } from "react-router-dom";
-import { pricingData } from "../../data/pricingData";
+import { supportTiersData } from "../../data/supportTiersData";
 
 export default function PricingSection() {
   return (
-    <section className="pricing-section py-5 py-lg-11 py-xl-12 bg-light-gray">
+    <section className="support-tiers-section py-5 py-lg-11 bg-light" id="support-conservation">
       <div className="container">
-        <div className="d-flex flex-column gap-5 gap-xl-10">
-          <div className="row gap-7 gap-xl-0">
-            <div className="col-xl-4 col-xxl-4">
-              <div className="d-flex align-items-center gap-7 py-2">
-                <span className="round-36 flex-shrink-0 text-dark rounded-circle bg-primary hstack justify-content-center fw-medium" style={{ width: "36px", height: "36px" }}>
-                  07
-                </span>
-                <hr className="border-line flex-grow-1" />
-                <span className="badge text-bg-dark">Investment</span>
-              </div>
-            </div>
-            <div className="col-xl-8 col-xxl-7">
-              <div className="d-flex flex-column gap-3">
-                <h2 className="mb-0 display-6 fw-bold">Affordable pricing</h2>
-                <p className="fs-5 text-muted mb-0">
-                  Transparent packages engineered for early-stage ventures and enterprise teams alike.
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="text-center mb-5">
+          <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
+            Direct Conservation Giving
+          </span>
+          <h2 className="display-5 fw-bold mb-2 font-serif text-dark">
+            Ways to Support Our Conservation Work
+          </h2>
+          <p className="fs-5 text-muted mb-0" style={{ maxWidth: "750px", margin: "0 auto" }}>
+            100% of contributions directly equip indigenous Eco-Guards, establish native tree nurseries, and finance women agro-processing cooperatives across Cross River State.
+          </p>
+        </div>
 
-          <div className="row g-4 align-items-stretch">
-            {pricingData.map((plan, idx) => (
-              <div key={idx} className="col-lg-4">
-                <div className={`card h-100 p-4 p-xl-5 rounded-4 border-0 shadow-sm d-flex flex-column justify-content-between ${plan.highlighted ? "border-top border-4 border-primary bg-white" : "bg-white"}`}>
-                  <div>
-                    {plan.highlighted && (
-                      <span className="badge bg-primary text-dark mb-3 px-3 py-2 fs-7 fw-bold">
-                        Most Popular
-                      </span>
-                    )}
-                    <h4 className="fw-bold mb-2">{plan.name}</h4>
-                    <p className="text-muted fs-7 mb-4">{plan.description}</p>
-                    <div className="d-flex align-items-baseline gap-1 mb-4">
-                      <span className="display-5 fw-bold text-dark">{plan.price}</span>
-                      <span className="text-muted fs-6">{plan.period}</span>
-                    </div>
+        <div className="row g-4 align-items-stretch justify-content-center">
+          {supportTiersData.map((tier) => (
+            <div key={tier.id} className="col-lg-4">
+              <div
+                className={`card h-100 p-4 p-xl-5 rounded-4 border-0 shadow-sm d-flex flex-column justify-content-between bg-white ${
+                  tier.highlighted ? "border-top border-4 border-success shadow" : ""
+                }`}
+                style={{
+                  borderTop: tier.highlighted ? "4px solid #155D27 !important" : "1px solid #E5E7EB"
+                }}
+              >
+                <div>
+                  {tier.highlighted && (
+                    <span className="badge bg-success text-white mb-3 px-3 py-2 fs-8 fw-bold text-uppercase tracking-wider">
+                      Highest Community Impact
+                    </span>
+                  )}
+                  <h4 className="fw-bold mb-2 font-serif text-dark fs-5">{tier.name}</h4>
+                  <p className="text-muted fs-7 mb-4">{tier.impact}</p>
 
-                    <ul className="list-unstyled d-flex flex-column gap-3 mb-5">
-                      {plan.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="d-flex align-items-center gap-3 fs-6">
-                          <iconify-icon icon="lucide:check" className="text-primary fs-5"></iconify-icon>
-                          <span>{feat}</span>
+                  <div className="d-flex align-items-baseline gap-2 mb-4">
+                    <span className="display-6 fw-bold text-dark">{tier.amount}</span>
+                    <span className="text-muted fs-7">({tier.equivalent})</span>
+                  </div>
+
+                  <div className="mb-4">
+                    <span className="text-muted fs-8 text-uppercase tracking-wider fw-bold d-block mb-3">
+                      What This Contribution Powers:
+                    </span>
+                    <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                      {tier.deliverables.map((item, fIdx) => (
+                        <li key={fIdx} className="d-flex align-items-start gap-2 fs-7 text-dark">
+                          <iconify-icon
+                            icon="lucide:check-circle"
+                            className="text-success fs-6 flex-shrink-0 mt-1"
+                          ></iconify-icon>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
+                </div>
 
+                <div className="pt-3 border-top">
                   <Link
-                    to="/contact"
-                    className={`btn py-3 rounded-pill fw-bold text-center text-decoration-none ${plan.highlighted ? "btn-primary text-dark" : "btn-dark text-white"}`}
+                    to="/donate"
+                    className={`btn w-100 py-3 rounded-pill fw-bold text-center text-decoration-none shadow-sm ${
+                      tier.highlighted
+                        ? "btn-primary text-white"
+                        : "btn-outline-dark"
+                    }`}
+                    style={tier.highlighted ? { backgroundColor: "#155D27", borderColor: "#155D27" } : {}}
                   >
-                    {plan.buttonText}
+                    {tier.cta}
                   </Link>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

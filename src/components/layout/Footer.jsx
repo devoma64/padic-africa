@@ -1,100 +1,314 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (email) {
+      setSubscribed(true);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
+
   return (
-    <footer className="footer bg-dark text-white pt-5 pb-4">
-      <div className="container">
-        {/* Call to Action Banner */}
-        {/* <div className="p-4 p-lg-5 rounded-4 mb-5" style={{ background: "linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)" }}>
-          <div className="row align-items-center g-4">
-            <div className="col-lg-8">
-              <span className="badge bg-white text-dark mb-2 fw-bold">Get Involved</span>
-              <h3 className="display-6 fw-bold text-white mb-2">Do You Care About Tropical Rainforests Like We Do?</h3>
-              <p className="fs-5 text-white text-opacity-90 mb-0">
-                Partner with local Eco-Guards and forest communities to halt illegal logging and protect endangered primates.
-              </p>
-            </div>
-            <div className="col-lg-4 text-lg-end">
-              <Link to="/contact" className="btn btn-light btn-lg px-4 py-3 rounded-pill fw-bold text-dark me-2 mb-2 mb-sm-0 text-decoration-none">
-                Contact Our Team
-              </Link>
-              <Link to="/donate" className="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold text-decoration-none">
-                Support Conservation
-              </Link>
-            </div>
-          </div>
-        </div> */}
+    <footer
+      className="position-relative text-white overflow-hidden"
+      style={{
+        background: `linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.58)), url('/assets/images/backgrounds/forest-footer-bg.jpg') center/cover no-repeat`,
+        paddingTop: "clamp(4.5rem, 7vw, 6.5rem)",
+        paddingBottom: "2.5rem"
+      }}
+    >
+      <div className="container position-relative" style={{ zIndex: 2 }}>
+        
+        {/* Top Section: JOIN OUR COMMUNITY! Newsletter */}
+        <div className="text-center mb-5 pb-lg-3">
+          <h2
+            className="fw-bold text-white mb-2 text-uppercase"
+            style={{
+              fontSize: "clamp(1.75rem, 3.2vw, 2.6rem)",
+              letterSpacing: "0.03em",
+              fontFamily: "'Roboto', sans-serif"
+            }}
+          >
+            JOIN OUR COMMUNITY!
+          </h2>
+          <p
+            className="text-white text-opacity-90 mb-4 mx-auto"
+            style={{
+              fontSize: "clamp(0.95rem, 1.2vw, 1.08rem)",
+              maxWidth: "600px",
+              lineHeight: 1.55
+            }}
+          >
+            Stay connected with us and get the latest updates from the field delivered to your inbox.
+          </p>
 
-        {/* Footer Columns */}
-        <div className="row g-4 mb-5">
-          {/* Org Info */}
-          <div className="col-lg-4">
-            <div className="mb-3">
-              <div className="bg-white p-2 rounded-3 d-inline-block shadow-sm">
-                <img
-                  src="/assets/images/logos/padic-africa-logo.png"
-                  alt="PADIC - AFRICA"
-                  style={{ maxHeight: "45px", width: "auto", objectFit: "contain" }}
-                />
+          {subscribed ? (
+            <div
+              className="alert alert-success d-inline-block px-4 py-2 border-0 text-white fw-semibold"
+              style={{ backgroundColor: "rgba(22, 101, 52, 0.88)", borderRadius: "2px" }}
+            >
+              Thank you for subscribing to PADIC-Africa dispatches!
+            </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="mx-auto" style={{ maxWidth: "680px" }}>
+              {/* Row 1: First Name & Last Name */}
+              <div className="row g-2 mb-2">
+                <div className="col-12 col-sm-6">
+                  <input
+                    type="text"
+                    required
+                    placeholder="FIRST NAME"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    className="form-control text-uppercase placeholder-muted shadow-none"
+                    style={{
+                      height: "46px",
+                      borderRadius: "1px",
+                      backgroundColor: "#FFFFFF",
+                      border: "none",
+                      fontSize: "0.85rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.04em",
+                      color: "#1A1A1A",
+                      paddingLeft: "16px"
+                    }}
+                  />
+                </div>
+                <div className="col-12 col-sm-6">
+                  <input
+                    type="text"
+                    required
+                    placeholder="LAST NAME"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    className="form-control text-uppercase placeholder-muted shadow-none"
+                    style={{
+                      height: "46px",
+                      borderRadius: "1px",
+                      backgroundColor: "#FFFFFF",
+                      border: "none",
+                      fontSize: "0.85rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.04em",
+                      color: "#1A1A1A",
+                      paddingLeft: "16px"
+                    }}
+                  />
+                </div>
               </div>
+
+              {/* Row 2: Email & Subscribe Button */}
+              <div className="row g-2">
+                <div className="col-12 col-sm-6">
+                  <input
+                    type="email"
+                    required
+                    placeholder="ENTER YOUR EMAIL HERE"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="form-control text-uppercase placeholder-muted shadow-none"
+                    style={{
+                      height: "46px",
+                      borderRadius: "1px",
+                      backgroundColor: "#FFFFFF",
+                      border: "none",
+                      fontSize: "0.85rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.04em",
+                      color: "#1A1A1A",
+                      paddingLeft: "16px"
+                    }}
+                  />
+                </div>
+                <div className="col-12 col-sm-6">
+                  <button
+                    type="submit"
+                    className="btn w-100 fw-bold text-uppercase d-inline-flex align-items-center justify-content-center shadow-none transition-all"
+                    style={{
+                      height: "46px",
+                      borderRadius: "1px",
+                      backgroundColor: "#F4D2B8", // SMACON light apricot subscribe button
+                      border: "none",
+                      color: "#EB6100",
+                      fontSize: "0.92rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.06em"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#EB6100";
+                      e.currentTarget.style.color = "#FFFFFF";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#F4D2B8";
+                      e.currentTarget.style.color = "#EB6100";
+                    }}
+                  >
+                    SUBSCRIBE
+                  </button>
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
+
+        {/* Thin Divider Line matching SMACON */}
+        <div
+          className="w-100 mb-5"
+          style={{ height: "1px", backgroundColor: "rgba(255, 255, 255, 0.16)" }}
+        ></div>
+
+        {/* Bottom Section: 3 Columns (Socials & Tax Note, Nav Links, Donate Button & Back to Top) */}
+        <div className="row g-4 align-items-start justify-content-between mb-4">
+          
+          {/* Column 1: Social Media Icons & Tax Note */}
+          <div className="col-12 col-md-4">
+            {/* Social Icons */}
+            <div className="d-flex align-items-center gap-3 mb-4">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white text-opacity-90 hover-white text-decoration-none d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px" }}
+              >
+                <iconify-icon icon="lucide:facebook" className="fs-5"></iconify-icon>
+              </a>
+              <a
+                href="https://x.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white text-opacity-90 hover-white text-decoration-none d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px" }}
+              >
+                <iconify-icon icon="simple-icons:x" className="fs-6"></iconify-icon>
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white text-opacity-90 hover-white text-decoration-none d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px" }}
+              >
+                <iconify-icon icon="lucide:instagram" className="fs-5"></iconify-icon>
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white text-opacity-90 hover-white text-decoration-none d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px" }}
+              >
+                <iconify-icon icon="lucide:youtube" className="fs-5"></iconify-icon>
+              </a>
+            </div>
+
+            {/* Tax Note */}
+            <p className="text-white text-opacity-65 fs-8 lh-base mb-4" style={{ maxWidth: "270px" }}>
+              We receive your tax-deductible gifts through verified institutional non-profit banking mandates and partner conservation trusts.
+            </p>
+
+            {/* Copyright */}
+            <div className="text-white text-opacity-60 fs-8">
+              &copy; {new Date().getFullYear()} PADIC-AFRICA
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="col-6 col-lg-2">
-            <h6 className="text-white text-uppercase tracking-wider fs-7 fw-bold mb-3">Organization</h6>
-            <ul className="list-unstyled d-flex flex-column gap-2 fs-6">
-              <li><Link to="/about" className="text-white-50 text-decoration-none">About Us</Link></li>
-              <li><Link to="/projects" className="text-white-50 text-decoration-none">Our Projects</Link></li>
-              <li><Link to="/our-success-story" className="text-white-50 text-decoration-none">Rhoko Success Story</Link></li>
-              <li><Link to="/blog" className="text-white-50 text-decoration-none">Field News</Link></li>
-              <li><Link to="/donate" className="text-white-50 text-decoration-none">Support &amp; Donate</Link></li>
+          {/* Column 2: Vertical Nav Links */}
+          <div className="col-12 col-md-4 text-start text-md-center">
+            <ul className="list-unstyled d-flex flex-column gap-3 mb-0" style={{ fontSize: "1.05rem", fontWeight: 700 }}>
+              <li>
+                <Link to="/contact" className="text-white text-decoration-none hover-white">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-white text-decoration-none hover-white">
+                  Careers
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="text-white text-decoration-none hover-white">
+                  Media
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="text-white text-decoration-none hover-white">
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-white text-decoration-none hover-white">
+                  Annual Reports
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Conservation Landscapes */}
-          <div className="col-6 col-lg-2">
-            <h6 className="text-white text-uppercase tracking-wider fs-7 fw-bold mb-3">Focus Landscapes</h6>
-            <ul className="list-unstyled d-flex flex-column gap-2 fs-6 text-white-50">
-              <li>Afi Mountain Sanctuary</li>
-              <li>Rhoko Forest (Iko-Esai)</li>
-              <li>Ekuri / Okpon Forest Bloc</li>
-              <li>Edondon Agroforestry</li>
-              <li>Cross River National Park</li>
-            </ul>
-          </div>
+          {/* Column 3: Orange Rectangular DONATE Button & Back to top */}
+          <div className="col-12 col-md-4 text-start text-md-end d-flex flex-column align-items-start align-items-md-end justify-content-between">
+            {/* SMACON-Style Bright Orange DONATE Button */}
+            <div className="w-100 mb-4" style={{ maxWidth: "240px" }}>
+              <Link
+                to="/donate"
+                className="btn w-100 fw-bold text-white text-uppercase d-flex align-items-center justify-content-center shadow-none"
+                style={{
+                  backgroundColor: "#EB6100",
+                  borderColor: "#EB6100",
+                  borderRadius: "2px",
+                  height: "44px",
+                  fontSize: "0.95rem",
+                  letterSpacing: "0.06em",
+                  transition: "background-color 0.2s ease"
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#D45300")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#EB6100")}
+              >
+                DONATE
+              </Link>
+            </div>
 
-          {/* Offices & Contacts */}
-          <div className="col-lg-4">
-            <h6 className="text-white text-uppercase tracking-wider fs-7 fw-bold mb-3">Offices &amp; Contact</h6>
-            <div className="d-flex flex-column gap-3 text-white-50 fs-6">
-              <div className="d-flex align-items-start gap-2">
-                <iconify-icon icon="lucide:map-pin" className="fs-5 text-primary flex-shrink-0 mt-1"></iconify-icon>
-                <span><strong>Calabar Office:</strong> Onyx Plaza, 24 Ediba Road, Calabar, Cross River State, Nigeria</span>
+            {/* Non-Profit Credential Badge */}
+            <div
+              className="bg-white p-2 d-inline-flex flex-column align-items-center justify-content-center mb-4"
+              style={{ borderRadius: "2px", width: "160px", border: "1px solid rgba(255,255,255,0.4)" }}
+            >
+              <div className="d-flex align-items-center gap-1">
+                <iconify-icon icon="lucide:shield-check" className="text-success fs-5"></iconify-icon>
+                <span className="fw-bold text-dark fs-7" style={{ letterSpacing: "-0.01em" }}>PADIC<span style={{ color: "#EB6100" }}>source</span></span>
               </div>
-              <div className="d-flex align-items-start gap-2">
-                <iconify-icon icon="lucide:home" className="fs-5 text-primary flex-shrink-0 mt-1"></iconify-icon>
-                <span><strong>Field Headquarters:</strong> Edondon Community, Obubra LGA, Cross River State</span>
-              </div>
-              <div className="d-flex align-items-center gap-2">
-                <iconify-icon icon="lucide:phone" className="fs-5 text-primary flex-shrink-0"></iconify-icon>
-                <span>+234 705 333 4505 / +234 806 359 7723</span>
-              </div>
-              <div className="d-flex align-items-center gap-2">
-                <iconify-icon icon="lucide:mail" className="fs-5 text-primary flex-shrink-0"></iconify-icon>
-                <span>info@padicafrica.com / devcon2k1@yahoo.com</span>
-              </div>
+              <small className="text-muted" style={{ fontSize: "0.62rem" }}>Equivalency Determination on File</small>
+            </div>
+
+            {/* Back to Top Link */}
+            <div>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="btn btn-link p-0 text-white text-opacity-75 text-decoration-underline hover-white fs-8 border-0 shadow-none"
+                style={{ cursor: "pointer" }}
+              >
+                Back to Top
+              </button>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Line */}
-        <div className="pt-4 border-top border-secondary border-opacity-25 d-flex flex-column align-items-center gap-3 fs-7 text-white-50">
-
-          &copy; {new Date().getFullYear()} PADIC-Africa All rights reserved.
 
         </div>
+
       </div>
     </footer>
   );
 }
+

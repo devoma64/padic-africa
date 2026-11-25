@@ -2,9 +2,17 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
 import AboutUs from "./pages/AboutUs";
+import Team from "./pages/Team";
+import Governance from "./pages/Governance";
+import Partners from "./pages/Partners";
+import ForestManagement from "./pages/ForestManagement";
+import ForestRestoration from "./pages/ForestRestoration";
+import BeeFarming from "./pages/BeeFarming";
+import PrimateSanctuaries from "./pages/PrimateSanctuaries";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import SuccessStory from "./pages/SuccessStory";
+import Landscapes from "./pages/Landscapes";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
 import Contact from "./pages/Contact";
@@ -27,8 +35,19 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<AboutUs />} />
+          <Route path="team" element={<Team />} />
+          <Route path="governance" element={<Governance />} />
+          <Route path="partners" element={<Partners />} />
+
+          {/* Dedicated Program & Approach Pages */}
+          <Route path="forest-management" element={<ForestManagement />} />
+          <Route path="forest-restoration" element={<ForestRestoration />} />
+          <Route path="bee-farming" element={<BeeFarming />} />
+          <Route path="primate-sanctuaries" element={<PrimateSanctuaries />} />
+
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:id" element={<ProjectDetail />} />
+          <Route path="landscapes" element={<Landscapes />} />
           <Route path="our-success-story" element={<SuccessStory />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:id" element={<BlogDetail />} />

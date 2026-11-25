@@ -7,7 +7,7 @@ export const projectsData = [
     location: "Afi Mountain Wildlife Sanctuary, Cross River State (16 Communities)",
     category: "Biodiversity Conservation",
     tags: ["Eco-Guards", "Afi Mountain", "Anti-Poaching", "Community Patrols"],
-    image: "/assets/images/portfolio/portfolio-img-1.jpg",
+    image: "/assets/images/portfolio/forest-management-patrol.jpg",
     summary: "Empowering 16 indigenous forest communities with trained, equipped community Eco-Guards to monitor illegal logging, seize chainsaws, and protect endangered primate corridors.",
     objectives: [
       "Establish and deploy community-elected Eco-Guard patrols across 16 Afi Mountain buffer communities.",
@@ -41,7 +41,7 @@ export const projectsData = [
     location: "Edondon Community, Obubra LGA",
     category: "Climate Resilience & REDD+",
     tags: ["GEF-SGP", "UNDP", "CBR+", "Edondon", "Agroforestry"],
-    image: "/assets/images/portfolio/portfolio-img-5.jpg",
+    image: "/assets/images/portfolio/forest-restoration-canopy.jpg",
     summary: "Strengthening community institutional governance, establishing participatory forest land-use zoning, and planting indigenous tree nurseries to rehabilitate degraded forest corridors.",
     objectives: [
       "Develop customary community by-laws regulating non-timber forest product harvesting.",
@@ -92,7 +92,7 @@ export const projectsData = [
     location: "Edondon, Okpon, and Ekuri Enclaves",
     category: "Sustainable Livelihoods",
     tags: ["Agroforestry", "Bush Mango", "Bee Farming", "Microcredit"],
-    image: "/assets/images/portfolio/portfolio-img-6.jpg",
+    image: "/assets/images/portfolio/bee-hive-topbar.jpg",
     summary: "Providing farmers with high-yield Irvingia gabonensis (bush mango) seedlings, modern tree-friendly beekeeping hives, and microcredit financing to build sustainable, forest-friendly incomes.",
     objectives: [
       "Promote bush mango agroforestry yielding ₦1,500,000 (~$4,200) annually per household.",

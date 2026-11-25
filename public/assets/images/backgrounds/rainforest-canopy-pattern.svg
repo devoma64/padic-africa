@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .leaf-subtle { fill: none; stroke: #233c35; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+      .leaf-fill { fill: #1a2f2a; opacity: 0.5; }
+      .vein { stroke: #233c35; stroke-width: 1.2; stroke-linecap: round; opacity: 0.6; }
+      .organic-dot { fill: #2a463e; opacity: 0.45; }
+    </style>
+  </defs>
+
+  <!-- Large Palm / Monstera Leaf 1 -->
+  <g transform="translate(50, 40) rotate(-15)">
+    <path class="leaf-fill" d="M0,120 Q50,60 120,40 Q160,80 140,150 Q100,180 0,120 Z" />
+    <path class="leaf-subtle" d="M0,120 Q50,60 120,40 Q160,80 140,150 Q100,180 0,120 Z" />
+    <path class="vein" d="M0,120 Q70,90 140,50" />
+    <path class="vein" d="M40,105 Q60,75 75,65" />
+    <path class="vein" d="M70,95 Q95,75 110,70" />
+    <path class="vein" d="M95,85 Q115,100 125,115" />
+    <path class="vein" d="M60,110 Q80,125 90,140" />
+  </g>
+
+  <!-- Tropical Fern / Rainforest Frond 2 -->
+  <g transform="translate(260, 80) rotate(45)">
+    <path class="leaf-subtle" d="M0,0 Q60,-40 130,-20 Q160,10 130,30 Q60,10 0,0 Z" />
+    <path class="vein" d="M0,0 Q70,-10 140,0" />
+    <circle cx="40" cy="-15" r="4" class="organic-dot" />
+    <circle cx="75" cy="-12" r="5" class="organic-dot" />
+    <circle cx="110" cy="-5" r="4" class="organic-dot" />
+    <circle cx="45" cy="12" r="4" class="organic-dot" />
+    <circle cx="80" cy="15" r="5" class="organic-dot" />
+  </g>
+
+  <!-- Broad Rainforest Mahogany Canopy Leaf 3 -->
+  <g transform="translate(80, 260) rotate(25)">
+    <path class="leaf-fill" d="M0,60 C40,-10 100,-10 140,50 C100,110 40,110 0,60 Z" />
+    <path class="leaf-subtle" d="M0,60 C40,-10 100,-10 140,50 C100,110 40,110 0,60 Z" />
+    <path class="vein" d="M0,60 L140,50" />
+    <path class="vein" d="M40,40 Q55,20 70,18" />
+    <path class="vein" d="M70,45 Q90,25 105,25" />
+    <path class="vein" d="M45,65 Q60,82 75,85" />
+    <path class="vein" d="M80,60 Q100,78 115,75" />
+  </g>
+
+  <!-- Banana / Marantaceae Leaf 4 -->
+  <g transform="translate(280, 280) rotate(-35)">
+    <path class="leaf-subtle" d="M-20,90 Q30,20 90,0 Q130,40 100,110 Q50,130 -20,90 Z" />
+    <path class="vein" d="M-20,90 Q40,55 100,10" />
+    <path class="vein" d="M15,75 Q35,50 48,42" />
+    <path class="vein" d="M45,60 Q70,40 85,35" />
+    <path class="vein" d="M25,82 Q45,98 58,105" />
+    <path class="vein" d="M55,70 Q80,85 92,90" />
+  </g>
+
+  <!-- Subtle organic floating spore elements for depth -->
+  <circle cx="20" cy="200" r="3" class="organic-dot" />
+  <circle cx="380" cy="180" r="3.5" class="organic-dot" />
+  <circle cx="200" cy="30" r="4" class="organic-dot" />
+  <circle cx="190" cy="370" r="3" class="organic-dot" />
+  <circle cx="210" cy="210" r="5" class="organic-dot" />
+</svg>

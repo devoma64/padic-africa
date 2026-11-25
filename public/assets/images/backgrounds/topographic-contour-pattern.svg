@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <style>
+      .topo-line { fill: none; stroke: #26423a; stroke-width: 1.5; stroke-linecap: round; opacity: 0.7; }
+      .topo-accent { fill: none; stroke: #315349; stroke-width: 2; stroke-linecap: round; opacity: 0.85; }
+    </style>
+  </defs>
+
+  <!-- Contour Ridgeline Group 1 -->
+  <path class="topo-line" d="M-20,100 Q80,40 180,90 T380,80 T520,130" />
+  <path class="topo-accent" d="M-20,130 Q80,70 180,120 T380,110 T520,160" />
+  <path class="topo-line" d="M-20,160 Q80,100 180,150 T380,140 T520,190" />
+  <path class="topo-line" d="M-20,190 Q80,130 180,180 T380,170 T520,220" />
+
+  <!-- Contour Basin Group 2 -->
+  <path class="topo-line" d="M120,320 C160,260 260,260 300,320 C340,380 240,440 180,410 C130,385 100,350 120,320 Z" />
+  <path class="topo-accent" d="M140,325 C170,280 245,280 280,325 C310,365 235,415 190,395 C150,375 125,350 140,325 Z" />
+  <path class="topo-line" d="M165,330 C185,300 230,300 255,330 C275,355 225,390 195,375 C170,360 155,345 165,330 Z" />
+
+  <!-- Flowing Watershed Curves -->
+  <path class="topo-line" d="M-20,350 Q120,280 220,380 T460,340 T520,400" />
+  <path class="topo-line" d="M-20,380 Q120,310 220,410 T460,370 T520,430" />
+  <path class="topo-accent" d="M-20,410 Q120,340 220,440 T460,400 T520,460" />
+
+  <path class="topo-line" d="M-20,40 Q150,-10 300,30 T520,10" />
+</svg>

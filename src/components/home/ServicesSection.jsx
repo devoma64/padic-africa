@@ -16,11 +16,10 @@ export default function ServicesSection() {
           {pillarsData.map((p) => (
             <div key={p.id} className="col-md-6 col-lg-3">
               <div
-                className="card bg-white bg-opacity-5 border border-white border-opacity-10 p-4 p-xl-5 h-100 d-flex flex-column justify-content-between rounded-4 shadow-sm"
-                style={{ backdropFilter: "blur(6px)" }}
+                className="card bg-white bg-opacity-10 border border-white border-opacity-15 p-4 p-xl-5 h-100 d-flex flex-column justify-content-between rounded-2 shadow-sm"
               >
                 <div>
-                  <span className="display-4 fw-bold mb-3 d-block font-serif" style={{ color: "#4ADE80" }}>{p.number}</span>
+                  <span className="display-4 fw-bold mb-3 d-block" style={{ color: "#EB6100" }}>{p.number}</span>
                   <h4 className="text-white fw-bold mb-3 font-sans fs-5">{p.title}</h4>
                   <p className="text-white text-opacity-80 fs-6 mb-4 lh-base">{p.description}</p>
                 </div>

@@ -11,44 +11,23 @@ export default function WelcomeSection() {
   return (
     <section className="welcome-section py-5 py-lg-11 bg-white">
       <div className="container">
-        {/* Top Centered Header with Decorative Leaf Divider */}
-        <div className="text-center mb-5">
-          <p
-            className="mb-1"
-            style={{
-              fontFamily: "'Playfair Display', cursive, serif",
-              fontStyle: "italic",
-              color: "#A8B8A0",
-              fontSize: "2.1rem",
-              fontWeight: 500,
-              lineHeight: 1
-            }}
+        {/* Top Centered Header - Clean Minimalist Style */}
+        <div className="mb-5">
+          <span
+            className="d-block fw-bold mb-2 text-uppercase"
+            style={{ color: "#EB6100", fontSize: "0.95rem", letterSpacing: "0.06em" }}
           >
-            About Us
-          </p>
+            ABOUT PADIC-AFRICA
+          </span>
           <h2
-            className="fw-bold mb-2 font-sans"
+            className="fw-bold mb-3 text-dark"
             style={{
-              color: "#0F471E",
-              fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)",
-              letterSpacing: "-0.01em"
+              fontSize: "clamp(1.85rem, 3.2vw, 2.6rem)",
+              letterSpacing: "-0.015em"
             }}
           >
-            Welcome To PADIC - Africa
+            Two decades of community-rooted rainforest defense.
           </h2>
-
-          {/* Leaf Divider */}
-          <div className="d-flex align-items-center justify-content-center my-3">
-            <span style={{ width: "65px", height: "1px", backgroundColor: "#CBD5E1" }}></span>
-            <span className="mx-2 d-inline-flex align-items-center justify-content-center">
-              <iconify-icon
-                icon="lucide:leaf"
-                className="fs-5"
-                style={{ color: "#388E3C", transform: "rotate(45deg)" }}
-              ></iconify-icon>
-            </span>
-            <span style={{ width: "65px", height: "1px", backgroundColor: "#CBD5E1" }}></span>
-          </div>
         </div>
 
         {/* Two-Column Layout */}
