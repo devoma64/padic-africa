@@ -280,18 +280,6 @@ export default function Footer() {
               </Link>
             </div>
 
-            {/* Non-Profit Credential Badge */}
-            <div
-              className="bg-white p-2 d-inline-flex flex-column align-items-center justify-content-center mb-4"
-              style={{ borderRadius: "2px", width: "160px", border: "1px solid rgba(255,255,255,0.4)" }}
-            >
-              <div className="d-flex align-items-center gap-1">
-                <iconify-icon icon="lucide:shield-check" className="text-success fs-5"></iconify-icon>
-                <span className="fw-bold text-dark fs-7" style={{ letterSpacing: "-0.01em" }}>PADIC<span style={{ color: "#EB6100" }}>source</span></span>
-              </div>
-              <small className="text-muted" style={{ fontSize: "0.62rem" }}>Equivalency Determination on File</small>
-            </div>
-
             {/* Back to Top Link */}
             <div>
               <button
