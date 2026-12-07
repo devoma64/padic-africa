@@ -5,7 +5,7 @@ export default function ProvenResultsSection() {
     <section
       className="position-relative overflow-hidden text-white w-100"
       style={{
-        backgroundColor: "#162521",
+        backgroundColor: "#10260e",
         minHeight: "85vh",
       }}
     >
@@ -39,7 +39,7 @@ export default function ProvenResultsSection() {
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{
           background:
-            "linear-gradient(90deg, rgba(16, 28, 25, 0.95) 0%, rgba(16, 28, 25, 0.88) 38%, rgba(16, 28, 25, 0.52) 60%, rgba(16, 28, 25, 0.15) 100%)",
+            "linear-gradient(90deg, rgba(16, 38, 14, 0.95) 0%, rgba(16, 38, 14, 0.88) 38%, rgba(16, 38, 14, 0.52) 60%, rgba(16, 38, 14, 0.15) 100%)",
           zIndex: 2,
         }}
       ></div>
@@ -85,14 +85,14 @@ export default function ProvenResultsSection() {
               From Nigeria’s last primary rainforests to transboundary wildlife corridors, PADIC-Africa’s community-led protection is securing the future of West Africa’s most endangered species.
             </p>
 
-            {/* Orange Pill Button: Our Impact → */}
+            {/* Brand Green Pill Button: Our Impact → */}
             <div>
               <Link
                 to="/our-success-story"
                 className="btn fw-bold d-inline-flex align-items-center justify-content-center text-decoration-none shadow-lg transition-all"
                 style={{
-                  backgroundColor: "#f49c55",
-                  color: "#162521",
+                  backgroundColor: "#6CA121",
+                  color: "#FFFFFF",
                   border: "none",
                   borderRadius: "50px",
                   padding: "13px 34px",
@@ -102,11 +102,11 @@ export default function ProvenResultsSection() {
                   transition: "all 0.2s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "#f18244";
+                  e.currentTarget.style.backgroundColor = "#5b891c";
                   e.currentTarget.style.transform = "translateY(-2px)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "#f49c55";
+                  e.currentTarget.style.backgroundColor = "#6CA121";
                   e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
@@ -116,8 +116,8 @@ export default function ProvenResultsSection() {
                   style={{
                     width: "24px",
                     height: "24px",
-                    backgroundColor: "#162521",
-                    color: "#f49c55",
+                    backgroundColor: "rgba(255, 255, 255, 0.22)",
+                    color: "#FFFFFF",
                   }}
                 >
                   <iconify-icon icon="lucide:arrow-right" style={{ fontSize: "14px" }}></iconify-icon>

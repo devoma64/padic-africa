@@ -5,7 +5,7 @@ export default function TrustVerificationRibbon() {
     <section
       className="py-5 py-lg-9 position-relative"
       style={{
-        backgroundColor: "#162521", // WCN Dark Green Canvas
+        backgroundColor: "transparent",
       }}
     >
       <div
@@ -32,7 +32,7 @@ export default function TrustVerificationRibbon() {
               <h2
                 className="fw-bold mb-3"
                 style={{
-                  color: "#162521",
+                  color: "#10260e",
                   fontSize: "clamp(2rem, 3.8vw, 3.2rem)",
                   lineHeight: 1.1,
                   fontFamily: "'Roboto', sans-serif",
@@ -59,7 +59,7 @@ export default function TrustVerificationRibbon() {
                   to="/donate"
                   className="btn fw-bold d-inline-flex align-items-center justify-content-center text-decoration-none shadow-sm transition-all"
                   style={{
-                    backgroundColor: "#162521",
+                    backgroundColor: "#6CA121",
                     color: "#ffffff",
                     border: "none",
                     borderRadius: "50px",
@@ -70,11 +70,11 @@ export default function TrustVerificationRibbon() {
                     transition: "all 0.2s ease",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "#03061B";
+                    e.currentTarget.style.backgroundColor = "#5b891c";
                     e.currentTarget.style.transform = "translateY(-2px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "#162521";
+                    e.currentTarget.style.backgroundColor = "#6CA121";
                     e.currentTarget.style.transform = "translateY(0)";
                   }}
                 >
@@ -145,7 +145,7 @@ export default function TrustVerificationRibbon() {
                   <h3
                     className="fw-bold mb-2"
                     style={{
-                      color: "#162521",
+                      color: "#10260e",
                       fontSize: "clamp(1.4rem, 2.2vw, 1.85rem)",
                       lineHeight: 1.2,
                       letterSpacing: "-0.015em",
@@ -170,7 +170,7 @@ export default function TrustVerificationRibbon() {
                     to="/governance"
                     className="btn fw-bold d-inline-flex align-items-center justify-content-center text-decoration-none shadow-sm"
                     style={{
-                      backgroundColor: "#162521",
+                      backgroundColor: "#6CA121",
                       color: "#ffffff",
                       border: "none",
                       borderRadius: "50px",
@@ -180,8 +180,8 @@ export default function TrustVerificationRibbon() {
                       letterSpacing: "0.01em",
                       transition: "all 0.2s ease",
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#03061B")}
-                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#162521")}
+                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                   >
                     <span>Explore Customary By-Laws</span>
                     <span
@@ -229,7 +229,7 @@ export default function TrustVerificationRibbon() {
                   <h3
                     className="fw-bold mb-2"
                     style={{
-                      color: "#162521",
+                      color: "#10260e",
                       fontSize: "clamp(1.4rem, 2.2vw, 1.85rem)",
                       lineHeight: 1.2,
                       letterSpacing: "-0.015em",
@@ -254,7 +254,7 @@ export default function TrustVerificationRibbon() {
                     to="/approach"
                     className="btn fw-bold d-inline-flex align-items-center justify-content-center text-decoration-none shadow-sm"
                     style={{
-                      backgroundColor: "#162521",
+                      backgroundColor: "#6CA121",
                       color: "#ffffff",
                       border: "none",
                       borderRadius: "50px",
@@ -264,8 +264,8 @@ export default function TrustVerificationRibbon() {
                       letterSpacing: "0.01em",
                       transition: "all 0.2s ease",
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#03061B")}
-                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#162521")}
+                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                   >
                     <span>Get Involved</span>
                     <span

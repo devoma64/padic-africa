@@ -10,19 +10,27 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="get-in-touch py-5 py-lg-11 bg-light" id="contact-form">
-      <div className="container">
+    <section className="get-in-touch py-5" style={{ backgroundColor: "#ffffff", paddingTop: "4rem", paddingBottom: "4.5rem" }} id="contact-form">
+      <div className="container" style={{ maxWidth: "1140px" }}>
         <div className="text-center mb-5">
-          {/* <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">Engage With Us</span> */}
-          <h2 className="display-6 fw-bold mb-2">Partner With PADIC-Africa</h2>
-          <p className="fs-5 text-muted mb-0" style={{ maxWidth: "700px", margin: "0 auto" }}>
+          <h2
+            className="fw-bold mb-2"
+            style={{
+              fontFamily: "'Roboto', sans-serif",
+              color: "#000000",
+              fontSize: "clamp(1.8rem, 3.2vw, 2.5rem)",
+            }}
+          >
+            Partner With PADIC-Africa
+          </h2>
+          <p className="fs-6 mb-0" style={{ color: "#4a4a4a", maxWidth: "700px", margin: "0 auto", lineHeight: 1.65 }}>
             Whether you are a funding institution, environmental researcher, volunteer, or community advocate, let us connect.
           </p>
         </div>
 
         <div className="row justify-content-center">
           <div className="col-lg-9">
-            <div className="card border-0 shadow p-4 p-lg-5 rounded-4 bg-white">
+            <div className="p-4 p-lg-5" style={{ backgroundColor: "#eef3ec", borderRadius: "8px", boxShadow: "0 10px 28px rgba(16, 38, 14, 0.05)" }}>
               {submitted ? (
                 <div className="alert alert-success p-4 rounded-4 text-center my-4">
                   <iconify-icon icon="lucide:check-circle" className="display-4 text-success mb-3"></iconify-icon>
@@ -84,8 +92,20 @@ export default function ContactSection() {
                   </div>
 
                   <div className="pt-2">
-                    <button type="submit" className="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold text-white shadow">
-                      Send
+                    <button
+                      type="submit"
+                      className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                      style={{
+                        backgroundColor: "#6ca121",
+                        border: "none",
+                        borderRadius: "6rem",
+                        padding: "0.85rem 2.2rem",
+                        fontFamily: "'Roboto', sans-serif",
+                        fontSize: "1rem",
+                      }}
+                    >
+                      <span>Send Message</span>
+                      <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
                     </button>
                   </div>
                 </form>

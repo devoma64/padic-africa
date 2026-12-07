@@ -8,10 +8,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
-  /* WCN (Wildlife Conservation Network) Modern Conservation Palette */
+  /* PADIC Deep Rainforest Palette */
   --color-black: #03061b;
-  --color-dark-green: #162521;
-  --color-green: #3b6d61;
+  --color-dark-green: #10260e;
+  --color-green: #1e4d1b;
   --color-dark-orange: #f18244;
   --color-orange: #f49c55;
   --color-light-gray: #f2f2f4;
@@ -21,9 +21,9 @@
   --color-blue: #9dd9fd;
 
   /* PADIC Conservation Tokens */
-  --padic-forest-deep: #162521;
-  --padic-forest: #3b6d61;
-  --padic-forest-light: #4d887a;
+  --padic-forest-deep: #10260e;
+  --padic-forest: #1e4d1b;
+  --padic-forest-light: #2d6a29;
   --padic-emerald: #22c55e;
   --padic-amber: #f18244;
   --padic-amber-light: #fff7ed;
@@ -41,10 +41,10 @@
   --bs-body-color: #2D3748;
   --bs-body-bg: #FFFFFF;
 
-  --bs-primary: #3b6d61 !important;
-  --bs-primary-rgb: 59, 109, 97 !important;
-  --bs-dark: #162521 !important;
-  --bs-dark-rgb: 22, 37, 33 !important;
+  --bs-primary: #6CA121 !important;
+  --bs-primary-rgb: 108, 161, 33 !important;
+  --bs-dark: #10260e !important;
+  --bs-dark-rgb: 16, 38, 14 !important;
   --bs-light: #f8f9fa !important;
   --bs-light-rgb: 248, 249, 250 !important;
   --bs-secondary: #81818d !important;
@@ -54,7 +54,7 @@
 
 /* Global Selection */
 ::selection {
-  background-color: #EB6100;
+  background-color: #6CA121;
   color: #FFFFFF;
 }
 
@@ -204,28 +204,31 @@ p {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #155D27 0%, #1A6C2F 100%) !important;
+  background: #6CA121 !important;
+  background-color: #6CA121 !important;
   border: none !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(21, 93, 39, 0.25);
+  box-shadow: 0 4px 14px rgba(108, 161, 33, 0.28);
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-  background: linear-gradient(135deg, #0F471E 0%, #155D27 100%) !important;
+  background: #5b891c !important;
+  background-color: #5b891c !important;
   color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(21, 93, 39, 0.35);
+  box-shadow: 0 8px 22px rgba(108, 161, 33, 0.36);
 }
 
 .btn-outline-dark {
-  border: 1.5px solid #243B2C !important;
-  color: #0B2816 !important;
+  border: 1.5px solid #6CA121 !important;
+  color: #6CA121 !important;
   background: transparent;
 }
 
 .btn-outline-dark:hover {
-  background: #0B2816 !important;
+  background: #6CA121 !important;
+  border-color: #6CA121 !important;
   color: #FFFFFF !important;
   transform: translateY(-2px);
 }

@@ -13,7 +13,7 @@ export default function RecentNewsSection() {
       title: "FAO and Sida Support Forest-Friendly Cocoa Farmer Field Schools in Cross River",
       category: "Sustainable Agriculture",
       readTime: "5 mins read",
-      image: "/assets/images/portfolio/portfolio-img-2.jpg", // Farmer / agricultural field photo
+      image: "/assets/images/nursery/nursery-ebony.jpg", // Authentic nursery & agroforestry photo
       link: "/blog/fao-sida-cocoa-farmer-field-schools",
       date: "May 14, 2025",
     },
@@ -79,9 +79,9 @@ export default function RecentNewsSection() {
 
   return (
     <section
-      className="py-5 py-lg-10 position-relative text-white"
+      className="py-5 py-lg-10 position-relative"
       style={{
-        backgroundColor: "#162521", // WCN Dark Green Canvas
+        backgroundColor: "transparent",
       }}
     >
       <div
@@ -90,13 +90,14 @@ export default function RecentNewsSection() {
           maxWidth: "1140px", // Constrained to matching WCN grid width
         }}
       >
-        
+
         {/* Header - WCN Clean Minimalist Display: "News" + View All Pill Button */}
         <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 mb-lg-5 gap-3">
           <div>
             <h2
-              className="text-white fw-bold mb-0"
+              className="fw-bold mb-0"
               style={{
+                color: "#10260e",
                 fontSize: "clamp(2.4rem, 5vw, 4.2rem)",
                 lineHeight: 1.05,
                 fontFamily: "'Roboto', sans-serif",
@@ -113,12 +114,13 @@ export default function RecentNewsSection() {
               <button
                 onClick={() => scrollByDirection("left")}
                 disabled={!canScrollLeft}
-                className="btn p-0 rounded-circle d-flex align-items-center justify-content-center text-white"
+                className="btn p-0 rounded-circle d-flex align-items-center justify-content-center"
                 style={{
                   width: "40px",
                   height: "40px",
-                  backgroundColor: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  color: "#10260e",
+                  backgroundColor: "rgba(16, 38, 14, 0.06)",
+                  border: "1px solid rgba(16, 38, 14, 0.2)",
                   opacity: canScrollLeft ? 1 : 0.4,
                   cursor: canScrollLeft ? "pointer" : "default",
                   transition: "all 0.2s ease",
@@ -131,12 +133,13 @@ export default function RecentNewsSection() {
               <button
                 onClick={() => scrollByDirection("right")}
                 disabled={!canScrollRight}
-                className="btn p-0 rounded-circle d-flex align-items-center justify-content-center text-white"
+                className="btn p-0 rounded-circle d-flex align-items-center justify-content-center"
                 style={{
                   width: "40px",
                   height: "40px",
-                  backgroundColor: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  color: "#10260e",
+                  backgroundColor: "rgba(16, 38, 14, 0.06)",
+                  border: "1px solid rgba(16, 38, 14, 0.2)",
                   opacity: canScrollRight ? 1 : 0.4,
                   cursor: canScrollRight ? "pointer" : "default",
                   transition: "all 0.2s ease",
@@ -150,10 +153,11 @@ export default function RecentNewsSection() {
             {/* View All News Pill Button */}
             <Link
               to="/blog"
-              className="btn fw-semibold text-white d-inline-flex align-items-center justify-content-center text-decoration-none transition-all"
+              className="btn fw-semibold d-inline-flex align-items-center justify-content-center text-decoration-none transition-all"
               style={{
                 backgroundColor: "transparent",
-                border: "1.5px solid rgba(255, 255, 255, 0.6)",
+                color: "#10260e",
+                border: "1.5px solid #10260e",
                 borderRadius: "50px",
                 padding: "10px 24px",
                 fontSize: "0.92rem",
@@ -161,12 +165,12 @@ export default function RecentNewsSection() {
                 transition: "all 0.2s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.15)";
-                e.currentTarget.style.borderColor = "#ffffff";
+                e.currentTarget.style.backgroundColor = "#10260e";
+                e.currentTarget.style.color = "#ffffff";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = "transparent";
-                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.6)";
+                e.currentTarget.style.color = "#10260e";
               }}
             >
               <span>View All News</span>
@@ -207,7 +211,7 @@ export default function RecentNewsSection() {
                   className="rounded-3 overflow-hidden mb-3 position-relative"
                   style={{
                     aspectRatio: "16 / 10",
-                    backgroundColor: "#0C1614",
+                    backgroundColor: "#e9ecef",
                   }}
                 >
                   <img
@@ -216,7 +220,7 @@ export default function RecentNewsSection() {
                     className="w-100 h-100 object-fit-cover transition-all"
                     style={{
                       transition: "transform 0.4s ease, filter 0.4s ease",
-                      filter: "brightness(0.95)",
+                      filter: "brightness(0.98)",
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1.0)")}
@@ -225,8 +229,9 @@ export default function RecentNewsSection() {
 
                 {/* Article Headline */}
                 <h3
-                  className="fw-bold mb-2 text-white transition-all"
+                  className="fw-bold mb-2 transition-all"
                   style={{
+                    color: "#10260e",
                     fontSize: "1.15rem",
                     lineHeight: 1.35,
                     letterSpacing: "-0.01em",
@@ -237,8 +242,8 @@ export default function RecentNewsSection() {
                     overflow: "hidden",
                     transition: "color 0.2s ease",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#f49c55")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "#ffffff")}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#f18244")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#10260e")}
                 >
                   {item.title}
                 </h3>
@@ -247,7 +252,7 @@ export default function RecentNewsSection() {
                 <div
                   className="mt-auto pt-2 d-flex align-items-center fs-8"
                   style={{
-                    color: "rgba(255, 255, 255, 0.6)",
+                    color: "rgba(16, 38, 14, 0.65)",
                   }}
                 >
                   <span className="fw-medium">{item.category}</span>

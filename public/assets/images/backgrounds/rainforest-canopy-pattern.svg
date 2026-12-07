@@ -1,60 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
   <defs>
     <style>
-      .leaf-subtle { fill: none; stroke: #233c35; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
-      .leaf-fill { fill: #1a2f2a; opacity: 0.5; }
-      .vein { stroke: #233c35; stroke-width: 1.2; stroke-linecap: round; opacity: 0.6; }
-      .organic-dot { fill: #2a463e; opacity: 0.45; }
+      .bg { fill: #10260e; }
+      .leaf-dark { fill: #0c1f0a; opacity: 0.85; }
+      .leaf-mid { fill: #132f12; opacity: 0.92; }
+      .leaf-light { fill: #173816; opacity: 0.88; }
+      .leaf-highlight { fill: #1b4019; opacity: 0.55; }
+      .vein-dark { fill: none; stroke: #0a1909; stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
+      .vein-light { fill: none; stroke: #1e471c; stroke-width: 1.2; stroke-linecap: round; opacity: 0.45; }
     </style>
+
+    <!-- Reusable Monstera Leaf Silhouette -->
+    <g id="monstera">
+      <path d="M0,0 C-18,-20 -55,-30 -78,-12 C-92,-1 -95,18 -88,34 C-70,28 -55,30 -45,38 C-62,42 -82,50 -86,66 C-88,82 -76,98 -62,106 C-48,96 -34,94 -24,99 C-38,107 -52,118 -46,132 C-38,148 -14,160 0,168 C14,160 38,148 46,132 C52,118 38,107 24,99 C34,94 48,96 62,106 C76,98 88,82 86,66 C82,50 62,42 45,38 C55,30 70,28 88,34 C95,18 92,-1 78,-12 C55,-30 18,-20 0,0 Z" />
+      <path class="vein-dark" d="M0,4 L0,156" />
+      <path class="vein-dark" d="M0,30 C-22,22 -48,14 -68,8" />
+      <path class="vein-dark" d="M0,30 C22,22 48,14 68,8" />
+      <path class="vein-dark" d="M0,68 C-26,64 -52,62 -72,66" />
+      <path class="vein-dark" d="M0,68 C26,64 52,62 72,66" />
+      <path class="vein-dark" d="M0,108 C-20,112 -36,118 -42,126" />
+      <path class="vein-dark" d="M0,108 C20,112 36,118 42,126" />
+    </g>
+
+    <!-- Reusable Broad Tropical Palm Frond -->
+    <g id="palm">
+      <path d="M0,0 C-28,26 -42,66 -30,110 C-20,145 -8,168 0,180 C8,168 20,145 30,110 C42,66 28,26 0,0 Z" />
+      <path class="vein-light" d="M0,8 L0,172" />
+      <path class="vein-light" d="M0,40 L-22,55 M0,40 L22,55" />
+      <path class="vein-light" d="M0,78 L-28,96 M0,78 L28,96" />
+      <path class="vein-light" d="M0,116 L-20,132 M0,116 L20,132" />
+    </g>
   </defs>
 
-  <!-- Large Palm / Monstera Leaf 1 -->
-  <g transform="translate(50, 40) rotate(-15)">
-    <path class="leaf-fill" d="M0,120 Q50,60 120,40 Q160,80 140,150 Q100,180 0,120 Z" />
-    <path class="leaf-subtle" d="M0,120 Q50,60 120,40 Q160,80 140,150 Q100,180 0,120 Z" />
-    <path class="vein" d="M0,120 Q70,90 140,50" />
-    <path class="vein" d="M40,105 Q60,75 75,65" />
-    <path class="vein" d="M70,95 Q95,75 110,70" />
-    <path class="vein" d="M95,85 Q115,100 125,115" />
-    <path class="vein" d="M60,110 Q80,125 90,140" />
-  </g>
+  <rect width="420" height="420" class="bg" />
 
-  <!-- Tropical Fern / Rainforest Frond 2 -->
-  <g transform="translate(260, 80) rotate(45)">
-    <path class="leaf-subtle" d="M0,0 Q60,-40 130,-20 Q160,10 130,30 Q60,10 0,0 Z" />
-    <path class="vein" d="M0,0 Q70,-10 140,0" />
-    <circle cx="40" cy="-15" r="4" class="organic-dot" />
-    <circle cx="75" cy="-12" r="5" class="organic-dot" />
-    <circle cx="110" cy="-5" r="4" class="organic-dot" />
-    <circle cx="45" cy="12" r="4" class="organic-dot" />
-    <circle cx="80" cy="15" r="5" class="organic-dot" />
-  </g>
+  <!-- Deep shadow layer -->
+  <use href="#palm" class="leaf-dark" transform="translate(80, -30) rotate(22) scale(1.15)" />
+  <use href="#palm" class="leaf-dark" transform="translate(80, 390) rotate(22) scale(1.15)" />
+  <use href="#monstera" class="leaf-dark" transform="translate(320, 40) rotate(-30) scale(1.1)" />
+  <use href="#monstera" class="leaf-dark" transform="translate(320, 460) rotate(-30) scale(1.1)" />
+  <use href="#monstera" class="leaf-dark" transform="translate(-100, 40) rotate(-30) scale(1.1)" />
 
-  <!-- Broad Rainforest Mahogany Canopy Leaf 3 -->
-  <g transform="translate(80, 260) rotate(25)">
-    <path class="leaf-fill" d="M0,60 C40,-10 100,-10 140,50 C100,110 40,110 0,60 Z" />
-    <path class="leaf-subtle" d="M0,60 C40,-10 100,-10 140,50 C100,110 40,110 0,60 Z" />
-    <path class="vein" d="M0,60 L140,50" />
-    <path class="vein" d="M40,40 Q55,20 70,18" />
-    <path class="vein" d="M70,45 Q90,25 105,25" />
-    <path class="vein" d="M45,65 Q60,82 75,85" />
-    <path class="vein" d="M80,60 Q100,78 115,75" />
-  </g>
+  <!-- Mid layered foliage -->
+  <use href="#monstera" class="leaf-mid" transform="translate(115, 75) rotate(-18) scale(1.05)" />
+  <use href="#monstera" class="leaf-mid" transform="translate(340, 230) rotate(28) scale(1.08)" />
+  <use href="#monstera" class="leaf-mid" transform="translate(-80, 230) rotate(28) scale(1.08)" />
+  <use href="#palm" class="leaf-mid" transform="translate(230, 120) rotate(-42) scale(0.95)" />
 
-  <!-- Banana / Marantaceae Leaf 4 -->
-  <g transform="translate(280, 280) rotate(-35)">
-    <path class="leaf-subtle" d="M-20,90 Q30,20 90,0 Q130,40 100,110 Q50,130 -20,90 Z" />
-    <path class="vein" d="M-20,90 Q40,55 100,10" />
-    <path class="vein" d="M15,75 Q35,50 48,42" />
-    <path class="vein" d="M45,60 Q70,40 85,35" />
-    <path class="vein" d="M25,82 Q45,98 58,105" />
-    <path class="vein" d="M55,70 Q80,85 92,90" />
-  </g>
-
-  <!-- Subtle organic floating spore elements for depth -->
-  <circle cx="20" cy="200" r="3" class="organic-dot" />
-  <circle cx="380" cy="180" r="3.5" class="organic-dot" />
-  <circle cx="200" cy="30" r="4" class="organic-dot" />
-  <circle cx="190" cy="370" r="3" class="organic-dot" />
-  <circle cx="210" cy="210" r="5" class="organic-dot" />
+  <!-- Foreground subtle emerald highlights (wrapped seamlessly at 420px edges) -->
+  <use href="#monstera" class="leaf-light" transform="translate(210, 250) rotate(-12) scale(0.96)" />
+  <use href="#monstera" class="leaf-light" transform="translate(210, -170) rotate(-12) scale(0.96)" />
+  <use href="#monstera" class="leaf-highlight" transform="translate(45, 250) rotate(35) scale(0.85)" />
+  <use href="#monstera" class="leaf-highlight" transform="translate(465, 250) rotate(35) scale(0.85)" />
+  <use href="#palm" class="leaf-light" transform="translate(365, -20) rotate(145) scale(0.9)" />
+  <use href="#palm" class="leaf-light" transform="translate(365, 400) rotate(145) scale(0.9)" />
 </svg>

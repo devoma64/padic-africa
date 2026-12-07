@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function HeroBanner() {
-  // Curated African Wildlife & Nigerian Rainforest Canopy Video Playlist
+  // Original two background videos playlist
   const videoList = [
-    "/assets/images/backgrounds/wcn-hero-wildlife.mp4",        // African wildlife & savannah landscapes (elephants, big cats, plains)
-    "/assets/images/backgrounds/smacon-hero-video.mp4",        // Dense Nigerian tropical rainforest canopy & aerial flight
+    "/assets/images/backgrounds/smacon-hero-video.mp4",
+    "/assets/images/backgrounds/banner-video.mp4",
   ];
   const [currentVideoIdx, setCurrentVideoIdx] = useState(0);
 
@@ -21,7 +21,7 @@ export default function HeroBanner() {
         minHeight: "100vh",
         paddingTop: "120px",
         paddingBottom: "80px",
-        backgroundColor: "#0C1614",
+        backgroundColor: "#0b1c0a",
       }}
     >
       {/* 1. Background Video Layer - Fullscreen looped playback */}
@@ -46,7 +46,7 @@ export default function HeroBanner() {
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{
           background:
-            "linear-gradient(180deg, rgba(12, 22, 20, 0.65) 0%, rgba(22, 37, 33, 0.45) 50%, rgba(12, 22, 20, 0.90) 100%)",
+            "linear-gradient(180deg, rgba(11, 28, 10, 0.65) 0%, rgba(16, 38, 14, 0.45) 50%, rgba(11, 28, 10, 0.90) 100%)",
           zIndex: 1,
         }}
       ></div>
@@ -90,8 +90,8 @@ export default function HeroBanner() {
                 to="/approach"
                 className="btn fw-semibold text-white d-inline-flex align-items-center justify-content-center text-decoration-none transition-all"
                 style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.08)",
-                  border: "1.5px solid rgba(255, 255, 255, 0.85)",
+                  backgroundColor: "rgba(108, 161, 33, 0.22)",
+                  border: "1.5px solid #6CA121",
                   borderRadius: "50px",
                   padding: "13px 32px",
                   fontSize: "1rem",
@@ -100,13 +100,13 @@ export default function HeroBanner() {
                   transition: "all 0.2s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
-                  e.currentTarget.style.borderColor = "#ffffff";
+                  e.currentTarget.style.backgroundColor = "#6CA121";
+                  e.currentTarget.style.borderColor = "#6CA121";
                   e.currentTarget.style.transform = "translateY(-2px)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.08)";
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.85)";
+                  e.currentTarget.style.backgroundColor = "rgba(108, 161, 33, 0.22)";
+                  e.currentTarget.style.borderColor = "#6CA121";
                   e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
@@ -128,8 +128,8 @@ export default function HeroBanner() {
                 to="/donate"
                 className="btn fw-bold d-inline-flex align-items-center justify-content-center text-decoration-none shadow-sm transition-all"
                 style={{
-                  backgroundColor: "#f49c55",
-                  color: "#162521",
+                  backgroundColor: "#6CA121",
+                  color: "#FFFFFF",
                   border: "none",
                   borderRadius: "50px",
                   padding: "13px 34px",
@@ -139,11 +139,11 @@ export default function HeroBanner() {
                   transition: "all 0.2s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "#f18244";
+                  e.currentTarget.style.backgroundColor = "#5b891c";
                   e.currentTarget.style.transform = "translateY(-2px)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "#f49c55";
+                  e.currentTarget.style.backgroundColor = "#6CA121";
                   e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
@@ -153,8 +153,8 @@ export default function HeroBanner() {
                   style={{
                     width: "24px",
                     height: "24px",
-                    backgroundColor: "#162521",
-                    color: "#f49c55",
+                    backgroundColor: "rgba(255, 255, 255, 0.22)",
+                    color: "#FFFFFF",
                   }}
                 >
                   <iconify-icon icon="lucide:arrow-right" style={{ fontSize: "14px" }}></iconify-icon>

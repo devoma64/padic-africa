@@ -88,7 +88,7 @@ export default function SignUp() {
                 </Link>.
               </div>
 
-              <button type="submit" className="btn btn-dark w-100 py-3 rounded-pill fw-bold text-white mt-2 shadow-sm">
+              <button type="submit" className="btn btn-primary w-100 py-3 rounded-pill fw-bold text-white mt-2 shadow-sm">
                 Create Account
               </button>
             </form>

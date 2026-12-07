@@ -24,7 +24,7 @@ export const projectsData = [
     location: "Iko-Esai Community, Akamkpa LGA (20,000 ha Rhoko Forest)",
     category: "Habitat & Species Conservation",
     tags: ["CEPF", "Rhoko Forest", "Primate Sanctuary", "Garri Processing"],
-    image: "/assets/images/portfolio/portfolio-img-4.jpg",
+    image: "/assets/images/wildlife/drill-monkey.jpg",
     summary: "Consolidating 20,000 hectares of pristine primary rainforest for drills, chimpanzees, and guenons while introducing semi-mechanized cassava processing and bush mango agroforestry for community women.",
     objectives: [
       "Facilitate the formation and legal registration of the Esai Conservation Organisation (ECO).",
@@ -41,7 +41,7 @@ export const projectsData = [
     location: "Edondon Community, Obubra LGA",
     category: "Climate Resilience & REDD+",
     tags: ["GEF-SGP", "UNDP", "CBR+", "Edondon", "Agroforestry"],
-    image: "/assets/images/portfolio/forest-restoration-canopy.jpg",
+    image: "/assets/images/nursery/community-nursery-tending.jpg",
     summary: "Strengthening community institutional governance, establishing participatory forest land-use zoning, and planting indigenous tree nurseries to rehabilitate degraded forest corridors.",
     objectives: [
       "Develop customary community by-laws regulating non-timber forest product harvesting.",
@@ -58,7 +58,7 @@ export const projectsData = [
     location: "12 Forest Communities, Cross River State",
     category: "Policy & Environmental Justice",
     tags: ["Heinrich Böll", "Governance", "Environmental Justice", "Land Rights"],
-    image: "/assets/images/portfolio/portfolio-img-2.jpg",
+    image: "/assets/images/team/padic-eco-guards-elephant-monument.jpg",
     summary: "Building inter-community solidarity and cluster natural resource management committees to defend communal land tenure against aggressive industrial monoculture expansion.",
     objectives: [
       "Unite 12 agrarian communities under shared natural resource governance charters.",
@@ -75,7 +75,7 @@ export const projectsData = [
     location: "Iko-Esai / Okpon Forest Reserve Corridor",
     category: "Biodiversity Conservation",
     tags: ["BirdLife", "Avian Biodiversity", "Bio-Monitoring", "Camera Traps"],
-    image: "/assets/images/portfolio/portfolio-img-3.jpg",
+    image: "/assets/images/wildlife/nigeria-cameroon-chimpanzee.jpg",
     summary: "Deploying camera traps, biological survey transects, and community bio-monitors to census IUCN Red List bird and primate species across Okpon and Iko-Esai forest reserves.",
     objectives: [
       "Train local hunters as biological monitors and conservation field guides.",

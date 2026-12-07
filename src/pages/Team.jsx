@@ -1,135 +1,92 @@
 import BannerInner from "../components/common/BannerInner";
+import EditorialCallout from "../components/common/EditorialCallout";
 import { executiveTeam, boardAndAdvisory, communityStewards } from "../data/teamData";
-import { Link } from "react-router-dom";
 
 export default function Team() {
+  const slabFont = "'Roboto', sans-serif";
+  const gbGreen = "#6ca121";
+  const gbEarth = "#000000";
+  const gbSage = "#eef3ec";
+
   return (
-    <>
+    <div className="bg-white">
       <BannerInner
-        title="Our Team & Field Stewards"
-        breadcrumb="Leadership & Community Technicians"
-        bgImage="/assets/images/backgrounds/aboutus-banner.jpg"
+        title="Our Team & Indigenous Forest Guardians"
+        subtitle="Seasoned environmental leaders, scientific advisors, and community-elected Eco-Guards protecting Cross River’s primary rainforests."
+        bgImage="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
       />
 
-      {/* Intro */}
-      <section className="py-5 py-lg-11 bg-white">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-              People Behind the Mission
-            </span>
-            <h2 className="display-5 fw-bold mb-3 font-serif text-dark">
-              Leadership, Scientists &amp; Indigenous Forest Guardians
-            </h2>
-            <p className="fs-5 text-muted mb-0" style={{ maxWidth: "800px", margin: "0 auto" }}>
-              PADIC-Africa operates as a unified conservation family: seasoned environmental managers, legal defenders, scientific advisors, and indigenous village rangers patrolling the high-canopy ridges of Cross River State.
-            </p>
-          </div>
-
+      <section className="py-5" style={{ paddingTop: "4rem" }}>
+        <div className="container" style={{ maxWidth: "1140px" }}>
           {/* Tier 1: Executive Leadership */}
-          <div className="mb-5 pb-4">
-            <div className="d-flex align-items-center gap-3 mb-4 border-bottom pb-2">
-              <span className="round-36 rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold fs-7" style={{ width: "36px", height: "36px" }}>
-                01
-              </span>
-              <h3 className="fw-bold font-serif fs-4 mb-0 text-dark">Executive Leadership Team</h3>
-            </div>
-
+          <div className="mb-5 pb-3">
+            <h2
+              className="fw-bold mb-4"
+              style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}
+            >
+              Executive Leadership Team
+            </h2>
             <div className="row g-4">
               {executiveTeam.map((member) => (
-                <div key={member.id} className="col-sm-6 col-lg-3">
-                  <div className="card border-0 shadow-sm overflow-hidden h-100 rounded-4 bg-light">
-                    <div style={{ height: "300px" }} className="overflow-hidden position-relative">
+                <div key={member.id} className="col-12 col-sm-6 col-lg-3 d-flex">
+                  <article
+                    className="w-100 d-flex flex-column overflow-hidden"
+                    style={{ backgroundColor: gbSage, borderRadius: "6px" }}
+                  >
+                    <div style={{ aspectRatio: "4 / 3", overflow: "hidden" }}>
                       <img
                         src={member.image}
                         alt={member.name}
                         className="w-100 h-100 object-fit-cover"
+                        style={{ objectPosition: "center top" }}
                       />
-                      <span className="position-absolute bottom-0 start-0 m-3 badge bg-dark bg-opacity-75 text-white fs-8">
+                    </div>
+                    <div className="p-4 flex-grow-1 d-flex flex-column">
+                      <h5 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.12rem" }}>
+                        {member.name}
+                      </h5>
+                      <p className="fw-semibold mb-1" style={{ color: gbGreen, fontSize: "0.88rem" }}>
+                        {member.role}
+                      </p>
+                      <small className="d-block mb-3" style={{ color: "#5c4a42", fontSize: "0.8rem" }}>
                         {member.credentials}
-                      </span>
+                      </small>
+                      <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.9rem", lineHeight: 1.58 }}>
+                        {member.bio}
+                      </p>
                     </div>
-                    <div className="card-body p-4 text-center d-flex flex-column justify-content-between">
-                      <div>
-                        <h5 className="fw-bold mb-1 font-serif text-dark fs-5">{member.name}</h5>
-                        <p className="text-primary fs-7 fw-semibold mb-3">{member.role}</p>
-                        <p className="text-muted fs-7 mb-0 lh-base">{member.bio}</p>
-                      </div>
-                    </div>
-                  </div>
+                  </article>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Tier 2: Board of Trustees & Advisory Council */}
-          <div className="mb-5 pb-4">
-            <div className="d-flex align-items-center gap-3 mb-4 border-bottom pb-2">
-              <span className="round-36 rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold fs-7" style={{ width: "36px", height: "36px" }}>
-                02
-              </span>
-              <h3 className="fw-bold font-serif fs-4 mb-0 text-dark">Board of Trustees &amp; Scientific Advisory</h3>
-            </div>
-
+          {/* Tier 2: Board of Trustees & Scientific Advisory */}
+          <div className="mb-5 pb-3">
+            <h2
+              className="fw-bold mb-4"
+              style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}
+            >
+              Board of Trustees &amp; Scientific Advisory
+            </h2>
             <div className="row g-4">
               {boardAndAdvisory.map((adv, idx) => (
-                <div key={idx} className="col-md-4">
-                  <div className="card border-0 shadow-sm rounded-4 p-4 p-xl-5 h-100 bg-white border-top border-4 border-success">
-                    <span className="badge bg-light text-dark border mb-3 w-fit fs-8 fw-bold">
+                <div key={idx} className="col-12 col-md-4 d-flex">
+                  <div
+                    className="p-4 p-lg-5 w-100"
+                    style={{ backgroundColor: gbSage, borderRadius: "6px", borderLeft: `4px solid ${gbGreen}` }}
+                  >
+                    <small className="d-block fw-semibold mb-2" style={{ color: gbGreen }}>
                       {adv.institution}
-                    </span>
-                    <h5 className="fw-bold mb-1 font-serif text-dark fs-5">{adv.name}</h5>
-                    <p className="text-primary fs-7 fw-semibold mb-3">{adv.role}</p>
-                    <p className="text-muted fs-7 mb-0 lh-base">{adv.bio}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tier 3: Community Stewards & Eco-Guards (SMACON Blueprint Signature) */}
-          <div>
-            <div className="d-flex align-items-center gap-3 mb-4 border-bottom pb-2">
-              <span className="round-36 rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold fs-7" style={{ width: "36px", height: "36px" }}>
-                03
-              </span>
-              <h3 className="fw-bold font-serif fs-4 mb-0 text-dark">Community Technicians &amp; Eco-Guard Units</h3>
-            </div>
-
-            <p className="text-muted fs-6 mb-4">
-              In true alignment with our participatory ethos, we honor the community-elected youth, former hunters, and village technicians who maintain daily vigilance on the front lines.
-            </p>
-
-            <div className="row g-4">
-              {communityStewards.map((steward, idx) => (
-                <div key={idx} className="col-md-6 col-lg-4">
-                  <div className="card border-0 rounded-4 p-4 h-100 bg-light border-top border-4 border-success">
-                    <div className="d-flex justify-content-between align-items-center mb-2">
-                      <span className="badge bg-primary text-white fs-8">
-                        {steward.landscape}
-                      </span>
-                      <iconify-icon icon="lucide:shield-check" className="text-success fs-5"></iconify-icon>
-                    </div>
-
-                    <h4 className="fw-bold mb-2 text-dark font-sans fs-5">
-                      {steward.community}
+                    </small>
+                    <h4 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.2rem" }}>
+                      {adv.name}
                     </h4>
-
-                    <div className="mb-3">
-                      <span className="text-muted fs-8 text-uppercase tracking-wider fw-bold d-block mb-1">
-                        Field Representatives:
-                      </span>
-                      <div className="d-flex flex-wrap gap-1">
-                        {steward.representatives.map((rep, rIdx) => (
-                          <span key={rIdx} className="badge bg-white text-dark border fs-8">
-                            {rep}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <p className="text-muted fs-7 mb-0 lh-base">
-                      <strong>Operational Focus:</strong> {steward.focus}
+                    <p className="fw-semibold mb-3" style={{ color: "#5c4a42", fontSize: "0.88rem" }}>
+                      {adv.role}
+                    </p>
+                    <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.94rem", lineHeight: 1.62 }}>
+                      {adv.bio}
                     </p>
                   </div>
                 </div>
@@ -137,17 +94,63 @@ export default function Team() {
             </div>
           </div>
 
-          {/* Action CTA */}
-          <div className="text-center mt-5 pt-4">
-            <Link to="/contact" className="btn btn-outline-dark rounded-pill px-4 py-3 fw-bold me-2 text-decoration-none">
-              Inquire About Joining Field Operations
-            </Link>
-            <Link to="/donate" className="btn btn-primary rounded-pill px-4 py-3 fw-bold text-decoration-none" style={{ backgroundColor: "#155D27" }}>
-              Equip an Eco-Guard Patrol Unit
-            </Link>
+          {/* Tier 3: Community Technicians & Eco-Guard Units */}
+          <div>
+            <h2
+              className="fw-bold mb-2"
+              style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}
+            >
+              Community Technicians &amp; Eco-Guard Units
+            </h2>
+            <p className="mb-4" style={{ color: "#4a4a4a", maxWidth: "760px", fontSize: "1rem", lineHeight: 1.68 }}>
+              We honor the indigenous youth, former hunters, and village representatives who patrol the high-canopy ridges daily alongside Cross River National Park.
+            </p>
+
+            <div className="row g-4">
+              {communityStewards.map((steward, idx) => (
+                <div key={idx} className="col-12 col-md-6 col-lg-4 d-flex">
+                  <div
+                    className="p-4 w-100"
+                    style={{ backgroundColor: gbSage, borderRadius: "6px", borderLeft: `4px solid ${gbGreen}` }}
+                  >
+                    <h4 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.18rem" }}>
+                      {steward.community}
+                    </h4>
+                    <small className="d-block fw-semibold mb-3" style={{ color: gbGreen }}>
+                      {steward.landscape}
+                    </small>
+                    <div className="d-flex flex-wrap gap-1 mb-3">
+                      {steward.representatives.map((rep, rIdx) => (
+                        <span
+                          key={rIdx}
+                          className="px-2 py-1 fw-medium bg-white"
+                          style={{ borderRadius: "4px", fontSize: "0.8rem", color: "#10260e" }}
+                        >
+                          {rep}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.92rem", lineHeight: 1.58 }}>
+                      <strong>Operational Focus:</strong> {steward.focus}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-    </>
+
+      <EditorialCallout
+        title="Equip Our Frontline Forest Guardians"
+        beforeHighlight="Join our conservation community by supporting field kits, GPS units, and stipends for "
+        highlightText="community-elected Eco-Guards protecting Cross River’s wildlife"
+        afterHighlight=" every single day."
+        primaryLabel="Equip an Eco-Guard Unit"
+        primaryTo="/donate"
+        secondaryLabel="Inquire About Field Operations"
+        secondaryTo="/contact"
+      />
+    </div>
   );
 }

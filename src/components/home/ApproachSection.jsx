@@ -286,16 +286,16 @@ export default function ApproachSection() {
                       to={sec.link}
                       className="btn fw-semibold text-white text-capitalize d-inline-flex align-items-center justify-content-center text-decoration-none shadow-none"
                       style={{
-                        backgroundColor: "#EB6100",
-                        borderColor: "#EB6100",
+                        backgroundColor: "#6CA121",
+                        borderColor: "#6CA121",
                         borderRadius: "2px",
                         padding: "9px 24px",
                         fontSize: "0.9rem",
                         letterSpacing: "0.02em",
                         transition: "background-color 0.2s ease"
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#D45300")}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#EB6100")}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                     >
                       {sec.buttonText}
                     </Link>
@@ -386,8 +386,8 @@ export default function ApproachSection() {
                     to={sec.link}
                     className="btn fw-semibold text-white text-capitalize"
                     style={{
-                      backgroundColor: "#EB6100",
-                      borderColor: "#EB6100",
+                      backgroundColor: "#6CA121",
+                      borderColor: "#6CA121",
                       borderRadius: "2px",
                       padding: "8px 22px",
                       fontSize: "0.88rem"

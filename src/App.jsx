@@ -9,6 +9,7 @@ import ForestManagement from "./pages/ForestManagement";
 import ForestRestoration from "./pages/ForestRestoration";
 import BeeFarming from "./pages/BeeFarming";
 import PrimateSanctuaries from "./pages/PrimateSanctuaries";
+import Approach from "./pages/Approach";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import SuccessStory from "./pages/SuccessStory";
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="partners" element={<Partners />} />
 
           {/* Dedicated Program & Approach Pages */}
+          <Route path="approach" element={<Approach />} />
           <Route path="forest-management" element={<ForestManagement />} />
           <Route path="forest-restoration" element={<ForestRestoration />} />
           <Route path="bee-farming" element={<BeeFarming />} />

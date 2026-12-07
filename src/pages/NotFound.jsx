@@ -15,7 +15,7 @@ export default function NotFound() {
           <p className="text-muted fs-5 mb-3" style={{ maxWidth: "500px" }}>
             The page you are looking for might have been moved, renamed, or is temporarily unavailable.
           </p>
-          <Link to="/" className="btn btn-primary px-5 py-3 rounded-pill fw-bold text-dark shadow">
+          <Link to="/" className="btn btn-primary px-5 py-3 rounded-pill fw-bold text-white shadow">
             Back to Home
           </Link>
         </div>

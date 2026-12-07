@@ -92,13 +92,13 @@ export default function WelcomeSection() {
                   to="/about"
                   className="btn px-4 py-3 rounded-pill fw-bold text-uppercase text-white shadow-sm text-decoration-none d-inline-flex align-items-center"
                   style={{
-                    backgroundColor: "#0F471E",
+                    backgroundColor: "#6CA121",
                     letterSpacing: "1px",
                     fontSize: "0.85rem",
                     transition: "all 0.25s ease"
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#0B3315")}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#0F471E")}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                 >
                   SEE OUR PROFILE
                 </Link>

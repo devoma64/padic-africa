@@ -4,33 +4,45 @@ export const landscapesData = [
     name: "Afi Mountain Wildlife Sanctuary Corridor",
     location: "Boki LGA, Cross River State",
     hectares: "10,000+ ha core, 80,000+ ha buffer",
-    image: "/assets/images/portfolio/forest-management-patrol.jpg",
+    image: "/assets/images/landscapes/afi-mountain-forest.jpg",
+    caption: "Misty sunrise canopy over Afi Mountain Wildlife Sanctuary, Cross River State",
     species: ["Cross River Gorilla", "Drill Monkey", "Short-tailed Roundleaf Bat", "Grey-necked Picathartes"],
-    description: "A steep, mist-shrouded biodiversity refuge harboring critically endangered primates and rare endemic bats. PADIC-Africa mobilizes 16 buffer communities to maintain continuous Eco-Guard surveillance against logging incursions and bushmeat snares.",
+    description:
+      "A steep, mist-shrouded biodiversity refuge harboring critically endangered primates and rare endemic bats. PADIC-Africa mobilizes 16 buffer communities to maintain continuous Eco-Guard surveillance against logging incursions and bushmeat snares.",
     threats: "Illegal timber extraction, agricultural fires, commercial bushmeat hunting.",
-    interventions: "16-community Eco-Guard network, early-warning fire monitoring, peaceful chainsaw interdictions."
+    interventions: "16-community Eco-Guard network, early-warning fire monitoring, peaceful chainsaw interdictions.",
+    ctaLabel: "Learn more about forest defense",
+    ctaLink: "/forest-management",
   },
   {
     id: "rhoko-forest",
     name: "Rhoko Forest Primate Sanctuary",
     location: "Iko-Esai Community, Akamkpa LGA",
     hectares: "20,000 ha primary rainforest",
-    image: "/assets/images/portfolio/portfolio-img-4.jpg",
+    image: "/assets/images/wildlife/drill-monkey.jpg",
+    caption: "Endangered Drill Monkey — flagship primate of the Rhoko Forest Sanctuary",
     species: ["Drill Monkey (Mandrillus leucophaeus)", "Nigeria-Cameroon Chimpanzee", "Preuss's Red Colobus"],
-    description: "An intact canopy corridor connecting Cross River National Park with community lands. In partnership with CEPF, PADIC-Africa established the Esai Conservation Organisation (ECO), combining customary conservation by-laws with high-yield bush mango orchards and women garri processing.",
+    description:
+      "An intact canopy corridor connecting Cross River National Park with community lands. In partnership with CEPF, PADIC-Africa established the Esai Conservation Organisation (ECO), combining customary conservation by-laws with high-yield bush mango orchards and women garri processing.",
     threats: "Agricultural encroachment, illegal tree felling, hunting.",
-    interventions: "Customary sanctuary by-laws, Rhoko Primate Camp ecotourism, semi-mechanized cassava processing."
+    interventions: "Customary sanctuary by-laws, Rhoko Primate Camp ecotourism, semi-mechanized cassava processing.",
+    ctaLabel: "Read the Rhoko success story",
+    ctaLink: "/our-success-story",
   },
   {
     id: "ekuri-forest",
     name: "The Ekuri Community Forest Bloc",
     location: "Akamkpa LGA, Cross River State",
     hectares: "33,600 ha community-managed rainforest",
-    image: "/assets/images/portfolio/portfolio-img-2.jpg",
+    image: "/assets/images/wildlife/african-forest-elephant.jpg",
+    caption: "Primary rainforest watershed sheltering endangered forest elephants in Ekuri",
     species: ["Forest Elephants", "Endangered Primates", "White-bellied Pangolins", "Ancient Hardwoods"],
-    description: "Globally acclaimed as one of the largest continuously community-managed primary forests in West Africa. PADIC-Africa has championed the defense of Ekuri's customary land rights, successfully challenging unauthorized commercial logging concessions in court and state forums.",
+    description:
+      "Globally acclaimed as one of the largest continuously community-managed primary forests in West Africa. PADIC-Africa has championed the defense of Ekuri's customary land rights, successfully challenging unauthorized commercial logging concessions in court and state forums.",
     threats: "Industrial timber concessions, large-scale commercial monoculture expansion.",
-    interventions: "Legal advocacy, multi-stakeholder dispute resolution, participatory boundary demarcation."
+    interventions: "Legal advocacy, multi-stakeholder dispute resolution, participatory boundary demarcation.",
+    ctaLabel: "Explore customary governance",
+    ctaLink: "/governance",
   },
   {
     id: "edondon-okpon",
@@ -38,9 +50,13 @@ export const landscapesData = [
     location: "Obubra LGA, Cross River State",
     hectares: "15,000+ ha agrarian buffer corridor",
     image: "/assets/images/portfolio/forest-restoration-canopy.jpg",
+    caption: "Regenerating native hardwood corridors across Edondon & Okpon buffer lands",
     species: ["Avian Biodiversity", "Hornbills", "Indigenous Hardwood Seedlings"],
-    description: "A vital buffer landscape where agricultural expansion historically threatened pristine canopy. Through GEF-SGP and FAO/Sida programs, PADIC-Africa established Cocoa Farmer Field Schools and native tree nurseries to rehabilitate degraded corridors.",
+    description:
+      "A vital buffer landscape where agricultural expansion historically threatened pristine canopy. Through GEF-SGP and FAO/Sida programs, PADIC-Africa established Cocoa Farmer Field Schools and native tree nurseries to rehabilitate degraded corridors.",
     threats: "Slash-and-burn farming, illegal firewood extraction, loss of soil fertility.",
-    interventions: "Farmer Field Schools, shade-grown agroforestry, indigenous nursery germination, community REDD+ planning."
-  }
+    interventions: "Farmer Field Schools, shade-grown agroforestry, indigenous nursery germination, community REDD+ planning.",
+    ctaLabel: "Explore canopy restoration",
+    ctaLink: "/forest-restoration",
+  },
 ];

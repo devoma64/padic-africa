@@ -1,169 +1,155 @@
 import BannerInner from "../components/common/BannerInner";
+import EditorialCallout from "../components/common/EditorialCallout";
 import { executiveTeam, boardAndAdvisory, communityStewards } from "../data/teamData";
 import { partnersData } from "../data/partnersData";
 import { Link } from "react-router-dom";
 
 export default function AboutUs() {
+  const slabFont = "'Roboto', sans-serif";
+  const gbGreen = "#6ca121";
+  const gbGreenHover = "#5b891c";
+  const gbEarth = "#000000";
+  const gbSage = "#eef3ec";
+
   const pillars = [
     {
       title: "Sustainable Forest Management & Eco-Guard Surveillance",
       icon: "lucide:trees",
       number: "01",
       description:
-        "Community land-use and participatory forest management planning across Cross River State. We clarify boundary zones, establish community tree seedling nurseries, and deploy trained local Eco-Guards to halt illegal logging and chainsaw incursions across 80,000+ hectares."
+        "Community land-use and participatory forest management planning across Cross River State. We clarify boundary zones, establish community tree seedling nurseries, and deploy trained local Eco-Guards to halt illegal logging and chainsaw incursions across 80,000+ hectares.",
     },
     {
       title: "Primate Corridor & Biodiversity Conservation",
       icon: "lucide:compass",
       number: "02",
       description:
-        "Protecting vital biological corridors connecting Cross River National Park with community lands. In places like Rhoko Forest (Iko-Esai), we safeguard critically endangered drills, chimpanzees, and gorillas while developing low-impact community ecotourism."
+        "Protecting vital biological corridors connecting Cross River National Park with community lands. In places like Rhoko Forest (Iko-Esai), we safeguard critically endangered drills, chimpanzees, and gorillas while developing low-impact community ecotourism.",
     },
     {
       title: "Sustainable Agro-Livelihoods & Enterprise",
       icon: "lucide:coins",
       number: "03",
       description:
-        "Improving agricultural value chains (bush mango, modern beekeeping, shade cocoa, and cassava processing) to provide rural households with stable incomes (over ₦1.5M/ha) without destroying primary forest canopy. Supported by the DEVCON Multi-purpose Cooperative loan facilities."
+        "Improving agricultural value chains (bush mango, modern beekeeping, shade cocoa, and cassava processing) to provide rural households with stable incomes (over ₦1.5M/ha) without destroying primary forest canopy. Supported by the DEVCON Multi-purpose Cooperative loan facilities.",
     },
     {
       title: "Institutional Organizing, Customary By-Laws & Legal Defense",
       icon: "lucide:landmark",
       number: "04",
       description:
-        "Facilitating democratic community conservation authorities (such as the Esai Conservation Organisation) and providing legal defense for customary forest rights (such as the landmark Ekuri Forest defense against unauthorized logging concessions)."
-    }
+        "Facilitating democratic community conservation authorities (such as the Esai Conservation Organisation) and providing legal defense for customary forest rights (such as the landmark Ekuri Forest defense against unauthorized logging concessions).",
+    },
   ];
 
   return (
-    <>
-      <BannerInner 
-        title="About PADIC-Africa" 
-        breadcrumb="Who We Are" 
-        bgImage="/assets/images/backgrounds/aboutus-banner.jpg" 
+    <div className="bg-white">
+      <BannerInner
+        title="About PADIC-Africa"
+        subtitle="Two decades of community-rooted rainforest defense, primate sanctuary protection, and rural livelihood stewardship across Cross River State."
+        bgImage="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
       />
 
       {/* Organisational Identity & History */}
-      <section className="py-5 py-lg-11 bg-white">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-11 col-xl-10">
-              <div className="mb-4">
-                <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-                  Who We Are
-                </span>
-                <h2 className="display-5 fw-bold text-dark font-serif mb-4">
-                  Community-Led Conservation Rooted in Cross River State
-                </h2>
-              </div>
-
-              <div className="profile-text fs-5 text-dark lh-lg d-flex flex-column gap-4 mb-5">
-                <p className="mb-0">
-                  <strong>The Panacea for Developmental &amp; Infrastructural Challenges for Africa Initiative (PADIC-Africa)</strong>, originally established as <strong>Development Concerns (DEVCON)</strong> in 2001, is a non-governmental environmental organization dedicated to safeguarding the last intact tropical rainforests of Nigeria.
-                </p>
-
-                <p className="mb-0">
-                  Cross River State holds over 50% of Nigeria’s remaining primary tropical rainforest. These forests are globally celebrated biodiversity hotspots, providing habitat to endemic and endangered species including the <strong>Cross River gorilla</strong>, the <strong>drill monkey</strong>, the <strong>Nigeria-Cameroon chimpanzee</strong>, and the <strong>white-bellied pangolin</strong>.
-                </p>
-
-                <div className="p-4 rounded-4 bg-light border-start border-4 border-success">
-                  <h4 className="fw-bold font-serif mb-2 text-dark">Our Core Vision</h4>
-                  <p className="mb-0 fs-5 text-muted">
-                    <em>A physically and environmentally healthy society with sustained rural economic prosperity and thriving biodiversity corridors across West Africa.</em>
-                  </p>
-                </div>
-              </div>
-
-              {/* Four Focus Pillars */}
-              <div className="mb-5">
-                <h3 className="display-6 fw-bold text-dark font-serif mb-4">
-                  Our Strategic Framework
-                </h3>
-                <div className="row g-4">
-                  {pillars.map((item, idx) => (
-                    <div key={idx} className="col-md-6">
-                      <div className="card border-0 shadow-sm p-4 p-xl-5 rounded-4 h-100 bg-white border-top border-4 border-success">
-                        <div className="d-flex align-items-center justify-content-between mb-3">
-                          <span
-                            className="round-45 rounded-circle bg-light text-success d-flex align-items-center justify-content-center"
-                            style={{ width: "48px", height: "48px" }}
-                          >
-                            <iconify-icon icon={item.icon} className="fs-5 text-success"></iconify-icon>
-                          </span>
-                          <span className="display-6 fw-bold text-success font-serif">{item.number}</span>
-                        </div>
-                        <h4 className="fw-bold mb-3 font-sans fs-5 text-dark">{item.title}</h4>
-                        <p className="text-muted fs-6 mb-0 lh-base">{item.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Leadership Team (SMACON-Inspired Architecture) */}
-      <section className="py-5 py-lg-11 bg-light border-top border-bottom">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-              Governance &amp; Leadership
-            </span>
-            <h2 className="display-5 fw-bold mb-3 font-serif text-dark">
-              Executive Leadership
-            </h2>
-            <p className="fs-5 text-muted mb-0" style={{ maxWidth: "750px", margin: "0 auto" }}>
-              Our executive team combines decades of field ecology, grassroots community mobilization, and institutional accountability.
-            </p>
-          </div>
-
-          <div className="row g-4 mb-5">
-            {executiveTeam.map((member) => (
-              <div key={member.id} className="col-sm-6 col-lg-3">
-                <div className="card border-0 shadow-sm overflow-hidden h-100 rounded-4 bg-white">
-                  <div style={{ height: "280px" }} className="overflow-hidden position-relative">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-100 h-100 object-fit-cover"
-                    />
-                    <span className="position-absolute bottom-0 start-0 m-3 badge bg-dark bg-opacity-75 text-white fs-8">
-                      {member.credentials}
-                    </span>
-                  </div>
-                  <div className="card-body p-4 text-center">
-                    <h5 className="fw-bold mb-1 font-serif text-dark fs-5">{member.name}</h5>
-                    <p className="text-primary fs-7 fw-semibold mb-2">{member.role}</p>
-                    <p className="text-muted fs-7 mb-0 lh-base">{member.bio}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Board & Advisory Council */}
-          <div className="mt-5 pt-4">
-            <div className="text-center mb-4">
-              <h3 className="display-6 fw-bold font-serif text-dark mb-2">
-                Board of Trustees &amp; Advisory Council
-              </h3>
-              <p className="fs-6 text-muted">
-                Guiding institutional strategy, environmental policy advocacy, and scientific monitoring rigor.
+      <section className="py-5" style={{ paddingTop: "4rem", paddingBottom: "3.5rem" }}>
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <div className="row align-items-center g-4 g-lg-5 mb-5">
+            <div className="col-12 col-lg-7">
+              <h2
+                className="fw-bold mb-4"
+                style={{
+                  fontFamily: slabFont,
+                  color: gbEarth,
+                  fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)",
+                  lineHeight: 1.2,
+                }}
+              >
+                Community-Led Conservation Rooted in Cross River State
+              </h2>
+              <p className="mb-3" style={{ fontSize: "1.05rem", lineHeight: 1.72, color: "#333333" }}>
+                <strong>The Panacea for Developmental &amp; Infrastructural Challenges for Africa Initiative (PADIC-Africa)</strong>, originally established as <strong>Development Concerns (DEVCON)</strong> in 2001, is a non-governmental environmental organization dedicated to safeguarding the last intact tropical rainforests of Nigeria.
               </p>
+              <p className="mb-4" style={{ fontSize: "1rem", lineHeight: 1.72, color: "#4a4a4a" }}>
+                Cross River State holds over 50% of Nigeria’s remaining primary tropical rainforest—a globally celebrated biodiversity hotspot harboring the <strong>Cross River gorilla</strong>, the <strong>drill monkey</strong>, the <strong>Nigeria-Cameroon chimpanzee</strong>, and the <strong>white-bellied pangolin</strong>.
+              </p>
+
+              <div
+                className="p-4"
+                style={{
+                  backgroundColor: gbSage,
+                  borderRadius: "6px",
+                  borderLeft: `4px solid ${gbGreen}`,
+                }}
+              >
+                <h4 className="fw-bold mb-2" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.2rem" }}>
+                  Our Core Vision
+                </h4>
+                <p className="mb-0" style={{ fontFamily: slabFont, color: "#2c2c2c", fontSize: "1.02rem", lineHeight: 1.6 }}>
+                  A physically and environmentally healthy society with{" "}
+                  <em style={{ fontStyle: "normal", fontWeight: 600 }}>
+                    sustained rural economic prosperity and thriving biodiversity corridors
+                  </em>{" "}
+                  across West Africa.
+                </p>
+              </div>
             </div>
 
+            <div className="col-12 col-lg-5">
+              <figure className="mb-0">
+                <div className="overflow-hidden shadow-sm" style={{ borderRadius: "4px", aspectRatio: "4 / 3" }}>
+                  <img
+                    src="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
+                    alt="PADIC-Africa leadership and community Eco-Guards at Cross River National Park"
+                    className="w-100 h-100 object-fit-cover"
+                    style={{ objectPosition: "center 25%" }}
+                  />
+                </div>
+                <figcaption
+                  className="mt-2 ps-3"
+                  style={{ fontSize: "0.85rem", color: gbEarth, borderLeft: `1px solid ${gbGreen}` }}
+                >
+                  PADIC-Africa leadership &amp; Eco-Guard patrol units in partnership with Cross River National Park
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          {/* Four Strategic Pillars */}
+          <div className="pt-3">
+            <h3
+              className="fw-bold mb-4"
+              style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.65rem, 3vw, 2.2rem)" }}
+            >
+              Our Strategic Framework
+            </h3>
             <div className="row g-4">
-              {boardAndAdvisory.map((adv, idx) => (
-                <div key={idx} className="col-md-4">
-                  <div className="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
-                    <span className="badge bg-light text-dark border mb-2 w-fit fs-8 fw-bold">
-                      {adv.institution}
-                    </span>
-                    <h5 className="fw-bold mb-1 text-dark font-sans">{adv.name}</h5>
-                    <p className="text-primary fs-7 fw-semibold mb-3">{adv.role}</p>
-                    <p className="text-muted fs-7 mb-0 lh-base">{adv.bio}</p>
+              {pillars.map((item, idx) => (
+                <div key={idx} className="col-12 col-md-6 d-flex">
+                  <div
+                    className="p-4 p-lg-5 w-100"
+                    style={{
+                      backgroundColor: gbSage,
+                      borderRadius: "6px",
+                      borderLeft: `4px solid ${gbGreen}`,
+                    }}
+                  >
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <span
+                        className="rounded-circle d-inline-flex align-items-center justify-content-center text-white"
+                        style={{ width: "44px", height: "44px", backgroundColor: gbGreen }}
+                      >
+                        <iconify-icon icon={item.icon} className="fs-5"></iconify-icon>
+                      </span>
+                      <span className="fw-bold fs-4" style={{ fontFamily: slabFont, color: gbGreen }}>
+                        {item.number}
+                      </span>
+                    </div>
+                    <h4 className="fw-bold mb-3" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.22rem" }}>
+                      {item.title}
+                    </h4>
+                    <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.96rem", lineHeight: 1.66 }}>
+                      {item.description}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -172,45 +158,92 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Community Technicians & Eco-Guards (SMACON Blueprint Signature) */}
-      <section className="py-5 py-lg-11 bg-white">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-              Frontline Stewards
-            </span>
-            <h2 className="display-5 fw-bold mb-3 font-serif text-dark">
-              Community Technicians &amp; Eco-Guards
-            </h2>
-            <p className="fs-5 text-muted mb-0" style={{ maxWidth: "800px", margin: "0 auto" }}>
-              Mirroring our participatory philosophy, we proudly recognize the indigenous village representatives, former hunters, and youth assemblies safeguarding high-canopy ridges across Cross River State.
-            </p>
+      {/* Executive Leadership Preview */}
+      <section className="py-5" style={{ backgroundColor: "#fafcf9" }}>
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2
+                className="fw-bold mb-2"
+                style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}
+              >
+                Executive Leadership &amp; Governance
+              </h2>
+              <p className="mb-0" style={{ color: "#4a4a4a", maxWidth: "680px" }}>
+                Combining decades of field ecology, grassroots community mobilization, and audited NGO accountability.
+              </p>
+            </div>
+            <Link
+              to="/team"
+              className="btn fw-semibold text-white d-inline-flex align-items-center gap-2 text-decoration-none"
+              style={{
+                backgroundColor: gbGreen,
+                borderRadius: "6rem",
+                padding: "0.75rem 1.6rem",
+                fontFamily: slabFont,
+                fontSize: "0.92rem",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = gbGreenHover)}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = gbGreen)}
+            >
+              <span>Meet full team</span>
+              <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+            </Link>
           </div>
 
-          <div className="row g-4">
-            {communityStewards.map((steward, idx) => (
-              <div key={idx} className="col-md-6 col-lg-4">
-                <div className="card border-0 rounded-4 p-4 h-100 bg-light border-top border-4 border-success">
-                  <span className="badge bg-primary text-white fs-8 w-fit mb-2">
-                    {steward.landscape}
-                  </span>
-                  <h4 className="fw-bold mb-2 text-dark font-sans fs-5">
-                    {steward.community}
-                  </h4>
-                  <div className="mb-3">
-                    <span className="text-muted fs-8 text-uppercase tracking-wider fw-bold d-block mb-1">
-                      Field Representatives:
-                    </span>
-                    <div className="d-flex flex-wrap gap-1">
-                      {steward.representatives.map((rep, rIdx) => (
-                        <span key={rIdx} className="badge bg-white text-dark border fs-8">
-                          {rep}
-                        </span>
-                      ))}
-                    </div>
+          <div className="row g-4 mb-5">
+            {executiveTeam.map((member) => (
+              <div key={member.id} className="col-12 col-sm-6 col-lg-3 d-flex">
+                <article
+                  className="w-100 d-flex flex-column overflow-hidden"
+                  style={{ backgroundColor: gbSage, borderRadius: "6px" }}
+                >
+                  <div style={{ aspectRatio: "4 / 3", overflow: "hidden" }}>
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-100 h-100 object-fit-cover"
+                      style={{ objectPosition: "center top" }}
+                    />
                   </div>
-                  <p className="text-muted fs-7 mb-0 lh-base">
-                    <strong>Operational Focus:</strong> {steward.focus}
+                  <div className="p-4 flex-grow-1 d-flex flex-column">
+                    <h5 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.1rem" }}>
+                      {member.name}
+                    </h5>
+                    <p className="fw-semibold mb-2" style={{ color: gbGreen, fontSize: "0.86rem" }}>
+                      {member.role}
+                    </p>
+                    <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.88rem", lineHeight: 1.55 }}>
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+
+          {/* Board & Advisory */}
+          <h3 className="fw-bold mb-4" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.6rem" }}>
+            Board of Trustees &amp; Scientific Advisory
+          </h3>
+          <div className="row g-4">
+            {boardAndAdvisory.map((adv, idx) => (
+              <div key={idx} className="col-12 col-md-4 d-flex">
+                <div
+                  className="p-4 w-100 bg-white shadow-sm"
+                  style={{ borderRadius: "6px", borderLeft: `4px solid ${gbGreen}` }}
+                >
+                  <small className="d-block fw-semibold mb-1" style={{ color: gbGreen }}>
+                    {adv.institution}
+                  </small>
+                  <h5 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.12rem" }}>
+                    {adv.name}
+                  </h5>
+                  <p className="fw-semibold mb-2" style={{ color: "#5c4a42", fontSize: "0.86rem" }}>
+                    {adv.role}
+                  </p>
+                  <p className="mb-0" style={{ color: "#4a4a4a", fontSize: "0.9rem", lineHeight: 1.58 }}>
+                    {adv.bio}
                   </p>
                 </div>
               </div>
@@ -219,43 +252,77 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Partners Ribbon */}
-      <section className="py-5 bg-light border-top">
-        <div className="container">
-          <div className="text-center mb-4">
-            <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-              Global Support Network
-            </span>
-            <h3 className="display-6 fw-bold font-serif mb-2">
-              Our International Partners &amp; Grantmakers
-            </h3>
-            <p className="fs-6 text-muted">
-              Working hand-in-hand with verified environmental foundations and multilateral programs.
-            </p>
-          </div>
-
-          <div className="row g-3 justify-content-center">
-            {partnersData.map((p, idx) => (
-              <div key={idx} className="col-md-4 col-lg-2 text-center">
-                <div className="p-3 bg-white rounded-3 border h-100 d-flex flex-column justify-content-center align-items-center">
-                  <iconify-icon icon="lucide:award" className="fs-3 text-success mb-2"></iconify-icon>
-                  <strong className="fs-7 text-dark">{p.name}</strong>
-                  <small className="text-muted fs-8">{p.role}</small>
+      {/* Community Technicians & Partners Summary */}
+      <section className="py-5">
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <h2
+            className="fw-bold mb-4"
+            style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.65rem, 3vw, 2.2rem)" }}
+          >
+            Community Technicians &amp; Eco-Guard Units
+          </h2>
+          <div className="row g-4 mb-5">
+            {communityStewards.map((steward, idx) => (
+              <div key={idx} className="col-12 col-md-6 col-lg-4 d-flex">
+                <div
+                  className="p-4 w-100"
+                  style={{ backgroundColor: gbSage, borderRadius: "6px", borderLeft: `4px solid ${gbGreen}` }}
+                >
+                  <h4 className="fw-bold mb-1" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.15rem" }}>
+                    {steward.community}
+                  </h4>
+                  <small className="d-block fw-semibold mb-3" style={{ color: gbGreen }}>
+                    {steward.landscape}
+                  </small>
+                  <div className="d-flex flex-wrap gap-1 mb-3">
+                    {steward.representatives.map((rep, rIdx) => (
+                      <span
+                        key={rIdx}
+                        className="px-2 py-1 fw-medium bg-white"
+                        style={{ borderRadius: "4px", fontSize: "0.8rem", color: "#10260e" }}
+                      >
+                        {rep}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.9rem", lineHeight: 1.55 }}>
+                    <strong>Focus:</strong> {steward.focus}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-5">
-            <Link to="/contact" className="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold text-decoration-none me-2">
-              Explore Partnership Opportunities
-            </Link>
-            <Link to="/donate" className="btn btn-primary rounded-pill px-4 py-2 fw-bold text-decoration-none">
-              Support Our Mission
-            </Link>
+          <h3 className="fw-bold mb-4" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.6rem" }}>
+            International Partners &amp; Grantmakers
+          </h3>
+          <div className="row g-3">
+            {partnersData.map((p, idx) => (
+              <div key={idx} className="col-6 col-md-4 col-lg-2 d-flex">
+                <div
+                  className="p-3 w-100 text-center d-flex flex-column justify-content-center align-items-center"
+                  style={{ backgroundColor: gbSage, borderRadius: "6px" }}
+                >
+                  <iconify-icon icon="lucide:award" className="fs-4 mb-2" style={{ color: gbGreen }}></iconify-icon>
+                  <strong style={{ color: gbEarth, fontSize: "0.88rem", fontFamily: slabFont }}>{p.name}</strong>
+                  <small style={{ color: "#5c4a42", fontSize: "0.78rem" }}>{p.role}</small>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-    </>
+
+      <EditorialCallout
+        title="Stand With Cross River’s Rainforest Custodians"
+        beforeHighlight="Every partnership and contribution strengthens "
+        highlightText="indigenous forest governance, primate protection, and rural livelihoods"
+        afterHighlight=" across Nigeria’s last primary canopies."
+        primaryLabel="Support Our Mission"
+        primaryTo="/donate"
+        secondaryLabel="Contact Us"
+        secondaryTo="/contact"
+      />
+    </div>
   );
 }

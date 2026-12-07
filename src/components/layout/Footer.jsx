@@ -14,13 +14,6 @@ export default function Footer() {
     }
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
-
   return (
     <footer
       className="position-relative text-white overflow-hidden"
@@ -140,20 +133,20 @@ export default function Footer() {
                     style={{
                       height: "46px",
                       borderRadius: "1px",
-                      backgroundColor: "#F4D2B8", // SMACON light apricot subscribe button
+                      backgroundColor: "#6CA121",
                       border: "none",
-                      color: "#EB6100",
+                      color: "#FFFFFF",
                       fontSize: "0.92rem",
                       fontWeight: 700,
                       letterSpacing: "0.06em"
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = "#EB6100";
+                      e.currentTarget.style.backgroundColor = "#5b891c";
                       e.currentTarget.style.color = "#FFFFFF";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = "#F4D2B8";
-                      e.currentTarget.style.color = "#EB6100";
+                      e.currentTarget.style.backgroundColor = "#6CA121";
+                      e.currentTarget.style.color = "#FFFFFF";
                     }}
                   >
                     SUBSCRIBE
@@ -257,39 +250,26 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Orange Rectangular DONATE Button & Back to top */}
-          <div className="col-12 col-md-4 text-start text-md-end d-flex flex-column align-items-start align-items-md-end justify-content-between">
-            {/* SMACON-Style Bright Orange DONATE Button */}
+          {/* Column 3: Brand Green Rectangular DONATE Button */}
+          <div className="col-12 col-md-4 text-start text-md-end d-flex flex-column align-items-start align-items-md-end">
             <div className="w-100 mb-4" style={{ maxWidth: "240px" }}>
               <Link
                 to="/donate"
                 className="btn w-100 fw-bold text-white text-uppercase d-flex align-items-center justify-content-center shadow-none"
                 style={{
-                  backgroundColor: "#EB6100",
-                  borderColor: "#EB6100",
+                  backgroundColor: "#6CA121",
+                  borderColor: "#6CA121",
                   borderRadius: "2px",
                   height: "44px",
                   fontSize: "0.95rem",
                   letterSpacing: "0.06em",
                   transition: "background-color 0.2s ease"
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#D45300")}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#EB6100")}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
               >
                 DONATE
               </Link>
-            </div>
-
-            {/* Back to Top Link */}
-            <div>
-              <button
-                type="button"
-                onClick={scrollToTop}
-                className="btn btn-link p-0 text-white text-opacity-75 text-decoration-underline hover-white fs-8 border-0 shadow-none"
-                style={{ cursor: "pointer" }}
-              >
-                Back to Top
-              </button>
             </div>
           </div>
 

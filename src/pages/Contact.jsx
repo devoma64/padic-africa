@@ -6,8 +6,8 @@ export default function Contact() {
     <>
       <BannerInner
         title="Contact PADIC-Africa"
-        breadcrumb="Get In Touch"
-        bgImage="/assets/images/backgrounds/aboutus-banner.jpg"
+        subtitle="Connect with our Calabar Secretariat or Obubra field coordination base regarding grants, research collaborations, or community partnerships."
+        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
       />
 
       <ContactSection />

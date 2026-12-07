@@ -89,25 +89,30 @@ export default function Donate() {
 
   return (
     <>
-      <BannerInner title="Support Our Mission" breadcrumb="Donate & Partner" />
+      <BannerInner
+        title="Support Frontline Rainforest Protection"
+        subtitle="100% of every designated contribution directly equips indigenous Eco-Guards, funds native tree nurseries, and safeguards Cross River wildlife."
+        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
+      />
 
-      <section className="py-5 bg-light position-relative">
-        <div className="container">
+      <section className="py-5 bg-white position-relative" style={{ paddingTop: "3.5rem" }}>
+        <div className="container" style={{ maxWidth: "1140px" }}>
           <div className="row justify-content-center">
             <div className="col-lg-10 col-xl-9">
               
               {/* Header */}
               <div className="text-center mb-5">
-                <span
-                  className="d-inline-block fw-bold mb-2 text-uppercase"
-                  style={{ color: "#EB6100", fontSize: "0.95rem", letterSpacing: "0.06em" }}
+                <h2
+                  className="fw-bold mb-3"
+                  style={{
+                    fontFamily: "'Roboto', sans-serif",
+                    color: "#000000",
+                    fontSize: "clamp(1.8rem, 3.2vw, 2.5rem)",
+                  }}
                 >
-                  DIRECT CONSERVATION IMPACT
-                </span>
-                <h2 className="display-6 fw-bold mb-3 font-sans text-dark">
                   Power Frontline Rainforest Protection
                 </h2>
-                <p className="fs-6 text-muted mb-0" style={{ maxWidth: "680px", margin: "0 auto", lineHeight: 1.65 }}>
+                <p className="fs-6 mb-0" style={{ color: "#4a4a4a", maxWidth: "680px", margin: "0 auto", lineHeight: 1.65 }}>
                   100% of your tax-effective donations directly equip indigenous Eco-Guards, fund native tree nurseries, and safeguard primary rainforest habitats across Cross River State.
                 </p>
               </div>
@@ -134,7 +139,9 @@ export default function Donate() {
                     <button
                       onClick={() => setPaymentSuccess(null)}
                       className="btn fw-semibold text-white px-4 py-2"
-                      style={{ backgroundColor: "#EB6100", borderRadius: "2px" }}
+                      style={{ backgroundColor: "#6CA121", borderRadius: "2px", border: "none" }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                     >
                       Make Another Donation
                     </button>
@@ -165,8 +172,8 @@ export default function Donate() {
                               className="w-100 p-3 text-start border transition-all h-100"
                               style={{
                                 borderRadius: "3px",
-                                backgroundColor: isSelected ? "#FDF5EE" : "#FFFFFF",
-                                borderColor: isSelected ? "#EB6100" : "#E2E8F0",
+                                backgroundColor: isSelected ? "#eef3ec" : "#FFFFFF",
+                                borderColor: isSelected ? "#6CA121" : "#E2E8F0",
                                 borderWidth: isSelected ? "2px" : "1px",
                                 cursor: "pointer"
                               }}
@@ -174,7 +181,7 @@ export default function Donate() {
                               <span
                                 className="d-block fw-bold"
                                 style={{
-                                  color: isSelected ? "#EB6100" : "#1A202C",
+                                  color: isSelected ? "#6CA121" : "#1A202C",
                                   fontSize: "1.1rem"
                                 }}
                               >
@@ -200,7 +207,7 @@ export default function Donate() {
                         placeholder="Or enter custom amount in Naira (min ₦500)"
                         value={customAmount}
                         onChange={(e) => setCustomAmount(e.target.value)}
-                        style={{ borderColor: customAmount ? "#EB6100" : "#E2E8F0" }}
+                        style={{ borderColor: customAmount ? "#6CA121" : "#E2E8F0" }}
                       />
                     </div>
                   </div>
@@ -267,8 +274,8 @@ export default function Donate() {
                       disabled={isProcessing}
                       className="btn fw-bold text-white d-inline-flex align-items-center justify-content-center text-uppercase w-100 w-sm-auto"
                       style={{
-                        backgroundColor: "#EB6100",
-                        borderColor: "#EB6100",
+                        backgroundColor: "#6CA121",
+                        borderColor: "#6CA121",
                         borderRadius: "2px",
                         padding: "12px 36px",
                         fontSize: "0.95rem",
@@ -276,8 +283,8 @@ export default function Donate() {
                         minWidth: "220px",
                         transition: "background-color 0.2s ease"
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#D45300")}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#EB6100")}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                     >
                       {isProcessing ? (
                         <>
@@ -358,8 +365,16 @@ export default function Donate() {
                     </ul>
                     <Link
                       to="/contact"
-                      className="btn btn-outline-dark fw-bold text-uppercase py-2 text-decoration-none mt-auto"
-                      style={{ borderRadius: "2px", fontSize: "0.85rem" }}
+                      className="btn fw-bold text-white text-uppercase py-2 text-decoration-none mt-auto"
+                      style={{
+                        backgroundColor: "#6CA121",
+                        borderColor: "#6CA121",
+                        borderRadius: "2px",
+                        fontSize: "0.85rem",
+                        transition: "background-color 0.2s ease",
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
                     >
                       Contact Secretariat
                     </Link>

@@ -72,7 +72,7 @@ export default function SignIn() {
                 <a href="#!" className="text-primary text-decoration-none fw-semibold">Forgot password?</a>
               </div>
 
-              <button type="submit" className="btn btn-primary w-100 py-3 rounded-pill fw-bold text-dark mt-2 shadow-sm">
+              <button type="submit" className="btn btn-primary w-100 py-3 rounded-pill fw-bold text-white mt-2 shadow-sm">
                 Sign In
               </button>
             </form>

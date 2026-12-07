@@ -1,94 +1,91 @@
 import BannerInner from "../components/common/BannerInner";
+import EditorialCallout from "../components/common/EditorialCallout";
 import { partnersData } from "../data/partnersData";
-import { Link } from "react-router-dom";
 
 export default function Partners() {
+  const slabFont = "'Roboto', sans-serif";
+  const gbGreen = "#6ca121";
+  const gbEarth = "#000000";
+  const gbSage = "#eef3ec";
+
   return (
-    <>
+    <div className="bg-white">
       <BannerInner
-        title="Global Partners & Funders"
-        breadcrumb="Institutional Alliances"
-        bgImage="/assets/images/backgrounds/aboutus-banner.jpg"
+        title="Global Partners & Conservation Funders"
+        subtitle="Working in audited, transparent collaboration with leading international conservation funds, United Nations agencies, and European foundations."
+        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
       />
 
-      <section className="py-5 py-lg-11 bg-white">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">
-              Collaborative Network
-            </span>
-            <h2 className="display-5 fw-bold mb-3 font-serif text-dark">
+      <section className="py-5" style={{ paddingTop: "4rem" }}>
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <div className="mb-5" style={{ maxWidth: "780px" }}>
+            <h2
+              className="fw-bold mb-3"
+              style={{ fontFamily: slabFont, color: gbEarth, fontSize: "clamp(1.75rem, 3vw, 2.35rem)" }}
+            >
               Our International Partners &amp; Grantmakers
             </h2>
-            <p className="fs-5 text-muted mb-0" style={{ maxWidth: "800px", margin: "0 auto" }}>
-              PADIC-Africa works in trusted, audited cooperation with leading global conservation funds, multilateral United Nations agencies, and European foundations to protect Nigeria's rainforests.
+            <p className="mb-0" style={{ color: "#4a4a4a", fontSize: "1.02rem", lineHeight: 1.7 }}>
+              PADIC-Africa works hand-in-hand with multilateral conservation institutions, Cross River National Park, and international NGOs to deliver measurable rainforest protection and rural enterprise outcomes.
             </p>
           </div>
 
-          <div className="row g-4 mb-5 pb-4">
+          <div className="row g-4">
             {partnersData.map((partner, idx) => (
-              <div key={idx} className="col-md-6 col-lg-4">
-                <div className="card border-0 shadow-sm rounded-4 p-4 p-xl-5 h-100 bg-light border-top border-4 border-success d-flex flex-column justify-content-between">
+              <div key={idx} className="col-12 col-md-6 col-lg-4 d-flex">
+                <div
+                  className="p-4 p-lg-5 w-100 d-flex flex-column justify-content-between"
+                  style={{
+                    backgroundColor: gbSage,
+                    borderRadius: "6px",
+                    borderLeft: `4px solid ${gbGreen}`,
+                  }}
+                >
                   <div>
-                    <div className="d-flex align-items-center justify-content-between mb-3">
-                      <span className="badge bg-primary text-white fs-8">
+                    <div className="d-flex justify-content-between align-items-center mb-2">
+                      <span className="fw-semibold" style={{ color: gbGreen, fontSize: "0.84rem" }}>
                         {partner.role}
                       </span>
-                      <span className="badge bg-white text-dark border fs-8">
+                      <span className="px-2 py-1 bg-white fw-medium" style={{ borderRadius: "4px", fontSize: "0.78rem", color: gbEarth }}>
                         {partner.country}
                       </span>
                     </div>
-
-                    <h4 className="fw-bold font-serif text-dark fs-5 mb-2">
+                    <h4 className="fw-bold mb-3" style={{ fontFamily: slabFont, color: gbEarth, fontSize: "1.22rem" }}>
                       {partner.name}
                     </h4>
-
-                    <p className="text-muted fs-6 mb-3 lh-base">
+                    <p className="mb-4" style={{ color: "#3a3a3a", fontSize: "0.95rem", lineHeight: 1.62 }}>
                       <strong>Program Focus:</strong> {partner.focus}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-top d-flex justify-content-between align-items-center text-muted fs-8">
-                    <span className="text-success fw-semibold">
-                      <iconify-icon icon="lucide:check-circle" className="me-1"></iconify-icon>
-                      Active Partnership
-                    </span>
-                    <iconify-icon icon="lucide:arrow-up-right" className="fs-6 text-dark"></iconify-icon>
+                  <div
+                    className="pt-3 d-flex align-items-center gap-2 fw-semibold"
+                    style={{
+                      borderTop: "1px solid rgba(16, 38, 14, 0.08)",
+                      color: gbGreen,
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    <iconify-icon icon="lucide:check-circle" className="fs-6"></iconify-icon>
+                    <span>Active Partnership</span>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-
-          {/* Become an Institutional Partner Banner */}
-          <div
-            className="p-4 p-lg-5 rounded-4 text-white text-center"
-            style={{ background: "linear-gradient(135deg, #0A2413 0%, #155D27 100%)" }}
-          >
-            <div className="row justify-content-center">
-              <div className="col-lg-8">
-                <span className="badge bg-white text-dark fw-bold mb-3 text-uppercase tracking-wider fs-8">
-                  Grant Collaboration
-                </span>
-                <h3 className="display-6 fw-bold font-serif text-white mb-3">
-                  Partner with Cross River’s Frontline Defenders
-                </h3>
-                <p className="fs-6 text-white text-opacity-90 mb-4 lh-base">
-                  Are you an environmental grantmaker, philanthropic foundation, or academic institution looking to fund verifiable, community-owned conservation with rigorous field tracking and audited compliance?
-                </p>
-                <div className="d-flex justify-content-center gap-3 flex-wrap">
-                  <Link to="/contact" className="btn btn-light btn-lg px-4 py-3 rounded-pill fw-bold text-dark text-decoration-none shadow">
-                    Initiate Partnership Inquiry
-                  </Link>
-                  <Link to="/donate" className="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold text-decoration-none">
-                    Support Our Programs
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-    </>
+
+      <EditorialCallout
+        title="Partner with Cross River’s Frontline Defenders"
+        beforeHighlight="Are you a conservation foundation, research institution, or corporate partner seeking "
+        highlightText="verifiable, community-owned rainforest impact with audited compliance"
+        afterHighlight="? Let’s collaborate on protecting West Africa’s primary canopy."
+        primaryLabel="Initiate Partnership Inquiry"
+        primaryTo="/contact"
+        secondaryLabel="Support Our Programs"
+        secondaryTo="/donate"
+      />
+    </div>
   );
 }
