@@ -1,16 +1,36 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { sendNewsletterSubscription } from "../../services/mailService";
 
 export default function Footer() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email) {
+    setSubscribeError("");
+    if (!firstName.trim() || !lastName.trim() || !email.trim()) {
+      setSubscribeError("Please enter your first name, last name, and email address.");
+      return;
+    }
+
+    setIsSubscribing(true);
+    try {
+      await sendNewsletterSubscription({ firstName, lastName, email });
       setSubscribed(true);
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+    } catch (err) {
+      setSubscribeError(
+        err?.message || "Unable to complete subscription right now. Please try again."
+      );
+    } finally {
+      setIsSubscribing(false);
     }
   };
 
@@ -129,6 +149,7 @@ export default function Footer() {
                 <div className="col-12 col-sm-6">
                   <button
                     type="submit"
+                    disabled={isSubscribing}
                     className="btn w-100 fw-bold text-uppercase d-inline-flex align-items-center justify-content-center shadow-none transition-all"
                     style={{
                       height: "46px",
@@ -138,21 +159,35 @@ export default function Footer() {
                       color: "#FFFFFF",
                       fontSize: "0.92rem",
                       fontWeight: 700,
-                      letterSpacing: "0.06em"
+                      letterSpacing: "0.06em",
+                      opacity: isSubscribing ? 0.8 : 1,
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = "#5b891c";
-                      e.currentTarget.style.color = "#FFFFFF";
+                      if (!isSubscribing) {
+                        e.currentTarget.style.backgroundColor = "#5b891c";
+                        e.currentTarget.style.color = "#FFFFFF";
+                      }
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = "#6CA121";
-                      e.currentTarget.style.color = "#FFFFFF";
+                      if (!isSubscribing) {
+                        e.currentTarget.style.backgroundColor = "#6CA121";
+                        e.currentTarget.style.color = "#FFFFFF";
+                      }
                     }}
                   >
-                    SUBSCRIBE
+                    {isSubscribing ? "SUBSCRIBING..." : "SUBSCRIBE"}
                   </button>
                 </div>
               </div>
+              {subscribeError && (
+                <div
+                  className="mt-2 px-3 py-2 text-white fs-8 text-start"
+                  style={{ backgroundColor: "rgba(185, 28, 28, 0.88)", borderRadius: "2px" }}
+                  role="alert"
+                >
+                  {subscribeError}
+                </div>
+              )}
             </form>
           )}
         </div>
