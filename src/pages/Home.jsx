@@ -6,6 +6,7 @@ import TrustVerificationRibbon from "../components/home/TrustVerificationRibbon"
 import CommunityStewardsSection from "../components/home/CommunityStewardsSection";
 import TestimonialsSection from "../components/home/TestimonialsSection";
 import ProvenResultsSection from "../components/home/ProvenResultsSection";
+import PartnersSection from "../components/home/PartnersSection";
 import RecentNewsSection from "../components/home/RecentNewsSection";
 
 export default function Home() {
@@ -35,7 +36,10 @@ export default function Home() {
       {/* 8. WCN Top-Rated Conservation Charity & Action Cards (Immediately after Global Reach. Proven Results.) */}
       <TrustVerificationRibbon />
 
-      {/* 9. Recent Field Dispatches & Updates */}
+      {/* 9. Sponsors & Partners Brief Logo Wall */}
+      <PartnersSection />
+
+      {/* 10. Recent Field Dispatches & Updates */}
       <RecentNewsSection />
     </>
   );

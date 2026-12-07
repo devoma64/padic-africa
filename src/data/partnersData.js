@@ -1,38 +1,91 @@
 export const partnersData = [
   {
+    name: "Green Boots",
+    role: "Top Sponsor & Lead Partner",
+    focus: "Primary Rainforest Conservation, Community Eco-Guard Patrols & Indigenous Forest Protection",
+    country: "Germany",
+    logo: "/assets/images/partners/green-boots.png",
+    url: "https://green-boots.org",
+    featured: true,
+  },
+  {
     name: "Rainforest Rescue (Rettet den Regenwald e.V.)",
     role: "Core Program Partner",
     focus: "Eco-Guard Surveillance, Chainsaw Interception & Nursery Reforestation",
-    country: "Germany"
+    country: "Germany",
+    logo: "/assets/images/partners/rainforest-rescue.svg",
+    url: "https://www.rainforest-rescue.org",
   },
   {
     name: "Critical Ecosystem Partnership Fund (CEPF)",
     role: "Grantmaker",
     focus: "Rhoko Forest Primate Sanctuary & Women Livelihoods",
-    country: "Global"
+    country: "Global",
+    logo: "/assets/images/partners/cepf.svg",
+    url: "https://www.cepf.net",
   },
   {
     name: "Global Environment Facility (GEF SGP / UNDP)",
     role: "Multilateral Partner",
     focus: "Community-Based REDD+ (CBR+) & Forest Land-Use Planning",
-    country: "United Nations"
+    country: "United Nations",
+    logo: "/assets/images/partners/gef-sgp.svg",
+    url: "https://sgp.undp.org",
   },
   {
-    name: "Heinrich Böll Stiftung",
-    role: "Foundation Partner",
-    focus: "Cluster Natural Resource Governance & Communal Land Rights",
-    country: "Germany"
-  },
-  {
-    name: "Food and Agriculture Organization (FAO) / Sida",
+    name: "United Nations Development Programme (UNDP)",
     role: "Development Partner",
-    focus: "Cocoa Farmer Field Schools & Forest Friendly Agriculture",
-    country: "United Nations / Sweden"
+    focus: "Biodiversity Finance & Community Climate Resilience",
+    country: "United Nations",
+    logo: "/assets/images/partners/undp.svg",
+    url: "https://www.undp.org",
   },
   {
-    name: "BirdLife International",
-    role: "Conservation Partner",
-    focus: "Species Monitoring & Key Biodiversity Area Conservation",
-    country: "United Kingdom"
-  }
+    name: "Food and Agriculture Organization (FAO)",
+    role: "UN Technical Partner",
+    focus: "Cocoa Farmer Field Schools & Forest Friendly Agriculture",
+    country: "United Nations",
+    logo: "/assets/images/partners/fao.svg",
+    url: "https://www.fao.org",
+  },
+  {
+    name: "Swedish International Development Cooperation Agency (Sida)",
+    role: "Development Partner",
+    focus: "Sustainable Agroforestry & Rural Livelihood Transitions",
+    country: "Sweden",
+    logo: "/assets/images/partners/sida.svg",
+    url: "https://www.sida.se",
+  },
+  {
+    name: "Nigeria National Park Service (Cross River National Park)",
+    role: "Statutory Conservation Partner",
+    focus: "Joint Buffer-Zone Patrols & Transboundary Wildlife Corridors",
+    country: "Nigeria",
+    logo: "/assets/images/partners/crnp-nps.svg",
+    url: "https://nigeriaparkservice.gov.ng",
+  },
+  {
+    name: "Cross River State Forestry Commission",
+    role: "State Forestry Partner",
+    focus: "Community Forestry MoUs, Nursery Certification & Canopy Protection",
+    country: "Nigeria",
+    logo: "/assets/images/partners/crsfc.svg",
+    url: "/governance",
+  },
+  {
+    name: "International Union for Conservation of Nature (IUCN)",
+    role: "Global Conservation Union",
+    focus: "Endangered Species Conservation Standards & Landscape Assessments",
+    country: "Global",
+    logo: "/assets/images/partners/iucn.svg",
+    url: "https://www.iucn.org",
+  },
+  {
+    name: "Wildlife Conservation Society (WCS Nigeria)",
+    role: "Field Conservation Partner",
+    focus: "Cross River Gorilla, Drill & Forest Elephant Habitat Protection",
+    country: "Nigeria / Global",
+    logo: "/assets/images/partners/wcs-nigeria.svg",
+    url: "https://nigeria.wcs.org",
+  },
 ];

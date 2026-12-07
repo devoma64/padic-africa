@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
+  <g transform="translate(45, 10)">
+    <path d="M10 12 L24 54 L36 26 L48 54 L62 12" fill="none" stroke="#00a86b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="14" r="5" fill="#1b5e20"/>
+    <text x="36" y="74" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="900" fill="#10260e" letter-spacing="1.5">WCS</text>
+    <text x="36" y="85" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#00a86b" letter-spacing="1.2">NIGERIA</text>
+  </g>
+</svg>

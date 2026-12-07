@@ -1,31 +1,155 @@
+import { Link } from "react-router-dom";
 import { partnersData } from "../../data/partnersData";
 
 export default function PartnersSection() {
+  const brandGreen = "#6CA121";
+  const brandGreenHover = "#5b891c";
+  const topSponsors = partnersData.filter((p) => p.featured);
+  const regularPartners = partnersData.filter((p) => !p.featured);
+
   return (
-    <section className="partners py-5 bg-white border-top border-bottom">
-      <div className="container">
-        <div className="text-center mb-5">
-          <span className="badge text-bg-dark mb-2 text-uppercase tracking-wider">Global Alliances</span>
-          <h2 className="display-6 fw-bold mb-2">Funders &amp; Conservation Partners</h2>
-          <p className="fs-5 text-muted mb-0">Working in trusted collaboration with leading international institutions and grantmakers.</p>
+    <section
+      className="partners bg-white"
+      style={{
+        paddingTop: "clamp(3rem, 5vw, 4.5rem)",
+        paddingBottom: "clamp(3rem, 5vw, 4.5rem)",
+      }}
+    >
+      <div className="container" style={{ maxWidth: "960px" }}>
+        {/* Compact Two-Column Header matching Partners page */}
+        <div className="row g-3 align-items-center mb-4 pb-2">
+          <div className="col-12 col-md-5">
+            <h2
+              className="fw-bold text-uppercase mb-0"
+              style={{
+                fontFamily: "'Roboto', sans-serif",
+                fontSize: "clamp(1.45rem, 2.4vw, 1.85rem)",
+                fontWeight: 900,
+                lineHeight: 1.18,
+                color: "#000000",
+              }}
+            >
+              <span className="d-block">SPONSORS</span>
+              <span className="d-block">
+                AND <span style={{ color: brandGreen }}>PARTNERS</span>
+              </span>
+            </h2>
+          </div>
+
+          <div className="col-12 col-md-7">
+            <p
+              className="mb-0"
+              style={{
+                fontFamily: "'Roboto', sans-serif",
+                color: "#333333",
+                fontSize: "0.93rem",
+                lineHeight: 1.62,
+              }}
+            >
+              Our sponsors and institutional partners empower community-elected Eco-Guards, native
+              reforestation, and wildlife protection across Cross River State.
+            </p>
+          </div>
         </div>
 
-        <div className="row g-4">
-          {partnersData.map((p, idx) => (
-            <div key={idx} className="col-md-6 col-lg-4">
-              <div className="p-4 rounded-4 bg-light border h-100 d-flex flex-column justify-content-between">
+        {/* Compact Top Sponsor Strip: Green Boots */}
+        {topSponsors.length > 0 && (
+          <div
+            className="py-3 mb-4 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 gap-sm-4 text-center text-sm-start"
+            style={{
+              borderTop: "1px solid #e9eee8",
+              borderBottom: "1px solid #e9eee8",
+            }}
+          >
+            {topSponsors.map((sponsor) => (
+              <Link
+                key={sponsor.name}
+                to="/partners"
+                className="d-inline-flex flex-column flex-sm-row align-items-center gap-3 text-decoration-none"
+              >
+                <img
+                  src={sponsor.logo}
+                  alt={sponsor.name}
+                  title={`${sponsor.name} — ${sponsor.role}`}
+                  className="img-fluid"
+                  style={{
+                    maxHeight: "82px",
+                    width: "auto",
+                    objectFit: "contain",
+                    transition: "transform 0.22s ease",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                />
                 <div>
-                  <span className="badge bg-primary text-white mb-2 fs-8">{p.role}</span>
-                  <h5 className="fw-bold text-dark mb-2">{p.name}</h5>
-                  <p className="text-muted fs-7 mb-0">{p.focus}</p>
+                  <div className="fw-bold" style={{ color: brandGreen, fontSize: "0.8rem" }}>
+                    {sponsor.role}
+                  </div>
+                  <div
+                    className="fw-bold"
+                    style={{ color: "#000000", fontSize: "1.15rem", fontFamily: "'Roboto', sans-serif" }}
+                  >
+                    {sponsor.name}
+                  </div>
                 </div>
-                <div className="pt-3 mt-3 border-top d-flex justify-content-between align-items-center text-muted fs-8">
-                  <span>Scope: {p.country}</span>
-                  <iconify-icon icon="lucide:check-circle" className="text-primary fs-6"></iconify-icon>
-                </div>
-              </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Balanced 5x2 Partner Logo Wall */}
+        <div className="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-md-4 align-items-center justify-content-center">
+          {regularPartners.map((partner) => (
+            <div
+              key={partner.name}
+              className="col d-flex align-items-center justify-content-center py-2"
+            >
+              <Link
+                to="/partners"
+                aria-label={partner.name}
+                className="d-inline-flex align-items-center justify-content-center text-decoration-none"
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  title={partner.name}
+                  className="img-fluid"
+                  style={{
+                    maxHeight: "62px",
+                    maxWidth: "145px",
+                    width: "auto",
+                    height: "auto",
+                    objectFit: "contain",
+                    transition: "transform 0.22s ease",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.07)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </Link>
             </div>
           ))}
+        </div>
+
+        {/* Clean Link CTA to Full Partners Page */}
+        <div className="text-center mt-4 pt-2">
+          <Link
+            to="/partners"
+            className="btn fw-semibold text-white d-inline-flex align-items-center gap-2 text-decoration-none"
+            style={{
+              backgroundColor: brandGreen,
+              border: "none",
+              borderRadius: "6rem",
+              padding: "0.7rem 1.75rem",
+              fontFamily: "'Roboto', sans-serif",
+              fontSize: "0.9rem",
+              transition: "background-color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = brandGreenHover)}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = brandGreen)}
+          >
+            <span>Explore All Partners</span>
+            <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+          </Link>
         </div>
       </div>
     </section>

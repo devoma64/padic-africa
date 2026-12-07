@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="220" height="90">
+  <g transform="translate(14, 15)">
+    <circle cx="28" cy="30" r="24" fill="none" stroke="#00695c" stroke-width="3.5"/>
+    <ellipse cx="28" cy="30" rx="12" ry="24" fill="none" stroke="#43a047" stroke-width="2.2"/>
+    <line x1="4" y1="30" x2="52" y2="30" stroke="#00695c" stroke-width="2"/>
+    <path d="M10 18 Q28 24 46 18 M10 42 Q28 36 46 42" fill="none" stroke="#00695c" stroke-width="1.8"/>
+    <text x="62" y="34" font-family="Roboto, Arial, sans-serif" font-size="27" font-weight="900" fill="#00695c" letter-spacing="1">CEPF</text>
+    <text x="62" y="46" font-family="Roboto, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#43a047" letter-spacing="0.3">CRITICAL ECOSYSTEM</text>
+    <text x="62" y="55" font-family="Roboto, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#444444" letter-spacing="0.3">PARTNERSHIP FUND</text>
+  </g>
+</svg>

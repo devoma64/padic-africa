@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="220" height="90">
+  <g transform="translate(12, 14)">
+    <circle cx="30" cy="31" r="25" fill="#0277bd"/>
+    <path d="M16 33 C20 18, 38 14, 46 24 C40 36, 26 44, 16 33 Z" fill="#6CA121"/>
+    <circle cx="30" cy="31" r="25" fill="none" stroke="#01579b" stroke-width="2"/>
+    <text x="64" y="28" font-family="Roboto, Arial, sans-serif" font-size="21" font-weight="900" fill="#01579b">gef</text>
+    <text x="100" y="28" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#2e7d32">SGP</text>
+    <text x="64" y="42" font-family="Roboto, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333">The GEF Small Grants</text>
+    <text x="64" y="53" font-family="Roboto, Arial, sans-serif" font-size="8.5" font-weight="500" fill="#555555">Programme • UNDP</text>
+  </g>
+</svg>

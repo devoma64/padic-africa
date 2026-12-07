@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
+  <g transform="translate(90, 50)">
+    <circle cx="0" cy="0" r="42" fill="#ffffff" stroke="#1b5e20" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="33" fill="none" stroke="#6CA121" stroke-width="1.5"/>
+    <polygon points="0,-22 -14,2 -7,2 -17,15 17,15 7,2 14,2" fill="#1b5e20"/>
+    <rect x="-3" y="15" width="6" height="8" fill="#5d4037"/>
+    <text x="0" y="-34.5" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="5.8" font-weight="900" fill="#1b5e20" letter-spacing="0.4">CROSS RIVER STATE</text>
+    <text x="0" y="38.5" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="5.6" font-weight="900" fill="#1b5e20" letter-spacing="0.3">FORESTRY COMMISSION</text>
+  </g>
+</svg>
