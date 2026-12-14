@@ -1,89 +1,115 @@
-import { Link } from "react-router-dom";
-
 export default function BannerInner({
-  title,
-  subtitle,
-  ctaLabel,
-  ctaTo,
+  title = "",
+  titleTop,
+  titleAccent,
   bgImage = "/assets/images/landscapes/afi-mountain-forest.jpg",
 }) {
-  const slabFont = "'Roboto', sans-serif";
+  const brandGreen = "#6CA121";
+
+  // Split a single title cleanly into Line 1 (white) and Line 2 (accent green)
+  const splitTitle = (rawTitle) => {
+    const clean = (rawTitle || "").trim();
+    if (!clean) return { top: "", accent: "" };
+
+    const words = clean.split(/\s+/);
+    if (words.length === 1) {
+      return { top: clean, accent: "" };
+    }
+
+    // Prefer splitting cleanly right after "&" or "and" when near the middle
+    const ampIdx = words.findIndex(
+      (w, idx) =>
+        (w === "&" || w.toLowerCase() === "and") &&
+        idx >= 1 &&
+        idx < words.length - 1
+    );
+    if (ampIdx !== -1 && words.length <= 7) {
+      return {
+        top: words.slice(0, ampIdx + 1).join(" "),
+        accent: words.slice(ampIdx + 1).join(" "),
+      };
+    }
+
+    // For 2-3 words: put first 1-2 words on top, final word in accent green
+    if (words.length === 2) {
+      return { top: words[0], accent: words[1] };
+    }
+    if (words.length === 3) {
+      return { top: words.slice(0, 2).join(" "), accent: words[2] };
+    }
+
+    // For longer titles: split evenly by word count
+    const mid = Math.ceil(words.length / 2);
+    return {
+      top: words.slice(0, mid).join(" "),
+      accent: words.slice(mid).join(" "),
+    };
+  };
+
+  const resolved =
+    titleTop !== undefined || titleAccent !== undefined
+      ? { top: titleTop || "", accent: titleAccent || "" }
+      : splitTitle(title);
+
+  const totalLength = `${resolved.top} ${resolved.accent}`.trim().length;
+  const isLongTitle = totalLength > 42;
 
   return (
     <section
-      className="position-relative w-100 overflow-hidden"
+      className="position-relative w-100 overflow-hidden d-flex align-items-center"
       style={{
-        minHeight: "clamp(380px, 56vh, 520px)",
+        minHeight: "clamp(310px, 44vh, 420px)",
+        paddingTop: "96px",
+        paddingBottom: "48px",
         backgroundImage: `url('${bgImage}')`,
         backgroundSize: "cover",
-        backgroundPosition: "center center",
+        backgroundPosition: "center 42%",
         backgroundColor: "#10260e",
         borderRadius: "0px",
       }}
     >
-      {/* Atmospheric Dark Forest Wash */}
+      {/* Horizontal Rainforest Gradient Scrim matching Sponsors & Partners Banner */}
       <div
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{
           background:
-            "linear-gradient(180deg, rgba(11, 28, 10, 0.55) 0%, rgba(0, 0, 0, 0.36) 45%, rgba(11, 28, 10, 0.78) 100%)",
+            "linear-gradient(90deg, rgba(10, 26, 9, 0.72) 0%, rgba(10, 26, 9, 0.42) 48%, rgba(10, 26, 9, 0.2) 100%)",
           zIndex: 1,
         }}
       ></div>
 
-      {/* Straight Squared Hero Content */}
-      <div
-        className="container position-relative d-flex flex-column justify-content-end"
-        style={{
-          minHeight: "clamp(380px, 56vh, 520px)",
-          paddingTop: "130px",
-          paddingBottom: "clamp(44px, 6vw, 76px)",
-          maxWidth: "1140px",
-          zIndex: 3,
-        }}
-      >
-        <div style={{ maxWidth: "780px" }}>
-          <h1
-            className="text-white fw-bold mb-2"
+      <div className="container position-relative" style={{ maxWidth: "1140px", zIndex: 2 }}>
+        <div style={{ maxWidth: isLongTitle ? "900px" : "820px" }}>
+          {/* Crisp #6CA121 Accent Bar */}
+          <div
             style={{
-              fontFamily: slabFont,
-              fontSize: "clamp(2rem, 4.4vw, 3.25rem)",
-              lineHeight: 1.18,
-              textShadow: "0 4px 20px rgba(0, 0, 0, 0.45)",
+              width: "58px",
+              height: "7px",
+              backgroundColor: brandGreen,
+              marginBottom: "14px",
+            }}
+          ></div>
+
+          {/* Bold Uppercase Two-Tone Stacked Display Title */}
+          <h1
+            className="fw-bold text-uppercase mb-0"
+            style={{
+              fontFamily: "'Roboto', sans-serif",
+              fontSize: isLongTitle
+                ? "clamp(1.75rem, 3.2vw, 2.65rem)"
+                : "clamp(2.2rem, 4.6vw, 3.6rem)",
+              fontWeight: 900,
+              lineHeight: 1.08,
+              letterSpacing: "-0.015em",
             }}
           >
-            {title}
+            {resolved.top && <span className="d-block text-white">{resolved.top}</span>}
+            {resolved.accent && (
+              <span className="d-block" style={{ color: "#9be15d" }}>
+                {resolved.accent}
+              </span>
+            )}
           </h1>
-
-          {subtitle && (
-            <p
-              className="mb-0 mt-2"
-              style={{
-                color: "rgba(255, 255, 255, 0.92)",
-                fontSize: "clamp(1rem, 1.5vw, 1.2rem)",
-                lineHeight: 1.55,
-                maxWidth: "680px",
-                textShadow: "0 2px 10px rgba(0, 0, 0, 0.4)",
-              }}
-            >
-              {subtitle}
-            </p>
-          )}
-
-          {ctaLabel && ctaTo && (
-            <Link
-              to={ctaTo}
-              className="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none mt-3"
-              style={{
-                color: "#9be15d",
-                fontSize: "1.05rem",
-                textShadow: "0 2px 10px rgba(0, 0, 0, 0.55)",
-              }}
-            >
-              <span>{ctaLabel}</span>
-              <iconify-icon icon="lucide:arrow-right" className="fs-5"></iconify-icon>
-            </Link>
-          )}
         </div>
       </div>
     </section>

@@ -175,3 +175,90 @@ export async function sendNewsletterSubscription({ firstName, lastName, email })
     throw new Error(`Subscription failed: ${detail}`);
   }
 }
+
+/**
+ * Send a direct bank/wire transfer donation confirmation notice via EmailJS to padicafrica198@gmail.com
+ */
+export async function sendDonationConfirmation({
+  name,
+  email,
+  currency = "NGN",
+  amount,
+  cause = "Where Most Needed",
+  paymentMethod = "Direct Bank / Wire Transfer",
+  reference = "",
+  bankOrChannel = "",
+  note = "",
+}) {
+  const trimmedEmail = (email || "").trim();
+  const trimmedName = (name || "").trim() || "Anonymous Supporter";
+
+  if (!trimmedEmail) {
+    throw new Error("Please enter your email address so we can send your receipt.");
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(trimmedEmail)) {
+    throw new Error("Please enter a valid email address.");
+  }
+
+  if (!amount || Number(amount) <= 0) {
+    throw new Error("Please enter a valid donation amount.");
+  }
+
+  const { serviceId, templateId, publicKey } = getConfig();
+  if (!isMailServiceConfigured()) {
+    throw new Error(
+      "Mail service is not configured yet. Please check your EmailJS settings in .env."
+    );
+  }
+
+  const formattedAmount = `${currency} ${Number(amount).toLocaleString()}`;
+  const messageBody = [
+    `New donation confirmation submitted on PADIC-Africa website.`,
+    ``,
+    `Donor Name: ${trimmedName}`,
+    `Donor Email: ${trimmedEmail}`,
+    `Amount: ${formattedAmount}`,
+    `Designated Impact: ${cause}`,
+    `Payment Method: ${paymentMethod}`,
+    `Transfer / Payment Reference: ${reference.trim() || "Not provided"}`,
+    `Sender Bank / Channel: ${bankOrChannel.trim() || "Not provided"}`,
+    note.trim() ? `Donor Note: ${note.trim()}` : null,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
+
+  const templateParams = {
+    to_email: RECIPIENT_EMAIL,
+    to_name: "PADIC-Africa Secretariat",
+    from_name: trimmedName,
+    name: trimmedName,
+    from_email: trimmedEmail,
+    email: trimmedEmail,
+    reply_to: trimmedEmail,
+    phone: "N/A",
+    organization: paymentMethod,
+    inquiry_type: `Donation Confirmation (${formattedAmount})`,
+    subject: `[PADIC-Africa Donation] ${formattedAmount} — ${cause}`,
+    message: messageBody,
+    sent_at: new Date().toLocaleString("en-NG", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }),
+  };
+
+  try {
+    const response = await emailjs.send(serviceId, templateId, templateParams, {
+      publicKey,
+    });
+    return {
+      ok: true,
+      status: response.status,
+      text: response.text,
+    };
+  } catch (err) {
+    const detail = err?.text || err?.message || "Unable to send donation confirmation right now.";
+    throw new Error(`Confirmation email failed: ${detail}`);
+  }
+}

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BannerInner from "../components/common/BannerInner";
 import { landscapesData } from "../data/landscapesData";
 
 export default function Landscapes() {
@@ -8,95 +9,14 @@ export default function Landscapes() {
   const gbEarth = "#000000";
   const gbSage = "#eef3ec";
 
-  const scrollToLandscapes = (e) => {
-    e.preventDefault();
-    const target = document.getElementById("protected-landscapes");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <div className="bg-white overflow-hidden">
-      {/* =====================================================================
-          1. LANDSCAPES HERO SECTION
-          Clean, straight-edged full-width rainforest hero banner
-         ===================================================================== */}
-      <section
-        className="position-relative w-100 overflow-hidden"
-        style={{
-          minHeight: "clamp(420px, 64vh, 580px)",
-          backgroundImage: "url('/assets/images/landscapes/afi-mountain-forest.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center center",
-          backgroundColor: "#10260e",
-          borderRadius: "0px",
-        }}
-      >
-        {/* Atmospheric Dark Overlay */}
-        <div
-          className="position-absolute top-0 start-0 w-100 h-100"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(11, 28, 10, 0.55) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(11, 28, 10, 0.72) 100%)",
-            zIndex: 1,
-          }}
-        ></div>
-
-        {/* Hero Headline Block (Straight Squared Alignment) */}
-        <div
-          className="container position-relative d-flex flex-column justify-content-end"
-          style={{
-            minHeight: "clamp(420px, 64vh, 580px)",
-            paddingTop: "130px",
-            paddingBottom: "clamp(48px, 7vw, 84px)",
-            maxWidth: "1140px",
-            zIndex: 4,
-          }}
-        >
-          <a
-            href="#protected-landscapes"
-            onClick={scrollToLandscapes}
-            className="text-decoration-none d-inline-block"
-            style={{
-              maxWidth: "760px",
-            }}
-          >
-            <span
-              className="d-inline-block text-uppercase fw-semibold mb-2"
-              style={{
-                color: "rgba(255, 255, 255, 0.85)",
-                fontSize: "0.85rem",
-                letterSpacing: "0.1em",
-              }}
-            >
-              Where We Work &bull; Cross River State, Nigeria
-            </span>
-            <h1
-              className="text-white fw-bold mb-2"
-              style={{
-                fontFamily: slabFont,
-                fontSize: "clamp(2rem, 4.4vw, 3.35rem)",
-                lineHeight: 1.18,
-                textShadow: "0 4px 20px rgba(0, 0, 0, 0.45)",
-              }}
-            >
-              Cross River Rainforest Landscapes: Defending Nigeria’s Last Primary Canopy
-            </h1>
-            <span
-              className="d-inline-flex align-items-center gap-2 fw-bold mt-2"
-              style={{
-                color: "#9be15d",
-                fontSize: "1.12rem",
-                textShadow: "0 2px 10px rgba(0, 0, 0, 0.55)",
-              }}
-            >
-              <span>Explore our landscapes</span>
-              <iconify-icon icon="lucide:arrow-right" className="fs-5"></iconify-icon>
-            </span>
-          </a>
-        </div>
-      </section>
+      {/* 1. Unified Sub-Page Banner */}
+      <BannerInner
+        titleTop="PROTECTED RAINFOREST"
+        titleAccent="LANDSCAPES"
+        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
+      />
 
       {/* =====================================================================
           2. GREEN BOOTS 2-COLUMN ORGANIC FEATURE CARDS (.news-list / .project-card.alt)

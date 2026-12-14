@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BannerInner from "../components/common/BannerInner";
 import { partnersData } from "../data/partnersData";
 
 export default function Partners() {
@@ -10,56 +11,12 @@ export default function Partners() {
 
   return (
     <div className="bg-white">
-      {/* 1. Full-Width Squared Photographic Banner (SMACON Sponsors & Partners Style) */}
-      <section
-        className="position-relative w-100 overflow-hidden d-flex align-items-center"
-        style={{
-          minHeight: "clamp(310px, 44vh, 420px)",
-          paddingTop: "96px",
-          paddingBottom: "48px",
-          backgroundImage: "url('/assets/images/landscapes/afi-mountain-forest.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 42%",
-          backgroundColor: "#10260e",
-          borderRadius: "0px",
-        }}
-      >
-        <div
-          className="position-absolute top-0 start-0 w-100 h-100"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(10, 26, 9, 0.72) 0%, rgba(10, 26, 9, 0.42) 48%, rgba(10, 26, 9, 0.2) 100%)",
-            zIndex: 1,
-          }}
-        ></div>
-
-        <div className="container position-relative" style={{ maxWidth: "1140px", zIndex: 2 }}>
-          <div
-            style={{
-              width: "58px",
-              height: "7px",
-              backgroundColor: brandGreen,
-              marginBottom: "14px",
-            }}
-          ></div>
-
-          <h1
-            className="fw-bold text-uppercase mb-0"
-            style={{
-              fontFamily: "'Roboto', sans-serif",
-              fontSize: "clamp(2.2rem, 4.6vw, 3.6rem)",
-              fontWeight: 900,
-              lineHeight: 1.06,
-              letterSpacing: "-0.015em",
-            }}
-          >
-            <span className="d-block text-white">SPONSORS AND</span>
-            <span className="d-block" style={{ color: "#9be15d" }}>
-              PARTNERS
-            </span>
-          </h1>
-        </div>
-      </section>
+      {/* 1. Full-Width Squared Photographic Banner */}
+      <BannerInner
+        titleTop="SPONSORS AND"
+        titleAccent="PARTNERS"
+        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
+      />
 
       {/* 2. Centered Minimalist White Editorial Section & Logo Wall Grid */}
       <section
