@@ -55,7 +55,6 @@ export default function Approach() {
         subtitle="Uniting indigenous forest sovereignty, frontline Eco-Guard patrols, native canopy restoration, and forest-friendly livelihoods across Cross River State."
         ctaLabel="Support our 100% direct model"
         ctaTo="/donate"
-        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
       />
 
       {/* Top 2-Column Sage Summary Cards */}

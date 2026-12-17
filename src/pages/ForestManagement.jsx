@@ -43,7 +43,6 @@ export default function ForestManagement() {
         subtitle="Working alongside 16 indigenous village communities and Cross River National Park authorities to protect 80,000+ hectares of primary tropical rainforest."
         ctaLabel="Support Eco-Guard patrols"
         ctaTo="/donate"
-        bgImage="/assets/images/portfolio/forest-management-patrol.jpg"
       />
 
       {/* Intro Split + Key Milestones */}

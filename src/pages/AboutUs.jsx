@@ -47,7 +47,6 @@ export default function AboutUs() {
       <BannerInner
         title="About PADIC-Africa"
         subtitle="Two decades of community-rooted rainforest defense, primate sanctuary protection, and rural livelihood stewardship across Cross River State."
-        bgImage="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
       />
 
       {/* Organisational Identity & History */}

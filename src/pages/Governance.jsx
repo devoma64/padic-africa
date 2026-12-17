@@ -41,7 +41,6 @@ export default function Governance() {
         subtitle="Upholding traditional tenure, participatory boundary zoning, and zero-deforestation village by-laws across Cross River State."
         ctaLabel="Support legal defense"
         ctaTo="/donate"
-        bgImage="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
       />
 
       {/* Intro + Legal Milestones */}

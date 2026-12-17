@@ -15,22 +15,23 @@ export default function VisionToActionSection() {
           className="position-relative d-none d-lg-block w-100"
           style={{ minHeight: "560px" }}
         >
-          {/* Tall Right-Aligned Squared Photograph (Afi Mountain Rainforest Canopy) */}
+          {/* Tall Right-Aligned Squared Photograph (PADIC-Africa Leadership & Eco-Guards Field Team) */}
           <div
             className="position-relative overflow-hidden"
             style={{
-              marginLeft: "210px",
+              marginLeft: "365px",
               height: "560px",
               backgroundColor: "#10260e",
               borderRadius: "0px",
             }}
           >
             <img
-              src="/assets/images/landscapes/afi-mountain-forest.jpg"
-              alt="Afi Mountain Wildlife Sanctuary Rainforest Canopy at Sunrise"
+              src="/assets/images/team/padic-vision-field-team.jpg"
+              alt="PADIC-Africa leadership, field partners, and community Eco-Guards with forest boundary pillars"
               className="w-100 h-100 object-fit-cover"
               style={{
-                filter: "brightness(0.96) contrast(1.04)",
+                objectPosition: "center 35%",
+                filter: "brightness(1.02) contrast(1.03)",
               }}
             />
           </div>
@@ -99,11 +100,12 @@ export default function VisionToActionSection() {
 
         {/* Mobile / Tablet Stacked View */}
         <div className="d-lg-none bg-white">
-          <div className="overflow-hidden mb-4" style={{ aspectRatio: "4 / 3" }}>
+          <div className="overflow-hidden mb-4" style={{ aspectRatio: "16 / 10" }}>
             <img
-              src="/assets/images/landscapes/afi-mountain-forest.jpg"
-              alt="Afi Mountain Wildlife Sanctuary Rainforest Canopy at Sunrise"
+              src="/assets/images/team/padic-vision-field-team.jpg"
+              alt="PADIC-Africa leadership, field partners, and community Eco-Guards with forest boundary pillars"
               className="w-100 h-100 object-fit-cover"
+              style={{ objectPosition: "center 35%" }}
             />
           </div>
           <div className="px-1">

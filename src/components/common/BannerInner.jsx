@@ -2,7 +2,7 @@ export default function BannerInner({
   title = "",
   titleTop,
   titleAccent,
-  bgImage = "/assets/images/landscapes/afi-mountain-forest.jpg",
+  bgImage = "/assets/images/backgrounds/subhero-eco-guards-stream.jpg",
 }) {
   const brandGreen = "#6CA121";
 
@@ -63,7 +63,7 @@ export default function BannerInner({
         paddingBottom: "48px",
         backgroundImage: `url('${bgImage}')`,
         backgroundSize: "cover",
-        backgroundPosition: "center 42%",
+        backgroundPosition: "center 35%",
         backgroundColor: "#10260e",
         borderRadius: "0px",
       }}

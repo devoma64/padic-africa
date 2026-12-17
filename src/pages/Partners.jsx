@@ -15,7 +15,6 @@ export default function Partners() {
       <BannerInner
         titleTop="SPONSORS AND"
         titleAccent="PARTNERS"
-        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
       />
 
       {/* 2. Centered Minimalist White Editorial Section & Logo Wall Grid */}
@@ -67,7 +66,7 @@ export default function Partners() {
             </div>
           </div>
 
-          {/* Top Sponsor Spotlight: Green Boots */}
+          {/* Top Sponsors & Lead Partners Spotlight: Green Boots & Rainforest Rescue */}
           {topSponsors.length > 0 && (
             <div
               className="py-4 mb-5"
@@ -76,72 +75,81 @@ export default function Partners() {
                 borderBottom: "1px solid #e9eee8",
               }}
             >
-              {topSponsors.map((sponsor) => (
-                <div
-                  key={sponsor.name}
-                  className="row g-4 align-items-center justify-content-center text-center text-md-start"
+              <div className="text-center mb-4">
+                <span
+                  className="fw-bold text-uppercase"
+                  style={{
+                    color: brandGreen,
+                    fontSize: "0.82rem",
+                    letterSpacing: "0.08em",
+                  }}
                 >
-                  <div className="col-12 col-md-4 d-flex justify-content-center">
-                    <a
-                      href={sponsor.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={sponsor.name}
-                      className="d-inline-flex align-items-center justify-content-center text-decoration-none"
-                    >
-                      <img
-                        src={sponsor.logo}
-                        alt={sponsor.name}
-                        title={`${sponsor.name} — ${sponsor.role}`}
-                        className="img-fluid"
-                        style={{
-                          maxHeight: "128px",
-                          width: "auto",
-                          objectFit: "contain",
-                          transition: "transform 0.22s ease",
-                        }}
-                        onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
-                        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                      />
-                    </a>
-                  </div>
+                  Top Sponsors &amp; Lead Partners
+                </span>
+              </div>
 
-                  <div className="col-12 col-md-8">
+              <div className="row row-cols-1 row-cols-md-2 g-4 align-items-stretch">
+                {topSponsors.map((sponsor) => (
+                  <div key={sponsor.name} className="col d-flex">
                     <div
-                      className="fw-bold mb-1"
+                      className="w-100 p-4 text-center d-flex flex-column align-items-center justify-content-between"
                       style={{
-                        color: brandGreen,
-                        fontSize: "0.84rem",
-                        letterSpacing: "0.02em",
+                        backgroundColor: "#f8faf7",
+                        border: "1px solid #e7eee5",
+                        borderRadius: "6px",
                       }}
                     >
-                      {sponsor.role}
+                      <div className="d-flex flex-column align-items-center">
+                        <a
+                          href={sponsor.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={sponsor.name}
+                          className="d-inline-flex align-items-center justify-content-center text-decoration-none mb-3"
+                          style={{ height: "120px" }}
+                        >
+                          <img
+                            src={sponsor.logo}
+                            alt={sponsor.name}
+                            title={`${sponsor.name} — ${sponsor.role}`}
+                            className="img-fluid"
+                            style={{
+                              maxHeight: "112px",
+                              maxWidth: "160px",
+                              width: "auto",
+                              objectFit: "contain",
+                              transition: "transform 0.22s ease",
+                            }}
+                            onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.06)")}
+                            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                          />
+                        </a>
+
+                        <h3
+                          className="fw-bold mb-2"
+                          style={{
+                            fontFamily: "'Roboto', sans-serif",
+                            color: "#000000",
+                            fontSize: "1.3rem",
+                          }}
+                        >
+                          {sponsor.name}
+                        </h3>
+                        <p
+                          className="mb-0"
+                          style={{
+                            color: "#3a3a3a",
+                            fontSize: "0.9rem",
+                            lineHeight: 1.62,
+                          }}
+                        >
+                          {sponsor.description || sponsor.focus}
+                        </p>
+                      </div>
                     </div>
-                    <h3
-                      className="fw-bold mb-2"
-                      style={{
-                        fontFamily: "'Roboto', sans-serif",
-                        color: "#000000",
-                        fontSize: "1.45rem",
-                      }}
-                    >
-                      {sponsor.name}
-                    </h3>
-                    <p
-                      className="mb-0"
-                      style={{
-                        color: "#3a3a3a",
-                        fontSize: "0.93rem",
-                        lineHeight: 1.65,
-                      }}
-                    >
-                      As our lead conservation sponsor and partner, Green Boots directly empowers
-                      PADIC-Africa’s frontline rainforest protection, community-elected Eco-Guard
-                      patrols, and native reforestation initiatives across Cross River State.
-                    </p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
 

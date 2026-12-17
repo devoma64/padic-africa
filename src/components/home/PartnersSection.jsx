@@ -52,48 +52,64 @@ export default function PartnersSection() {
           </div>
         </div>
 
-        {/* Compact Top Sponsor Strip: Green Boots */}
+        {/* Compact Top Sponsors Strip: Green Boots & Rainforest Rescue */}
         {topSponsors.length > 0 && (
           <div
-            className="py-3 mb-4 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 gap-sm-4 text-center text-sm-start"
+            className="py-4 mb-4"
             style={{
               borderTop: "1px solid #e9eee8",
               borderBottom: "1px solid #e9eee8",
             }}
           >
-            {topSponsors.map((sponsor) => (
-              <Link
-                key={sponsor.name}
-                to="/partners"
-                className="d-inline-flex flex-column flex-sm-row align-items-center gap-3 text-decoration-none"
+            <div className="text-center mb-3">
+              <span
+                className="fw-bold text-uppercase"
+                style={{ color: brandGreen, fontSize: "0.78rem", letterSpacing: "0.08em" }}
               >
-                <img
-                  src={sponsor.logo}
-                  alt={sponsor.name}
-                  title={`${sponsor.name} — ${sponsor.role}`}
-                  className="img-fluid"
-                  style={{
-                    maxHeight: "82px",
-                    width: "auto",
-                    objectFit: "contain",
-                    transition: "transform 0.22s ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                />
-                <div>
-                  <div className="fw-bold" style={{ color: brandGreen, fontSize: "0.8rem" }}>
-                    {sponsor.role}
+                Top Sponsors &amp; Lead Partners
+              </span>
+            </div>
+
+            <div className="d-flex flex-wrap align-items-center justify-content-center gap-4 gap-md-5">
+              {topSponsors.map((sponsor) => (
+                <Link
+                  key={sponsor.name}
+                  to="/partners"
+                  className="d-inline-flex align-items-center gap-3 text-decoration-none px-3 py-2"
+                >
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    title={`${sponsor.name} — ${sponsor.role}`}
+                    className="img-fluid"
+                    style={{
+                      maxHeight: "82px",
+                      maxWidth: "100px",
+                      width: "auto",
+                      objectFit: "contain",
+                      transition: "transform 0.22s ease",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.06)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                  />
+                  <div className="text-start">
+                    <div className="fw-bold" style={{ color: brandGreen, fontSize: "0.76rem" }}>
+                      Lead Partner
+                    </div>
+                    <div
+                      className="fw-bold"
+                      style={{
+                        color: "#000000",
+                        fontSize: "1.12rem",
+                        fontFamily: "'Roboto', sans-serif",
+                      }}
+                    >
+                      {sponsor.name}
+                    </div>
                   </div>
-                  <div
-                    className="fw-bold"
-                    style={{ color: "#000000", fontSize: "1.15rem", fontFamily: "'Roboto', sans-serif" }}
-                  >
-                    {sponsor.name}
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
         )}
 

@@ -41,7 +41,6 @@ export default function BeeFarming() {
         subtitle="Deploying modern top-bar beehives along forest buffer edges to generate fire-free rural incomes and peaceful wildlife coexistence."
         ctaLabel="Fund community beehives"
         ctaTo="/donate"
-        bgImage="/assets/images/portfolio/bee-hive-topbar.jpg"
       />
 
       {/* Intro + Milestones */}

@@ -3,18 +3,23 @@ export const partnersData = [
     name: "Green Boots",
     role: "Top Sponsor & Lead Partner",
     focus: "Primary Rainforest Conservation, Community Eco-Guard Patrols & Indigenous Forest Protection",
+    description:
+      "Directly empowers PADIC-Africa’s frontline rainforest protection, community-elected Eco-Guard patrols, and native reforestation initiatives across Cross River State.",
     country: "Germany",
     logo: "/assets/images/partners/green-boots.png",
     url: "https://green-boots.org",
     featured: true,
   },
   {
-    name: "Rainforest Rescue (Rettet den Regenwald e.V.)",
-    role: "Core Program Partner",
+    name: "Rainforest Rescue",
+    role: "Top Sponsor & Lead Partner",
     focus: "Eco-Guard Surveillance, Chainsaw Interception & Nursery Reforestation",
+    description:
+      "Core partner funding indigenous Eco-Guard forest surveillance, illegal chainsaw interception, and community-managed native hardwood nurseries across Cross River.",
     country: "Germany",
-    logo: "/assets/images/partners/rainforest-rescue.svg",
+    logo: "/assets/images/partners/rainforest-rescue.png",
     url: "https://www.rainforest-rescue.org",
+    featured: true,
   },
   {
     name: "Critical Ecosystem Partnership Fund (CEPF)",

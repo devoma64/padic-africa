@@ -4,92 +4,65 @@ import BannerInner from "../components/common/BannerInner";
 import {
   RECIPIENT_EMAIL,
   sendDonationConfirmation,
+  sendContactEmail,
 } from "../services/mailService";
 
 const CURRENCIES = {
-  NGN: {
-    code: "NGN",
-    symbol: "₦",
-    min: 500,
-    defaultAmount: 25000,
-    presets: [
-      { value: 10000, label: "₦10,000", desc: "Native seedling supplies" },
-      { value: 25000, label: "₦25,000", desc: "Eco-Guard uniform & kit" },
-      { value: 50000, label: "₦50,000", desc: "1 month patrol rations" },
-      { value: 150000, label: "₦150,000", desc: "Full patrol unit support" },
-      { value: 500000, label: "₦500,000", desc: "Community nursery block" },
-    ],
-  },
-  USD: {
-    code: "USD",
-    symbol: "$",
-    min: 5,
-    defaultAmount: 35,
-    presets: [
-      { value: 15, label: "$15", desc: "Native seedling supplies" },
-      { value: 35, label: "$35", desc: "Eco-Guard uniform & kit" },
-      { value: 75, label: "$75", desc: "Monthly GPS patrol rations" },
-      { value: 200, label: "$200", desc: "Top-bar beehive unit" },
-      { value: 500, label: "$500", desc: "Community nursery block" },
-    ],
-  },
-  EUR: {
-    code: "EUR",
-    symbol: "€",
-    min: 5,
-    defaultAmount: 35,
-    presets: [
-      { value: 15, label: "€15", desc: "Native seedling supplies" },
-      { value: 35, label: "€35", desc: "Eco-Guard uniform & kit" },
-      { value: 75, label: "€75", desc: "Monthly GPS patrol rations" },
-      { value: 200, label: "€200", desc: "Top-bar beehive unit" },
-      { value: 500, label: "€500", desc: "Community nursery block" },
-    ],
-  },
+  USD: { code: "USD", symbol: "$", min: 5 },
+  EUR: { code: "EUR", symbol: "€", min: 5 },
+  NGN: { code: "NGN", symbol: "₦", min: 1000 },
 };
 
-const IMPACT_CAUSES = [
+const IMPACT_BOXES = [
   {
-    value: "Forest Management & Wildfire Prevention Patrols",
-    label: "Forest Management & Wildfire Prevention Patrols",
+    id: "cocoa-seedlings",
+    title: "Donate shade-grown cocoa & native seedlings for farmers in Nigeria",
+    description:
+      "Cocoa farming is vital in Cross River State but can drive deforestation. Support smallholder farmers with shade-tolerant native and cocoa seedlings so they boost yields without clearing more primary rainforest. Fund 20 resilient seedlings for forest-edge families.",
+    image: "/assets/images/nursery/nursery-ebony.jpg",
+    amounts: { USD: 20, EUR: 20, NGN: 25000 },
   },
   {
-    value: "Forest Restoration & Native Shaded Tree Nurseries",
-    label: "Forest Restoration & Native Shaded Tree Nurseries",
+    id: "primate-protection",
+    title: "Protect the endangered Cross River gorillas & drill monkeys!",
+    description:
+      "Fewer than 300 Cross River gorillas survive in the wild. Support indigenous wildlife monitors across Iko-Esai and Afi Mountain to track primate corridors, clear illegal wire snares, and safeguard critical forest nesting habitats.",
+    image: "/assets/images/wildlife/cross-river-gorilla.jpg",
+    amounts: { USD: 30, EUR: 30, NGN: 40000 },
   },
   {
-    value: "Regenerative Bee Farming & Buffer Livelihoods",
-    label: "Regenerative Bee Farming & Buffer Livelihoods",
+    id: "forest-patrols",
+    title: "Support community Eco-Guard forest patrols against poaching & logging!",
+    description:
+      "Community-elected Eco-Guards deter poachers and illegal loggers, confiscate unauthorized chainsaws, and document endangered wildlife sightings across 80,000+ hectares. Finance field boots, GPS units, and patrol rations for a ranger team.",
+    image: "/assets/images/portfolio/forest-management-patrol.jpg",
+    amounts: { USD: 50, EUR: 50, NGN: 65000 },
   },
   {
-    value: "Where Most Needed (Frontline Rainforest Defense)",
-    label: "Where Most Needed (Frontline Rainforest Defense)",
-  },
-];
-
-// Update with PADIC-Africa's exact institutional account numbers when ready
-const BANK_ACCOUNTS = [
-  {
-    id: "ngn-account",
-    badge: "NGN • Local Nigeria Transfer",
-    bank: "First Bank of Nigeria / Zenith Bank",
-    accountName: "PANACEA FOR DEV & INFRA CHALLENGES FOR AFRICA INITIATIVE",
-    accountDetail: "Contact padicafrica198@gmail.com for NGN account number",
-    copyValue: RECIPIENT_EMAIL,
-    copyLabel: "Copy Email",
+    id: "beekeeping-livelihoods",
+    title: "Fund regenerative beekeeping for forest-edge communities!",
+    description:
+      "Rainforest areas managed by thriving local communities are best protected from overexploitation. Modern top-bar beehives provide sustainable, fire-free honey income while peacefully deterring wildlife crop raids along buffer zones.",
+    image: "/assets/images/portfolio/bee-hive-topbar.jpg",
+    amounts: { USD: 80, EUR: 80, NGN: 100000 },
   },
   {
-    id: "usd-account",
-    badge: "USD / EUR • International Wire & Wise",
-    bank: "Dedicated Non-Profit Domiciliary Account",
-    accountName: "PANACEA FOR DEV & INFRA CHALLENGES FOR AFRICA INITIATIVE",
-    accountDetail: "Contact padicafrica198@gmail.com for SWIFT / IBAN wire details",
-    copyValue: RECIPIENT_EMAIL,
-    copyLabel: "Copy Email",
+    id: "native-nursery-block",
+    title: "Sponsor a community-managed native hardwood tree nursery block!",
+    description:
+      "Women and youth nursery collectives cultivate indigenous hardwoods—ebony, bush mango, and mahogany—to reconnect fragmented rainforest corridors and strengthen rural household livelihoods. Sponsor a full community seedbed block.",
+    image: "/assets/images/nursery/community-nursery-tending.jpg",
+    amounts: { USD: 120, EUR: 120, NGN: 150000 },
   },
 ];
 
 export default function Donate() {
+  const fontStack = "'Roboto', sans-serif";
+  const gbGreen = "#6CA121";
+  const gbGreenHover = "#5b891c";
+  const gbEarth = "#000000";
+  const gbSage = "#eef3ec";
+
   const flutterwaveKey = (import.meta.env.VITE_FLUTTERWAVE_PUBLIC_KEY || "").trim();
   const hostedCheckoutUrl = (import.meta.env.VITE_DONATION_CHECKOUT_URL || "").trim();
   const hasFlutterwave =
@@ -99,51 +72,105 @@ export default function Donate() {
   const hasHostedLink = Boolean(hostedCheckoutUrl);
   const hasOnlineCheckout = hasFlutterwave || hasHostedLink;
 
-  // Default to instant online checkout when configured; otherwise default to live Direct Bank Transfer
-  const [activeTab, setActiveTab] = useState(hasOnlineCheckout ? "online" : "transfer");
-  const [currencyCode, setCurrencyCode] = useState("NGN");
-  const [amount, setAmount] = useState(CURRENCIES.NGN.defaultAmount);
+  const [currencyCode, setCurrencyCode] = useState("USD");
+  const [selectedBoxId, setSelectedBoxId] = useState(IMPACT_BOXES[0].id);
+  const [selectedCause, setSelectedCause] = useState(IMPACT_BOXES[0].title);
+  const [amount, setAmount] = useState(IMPACT_BOXES[0].amounts.USD);
   const [customAmount, setCustomAmount] = useState("");
-  const [cause, setCause] = useState(IMPACT_CAUSES[0].value);
+  const [paymentTab, setPaymentTab] = useState(hasOnlineCheckout ? "online" : "transfer");
+
+  // Donor form state
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [transferRef, setTransferRef] = useState("");
   const [senderBank, setSenderBank] = useState("");
+  const [transferRef, setTransferRef] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [paymentSuccess, setPaymentSuccess] = useState(null);
-  const [copiedId, setCopiedId] = useState("");
+  const [copiedKey, setCopiedKey] = useState("");
+
+  // Membership quick-join state
+  const [showMemberForm, setShowMemberForm] = useState(false);
+  const [memberTier, setMemberTier] = useState("Single Membership ($30 / ₦35,000 per year)");
+  const [memberName, setMemberName] = useState("");
+  const [memberEmail, setMemberEmail] = useState("");
+  const [memberSending, setMemberSending] = useState(false);
+  const [memberSuccess, setMemberSuccess] = useState(false);
+  const [memberError, setMemberError] = useState("");
 
   const activeCurrency = CURRENCIES[currencyCode];
   const effectiveAmount = customAmount ? parseFloat(customAmount) : amount;
 
   const labelStyle = {
     display: "block",
-    fontFamily: "'Roboto', sans-serif",
+    fontFamily: fontStack,
     fontSize: "0.86rem",
     fontWeight: 600,
     color: "#1a1a1a",
     marginBottom: "6px",
   };
 
+  const scrollToElement = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const handleCurrencyChange = (nextCode) => {
     setCurrencyCode(nextCode);
-    setAmount(CURRENCIES[nextCode].defaultAmount);
+    const currentBox = IMPACT_BOXES.find((b) => b.id === selectedBoxId) || IMPACT_BOXES[0];
+    setAmount(currentBox.amounts[nextCode]);
     setCustomAmount("");
     setErrorMessage("");
   };
 
-  const handleCopy = async (id, text) => {
+  const handleChooseImpactBox = (box) => {
+    setSelectedBoxId(box.id);
+    setSelectedCause(box.title);
+    setAmount(box.amounts[currencyCode]);
+    setCustomAmount("");
+    setPaymentSuccess(null);
+    setErrorMessage("");
+    scrollToElement("donate-checkout");
+  };
+
+  const handleCopy = async (key, text) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(""), 2200);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(""), 2200);
     } catch {
-      setCopiedId("");
+      setCopiedKey("");
     }
   };
 
-  const validateCommon = () => {
+  const handleMemberSubmit = async (e) => {
+    e.preventDefault();
+    setMemberError("");
+    if (!memberName.trim() || !memberEmail.trim()) {
+      setMemberError("Please enter your full name and email address.");
+      return;
+    }
+    setMemberSending(true);
+    try {
+      await sendContactEmail({
+        name: memberName,
+        email: memberEmail,
+        inquiryType: `PADIC-Africa Membership Application — ${memberTier}`,
+        message: `New PADIC-Africa conservation membership registration.\n\nSelected Tier: ${memberTier}\nApplicant Name: ${memberName}\nEmail: ${memberEmail}`,
+      });
+      setMemberSuccess(true);
+      setMemberName("");
+      setMemberEmail("");
+    } catch (err) {
+      setMemberError(err?.message || "Could not submit membership request right now.");
+    } finally {
+      setMemberSending(false);
+    }
+  };
+
+  const validateDonation = () => {
     setErrorMessage("");
     if (!effectiveAmount || Number.isNaN(effectiveAmount) || effectiveAmount < activeCurrency.min) {
       setErrorMessage(
@@ -152,7 +179,7 @@ export default function Donate() {
       return false;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErrorMessage("Please enter a valid email address for your donation receipt.");
+      setErrorMessage("Please enter a valid email address so we can issue your receipt.");
       return false;
     }
     return true;
@@ -160,25 +187,23 @@ export default function Donate() {
 
   const handleOnlinePayment = (e) => {
     e.preventDefault();
-    if (!validateCommon()) return;
+    if (!validateDonation()) return;
 
-    // Option B: Hosted checkout link (e.g. Selar or Flutterwave Payment Link)
     if (!hasFlutterwave && hasHostedLink) {
       window.open(hostedCheckoutUrl, "_blank", "noopener,noreferrer");
       return;
     }
 
-    // Option A: Flutterwave Inline v3 (Google Pay, Apple Pay, Cards, Bank Transfer, USSD)
     if (!hasFlutterwave) {
       setErrorMessage(
-        "Online Card / Google Pay checkout is awaiting your Flutterwave key or Selar link in .env. You can complete your donation right now using the Direct Bank / Wire Transfer tab."
+        "Online Card / Google Pay checkout requires adding your Flutterwave Public Key or Selar checkout URL in .env. Please use Direct Bank / Wire Transfer to donate immediately."
       );
       return;
     }
 
     if (typeof window.FlutterwaveCheckout !== "function") {
       setErrorMessage(
-        "Flutterwave checkout is currently loading or unreachable. Please check your connection or use Direct Bank / Wire Transfer."
+        "Flutterwave checkout is loading or unreachable. Please try Direct Bank / Wire Transfer."
       );
       return;
     }
@@ -197,12 +222,10 @@ export default function Donate() {
           email: email.trim(),
           name: fullName.trim() || "PADIC-Africa Supporter",
         },
-        meta: {
-          designated_cause: cause,
-        },
+        meta: { designated_cause: selectedCause },
         customizations: {
           title: "PADIC-Africa",
-          description: cause,
+          description: selectedCause,
           logo: `${window.location.origin}/assets/images/logos/padic-icon-192.png`,
         },
         callback: async (response) => {
@@ -214,18 +237,16 @@ export default function Donate() {
             currencySymbol: activeCurrency.symbol,
             currencyCode: activeCurrency.code,
             amount: effectiveAmount,
-            donor: fullName.trim() || "Supporter",
             email: email.trim(),
-            cause,
+            cause: selectedCause,
           });
-          // Notify secretariat via EmailJS in background
           try {
             await sendDonationConfirmation({
               name: fullName,
               email,
               currency: activeCurrency.code,
               amount: effectiveAmount,
-              cause,
+              cause: selectedCause,
               paymentMethod: "Flutterwave (Card / Google Pay / Apple Pay)",
               reference: refId,
             });
@@ -233,19 +254,17 @@ export default function Donate() {
             // Non-blocking notification
           }
         },
-        onclose: () => {
-          setIsProcessing(false);
-        },
+        onclose: () => setIsProcessing(false),
       });
     } catch (err) {
       setIsProcessing(false);
-      setErrorMessage(err?.message || "Unable to open checkout right now. Please try Bank Transfer.");
+      setErrorMessage(err?.message || "Unable to open checkout right now.");
     }
   };
 
   const handleBankTransferConfirm = async (e) => {
     e.preventDefault();
-    if (!validateCommon()) return;
+    if (!validateDonation()) return;
 
     setIsProcessing(true);
     try {
@@ -254,7 +273,7 @@ export default function Donate() {
         email,
         currency: activeCurrency.code,
         amount: effectiveAmount,
-        cause,
+        cause: selectedCause,
         paymentMethod: "Direct Bank / International Wire Transfer",
         reference: transferRef,
         bankOrChannel: senderBank,
@@ -262,19 +281,18 @@ export default function Donate() {
 
       setPaymentSuccess({
         mode: "transfer",
-        reference: transferRef.trim() || "Sent to Secretariat",
+        reference: transferRef.trim() || "Notified Secretariat",
         currencySymbol: activeCurrency.symbol,
         currencyCode: activeCurrency.code,
         amount: effectiveAmount,
-        donor: fullName.trim() || "Supporter",
         email: email.trim(),
-        cause,
+        cause: selectedCause,
       });
       setTransferRef("");
       setSenderBank("");
     } catch (err) {
       setErrorMessage(
-        err?.message || "Could not send transfer confirmation right now. Please email us directly."
+        err?.message || "Could not send confirmation right now. Please email padicafrica198@gmail.com."
       );
     } finally {
       setIsProcessing(false);
@@ -283,432 +301,748 @@ export default function Donate() {
 
   return (
     <div className="bg-white">
-      {/* 1. Unified Sub-Page Banner */}
+      {/* 1. Unified Sub-Page Hero Banner */}
       <BannerInner
-        titleTop="SUPPORT FRONTLINE"
-        titleAccent="RAINFOREST PROTECTION"
-        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
+        titleTop="MEMBERSHIP &"
+        titleAccent="DONATIONS"
       />
 
-      {/* 2. Main Unified Split Donation Console */}
+      {/* =====================================================================
+          2. GREEN BOOTS SECTION 1 (.donate-1): Lead Intro + Did You Know Callout
+         ===================================================================== */}
       <section
+        className="bg-white"
         style={{
-          backgroundColor: "#f7faf6",
           paddingTop: "clamp(3.5rem, 6vw, 5rem)",
-          paddingBottom: "clamp(4rem, 7vw, 6rem)",
+          paddingBottom: "clamp(2.5rem, 4vw, 3.5rem)",
         }}
       >
-        <div className="container" style={{ maxWidth: "1120px" }}>
-          {/* Centered Header */}
-          <div className="text-center mx-auto mb-5" style={{ maxWidth: "700px" }}>
-            <h2
-              className="fw-bold mb-3"
-              style={{
-                fontFamily: "'Roboto', sans-serif",
-                color: "#000000",
-                fontSize: "clamp(1.9rem, 3.4vw, 2.7rem)",
-                lineHeight: 1.15,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Power Direct Rainforest Conservation
-            </h2>
-            <p className="mb-0" style={{ color: "#4a554c", fontSize: "1.02rem", lineHeight: 1.65 }}>
-              100% of every designated contribution equips community-elected Eco-Guards, funds
-              native hardwood tree nurseries, and safeguards Cross River wildlife.
-            </p>
-          </div>
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <div className="row g-4 g-lg-5 align-items-center">
+            <div className="col-12 col-lg-8">
+              <p
+                className="mb-0"
+                style={{
+                  fontFamily: fontStack,
+                  color: "#1a1a1a",
+                  fontSize: "clamp(1.22rem, 2.2vw, 1.55rem)",
+                  lineHeight: 1.58,
+                  fontWeight: 400,
+                }}
+              >
+                Cross River State’s tropical rainforests are treasure troves of biodiversity and, as
+                vital carbon reservoirs, an essential pillar of global climate protection. Help us
+                preserve this unique ecosystem with indigenous communities on the frontline.
+              </p>
+            </div>
 
-          {/* Unified Architectural Split Card */}
-          <div
-            className="row g-0 overflow-hidden bg-white"
-            style={{
-              borderRadius: "8px",
-              border: "1px solid #e2ebe0",
-              boxShadow: "0 22px 54px rgba(16, 38, 14, 0.08)",
-            }}
-          >
-            {/* Left Column: Deep Rainforest Impact & Governance Sidebar */}
-            <div
-              className="col-lg-5 text-white d-flex flex-column justify-content-between"
-              style={{
-                background:
-                  "linear-gradient(160deg, rgba(16, 38, 14, 0.96) 0%, rgba(11, 29, 10, 0.94) 100%), url('/assets/images/backgrounds/forest-footer-bg.jpg') center/cover no-repeat",
-                padding: "clamp(2rem, 4vw, 3.25rem)",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    width: "44px",
-                    height: "4px",
-                    backgroundColor: "#6CA121",
-                    borderRadius: "2px",
-                    marginBottom: "1.25rem",
-                  }}
-                ></div>
-
-                <h3
-                  className="fw-bold text-white mb-2"
-                  style={{
-                    fontFamily: "'Roboto', sans-serif",
-                    fontSize: "clamp(1.45rem, 2.2vw, 1.75rem)",
-                    lineHeight: 1.25,
-                  }}
-                >
-                  Where Your Gift Goes
-                </h3>
+            <div className="col-12 col-lg-4">
+              <div
+                className="p-4"
+                style={{
+                  backgroundColor: gbSage,
+                  borderRadius: "6px",
+                  borderLeft: `4px solid ${gbGreen}`,
+                }}
+              >
                 <p
-                  className="mb-4"
+                  className="mb-0"
                   style={{
-                    color: "rgba(255, 255, 255, 0.78)",
-                    fontSize: "0.94rem",
+                    fontFamily: fontStack,
+                    color: "#2c2c2c",
+                    fontSize: "0.96rem",
                     lineHeight: 1.65,
                   }}
                 >
-                  Every contribution directly funds measurable field protection across 80,000+
-                  hectares of primary rainforest in Cross River State.
+                  <strong style={{ color: gbEarth, display: "block", marginBottom: "4px" }}>
+                    Did you know that...?
+                  </strong>
+                  100% of every designated donation goes directly to field conservation. PADIC-Africa
+                  is a registered non-profit (<strong>CAC/IT/NO 18919</strong> &amp; SCUML
+                  certified) and issues official receipts for every contribution.
                 </p>
-
-                <div className="d-flex flex-column gap-3 mb-4">
-                  {[
-                    {
-                      icon: "lucide:shield-check",
-                      title: "Community Eco-Guard Patrols",
-                      text: "Equips indigenous rangers with boots, GPS trackers, and snare-clearing gear.",
-                    },
-                    {
-                      icon: "lucide:sprout",
-                      title: "Native Hardwood Nurseries",
-                      text: "Cultivates 25,000+ indigenous seedlings including ebony, bush mango, and mahogany.",
-                    },
-                    {
-                      icon: "lucide:users",
-                      title: "Zero-Deforestation Livelihoods",
-                      text: "Supports women’s cassava cooperatives and buffer-zone honey apiaries.",
-                    },
-                  ].map((item) => (
-                    <div key={item.title} className="d-flex align-items-start gap-3">
-                      <span
-                        className="d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                        style={{
-                          width: "38px",
-                          height: "38px",
-                          borderRadius: "6px",
-                          backgroundColor: "rgba(108, 161, 33, 0.22)",
-                          border: "1px solid rgba(108, 161, 33, 0.45)",
-                          color: "#b8ec70",
-                        }}
-                      >
-                        <iconify-icon icon={item.icon} className="fs-6"></iconify-icon>
-                      </span>
-                      <div>
-                        <div className="fw-semibold text-white" style={{ fontSize: "0.94rem" }}>
-                          {item.title}
-                        </div>
-                        <div
-                          style={{
-                            color: "rgba(255, 255, 255, 0.72)",
-                            fontSize: "0.86rem",
-                            lineHeight: 1.5,
-                          }}
-                        >
-                          {item.text}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Supported Payment Channels Pill Badges */}
-                <div className="pt-3" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.14)" }}>
-                  <div
-                    className="mb-2 fw-semibold"
-                    style={{ color: "rgba(255, 255, 255, 0.72)", fontSize: "0.8rem" }}
-                  >
-                    Supported Ways to Give
-                  </div>
-                  <div className="d-flex flex-wrap gap-2">
-                    {["Google Pay", "Apple Pay", "Visa / Mastercard", "Bank Transfer", "Intl. Wire"].map(
-                      (method) => (
-                        <span
-                          key={method}
-                          style={{
-                            backgroundColor: "rgba(255, 255, 255, 0.1)",
-                            border: "1px solid rgba(255, 255, 255, 0.16)",
-                            color: "#ffffff",
-                            fontSize: "0.78rem",
-                            fontWeight: 500,
-                            padding: "4px 10px",
-                            borderRadius: "4px",
-                          }}
-                        >
-                          {method}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Bottom Governance & Inquiries */}
+      {/* =====================================================================
+          3. GREEN BOOTS SECTION 2 (.donate-2): "Choose how you want to support us"
+             Two Equal Soft-Sage Editorial Cards: Become a Member | Donate!
+         ===================================================================== */}
+      <section
+        className="bg-white"
+        style={{
+          paddingTop: "clamp(1.5rem, 3vw, 2.5rem)",
+          paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        }}
+      >
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <h2
+            className="fw-bold mb-4 pb-1"
+            style={{
+              fontFamily: fontStack,
+              color: gbEarth,
+              fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)",
+              lineHeight: 1.2,
+            }}
+          >
+            Choose how you want to support us
+          </h2>
+
+          <div className="row g-4 align-items-stretch">
+            {/* Left Option Card: Become a Member */}
+            <div className="col-12 col-lg-6 d-flex">
               <div
-                className="mt-4 pt-4"
-                style={{ borderTop: "1px solid rgba(255, 255, 255, 0.14)" }}
+                className="w-100 p-4 p-lg-5 d-flex flex-column justify-content-between"
+                style={{
+                  backgroundColor: gbSage,
+                  borderRadius: "6px",
+                  boxShadow: "0 10px 28px rgba(16, 38, 14, 0.04)",
+                }}
               >
-                <div
-                  className="mb-2"
-                  style={{ color: "rgba(255, 255, 255, 0.76)", fontSize: "0.84rem" }}
-                >
-                  Registered Non-Profit: <strong className="text-white">CAC/IT/NO 18919</strong>{" "}
-                  &bull; SCUML Certified
-                </div>
-                <div style={{ color: "rgba(255, 255, 255, 0.76)", fontSize: "0.84rem" }}>
-                  Grant &amp; Wire Inquiries:{" "}
-                  <a
-                    href={`mailto:${RECIPIENT_EMAIL}`}
-                    className="fw-semibold text-decoration-none"
-                    style={{ color: "#b8ec70" }}
+                <div>
+                  <h3
+                    className="fw-bold mb-3"
+                    style={{
+                      fontFamily: fontStack,
+                      color: gbEarth,
+                      fontSize: "1.55rem",
+                    }}
                   >
-                    {RECIPIENT_EMAIL}
-                  </a>
+                    Become a member
+                  </h3>
+                  <p style={{ color: "#2c2c2c", fontSize: "0.98rem", lineHeight: 1.68 }}>
+                    Become a conservation member and stand directly behind our work protecting
+                    Nigeria’s last primary rainforests.
+                  </p>
+                  <p className="mb-2 fw-bold" style={{ color: gbEarth, fontSize: "1rem" }}>
+                    Single membership — $30 / ₦35,000 per year
+                  </p>
+                  <p className="mb-3 fw-bold" style={{ color: gbEarth, fontSize: "1rem" }}>
+                    Family &amp; Partner membership — $60 / ₦75,000 per year
+                  </p>
+                  <p style={{ color: "#2c2c2c", fontSize: "0.96rem", lineHeight: 1.65 }}>
+                    As a member you will receive our annual impact report, frontline field dispatches
+                    from our Eco-Guards, and invitations to partner updates.
+                  </p>
+                  <p className="mb-4" style={{ color: "#2c2c2c", fontSize: "0.95rem" }}>
+                    Write to us anytime at{" "}
+                    <a
+                      href={`mailto:${RECIPIENT_EMAIL}`}
+                      className="fw-semibold text-decoration-underline"
+                      style={{ color: gbGreen }}
+                    >
+                      {RECIPIENT_EMAIL}
+                    </a>
+                  </p>
+                </div>
+
+                <div>
+                  {!showMemberForm ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowMemberForm(true);
+                        setMemberSuccess(false);
+                      }}
+                      className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                      style={{
+                        backgroundColor: gbGreen,
+                        border: "none",
+                        borderRadius: "6rem",
+                        padding: "0.8rem 1.9rem",
+                        fontFamily: fontStack,
+                        fontSize: "0.95rem",
+                        transition: "background-color 0.2s ease",
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = gbGreenHover)}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = gbGreen)}
+                    >
+                      <span>Become a member</span>
+                      <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                    </button>
+                  ) : memberSuccess ? (
+                    <div
+                      className="bg-white p-3"
+                      style={{ borderRadius: "6px", borderLeft: `4px solid ${gbGreen}` }}
+                    >
+                      <strong className="d-block mb-1" style={{ color: gbEarth }}>
+                        Membership request sent!
+                      </strong>
+                      <span style={{ color: "#3a3a3a", fontSize: "0.9rem" }}>
+                        Our secretariat at {RECIPIENT_EMAIL} will follow up with your welcome packet.
+                      </span>
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={handleMemberSubmit}
+                      className="bg-white p-3 p-sm-4 d-flex flex-column gap-3"
+                      style={{ borderRadius: "6px", border: "1px solid #dce5d9" }}
+                    >
+                      <select
+                        className="form-select padic-contact-input"
+                        value={memberTier}
+                        onChange={(e) => setMemberTier(e.target.value)}
+                      >
+                        <option value="Single Membership ($30 / ₦35,000 per year)">
+                          Single Membership — $30 / ₦35,000 per year
+                        </option>
+                        <option value="Family & Partner Membership ($60 / ₦75,000 per year)">
+                          Family &amp; Partner Membership — $60 / ₦75,000 per year
+                        </option>
+                      </select>
+                      <input
+                        type="text"
+                        required
+                        className="form-control padic-contact-input"
+                        placeholder="Your Full Name *"
+                        value={memberName}
+                        onChange={(e) => setMemberName(e.target.value)}
+                      />
+                      <input
+                        type="email"
+                        required
+                        className="form-control padic-contact-input"
+                        placeholder="Your Email Address *"
+                        value={memberEmail}
+                        onChange={(e) => setMemberEmail(e.target.value)}
+                      />
+                      {memberError && (
+                        <div className="text-danger" style={{ fontSize: "0.86rem" }}>
+                          {memberError}
+                        </div>
+                      )}
+                      <div className="d-flex flex-wrap gap-2">
+                        <button
+                          type="submit"
+                          disabled={memberSending}
+                          className="btn fw-semibold text-white"
+                          style={{
+                            backgroundColor: gbGreen,
+                            border: "none",
+                            borderRadius: "6rem",
+                            padding: "0.65rem 1.5rem",
+                            fontSize: "0.9rem",
+                          }}
+                        >
+                          {memberSending ? "Submitting..." : "Submit Application"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowMemberForm(false)}
+                          className="btn fw-semibold"
+                          style={{
+                            backgroundColor: "transparent",
+                            color: "#4a554c",
+                            border: "1px solid #ccd6ca",
+                            borderRadius: "6rem",
+                            padding: "0.65rem 1.25rem",
+                            fontSize: "0.88rem",
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Pure White Interactive Donation Console */}
-            <div
-              className="col-lg-7 bg-white"
-              style={{ padding: "clamp(1.75rem, 4vw, 3rem)" }}
-            >
-              {paymentSuccess ? (
-                <div className="text-center py-4 px-2">
-                  <div
-                    className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 text-white"
-                    style={{ width: "64px", height: "64px", backgroundColor: "#6CA121" }}
-                  >
-                    <iconify-icon icon="lucide:check" className="fs-2"></iconify-icon>
-                  </div>
+            {/* Right Option Card: Donate! */}
+            <div className="col-12 col-lg-6 d-flex">
+              <div
+                className="w-100 p-4 p-lg-5 d-flex flex-column justify-content-between"
+                style={{
+                  backgroundColor: gbSage,
+                  borderRadius: "6px",
+                  boxShadow: "0 10px 28px rgba(16, 38, 14, 0.04)",
+                }}
+              >
+                <div>
                   <h3
-                    className="fw-bold mb-2"
-                    style={{ fontFamily: "'Roboto', sans-serif", color: "#000000" }}
+                    className="fw-bold mb-3"
+                    style={{
+                      fontFamily: fontStack,
+                      color: gbEarth,
+                      fontSize: "1.55rem",
+                    }}
                   >
-                    Thank You for Supporting Cross River Rainforests
+                    Donate!
                   </h3>
-                  <p className="mb-4 mx-auto" style={{ color: "#4a554c", maxWidth: "480px", fontSize: "0.96rem" }}>
-                    {paymentSuccess.mode === "online" ? (
-                      <>
-                        Your donation of{" "}
-                        <strong>
-                          {paymentSuccess.currencySymbol}
-                          {paymentSuccess.amount.toLocaleString()} ({paymentSuccess.currencyCode})
-                        </strong>{" "}
-                        has been received.
-                      </>
-                    ) : (
-                      <>
-                        Your transfer notice of{" "}
-                        <strong>
-                          {paymentSuccess.currencySymbol}
-                          {paymentSuccess.amount.toLocaleString()} ({paymentSuccess.currencyCode})
-                        </strong>{" "}
-                        has been emailed to <strong>{RECIPIENT_EMAIL}</strong>. Our secretariat will
-                        verify and email your official receipt to{" "}
-                        <strong>{paymentSuccess.email}</strong>.
-                      </>
-                    )}
+
+                  <div className="mb-4">
+                    <button
+                      type="button"
+                      onClick={() => scrollToElement("spenden-boxes")}
+                      className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                      style={{
+                        backgroundColor: gbGreen,
+                        border: "none",
+                        borderRadius: "6rem",
+                        padding: "0.85rem 2.1rem",
+                        fontFamily: fontStack,
+                        fontSize: "0.98rem",
+                        transition: "background-color 0.2s ease",
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = gbGreenHover)}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = gbGreen)}
+                    >
+                      <span>Donate online</span>
+                      <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                    </button>
+                  </div>
+
+                  <p className="mb-3" style={{ color: "#2c2c2c", fontSize: "0.98rem", lineHeight: 1.65 }}>
+                    Or choose a donation amount and transfer it directly to our dedicated non-profit
+                    account (0% gateway fees):
                   </p>
 
                   <div
-                    className="p-3 text-start mx-auto mb-4"
+                    className="bg-white p-3 p-sm-4 mb-3"
                     style={{
-                      maxWidth: "460px",
-                      backgroundColor: "#f7faf6",
-                      border: "1px solid #dce5d9",
                       borderRadius: "6px",
-                      fontSize: "0.88rem",
-                      color: "#2c2c2c",
+                      border: "1px solid #dce5d9",
+                      fontSize: "0.92rem",
+                      lineHeight: 1.7,
+                      color: "#222222",
                     }}
                   >
-                    <div className="mb-1">
-                      <strong>Reference:</strong> {paymentSuccess.reference}
-                    </div>
-                    <div className="mb-1">
-                      <strong>Donor Email:</strong> {paymentSuccess.email}
+                    <div>
+                      <strong>Recipient:</strong> PADIC-Africa (Panacea for Dev &amp; Infra
+                      Challenges for Africa Initiative)
                     </div>
                     <div>
-                      <strong>Designated Impact:</strong> {paymentSuccess.cause}
+                      <strong>Location:</strong> Calabar, Cross River State, Nigeria
+                    </div>
+                    <div>
+                      <strong>Banks:</strong> First Bank of Nigeria / Zenith Bank (NGN &amp; USD/EUR
+                      Domiciliary)
+                    </div>
+                    <div>
+                      <strong>Wire &amp; Receipt Desk:</strong>{" "}
+                      <a
+                        href={`mailto:${RECIPIENT_EMAIL}`}
+                        className="fw-semibold text-decoration-none"
+                        style={{ color: gbGreen }}
+                      >
+                        {RECIPIENT_EMAIL}
+                      </a>
                     </div>
                   </div>
+                </div>
+
+                <div className="d-flex flex-wrap align-items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("email", RECIPIENT_EMAIL)}
+                    className="btn btn-sm fw-semibold text-white"
+                    style={{
+                      backgroundColor: copiedKey === "email" ? "#10260e" : gbGreen,
+                      border: "none",
+                      borderRadius: "6rem",
+                      padding: "0.45rem 1.15rem",
+                      fontSize: "0.84rem",
+                    }}
+                  >
+                    {copiedKey === "email" ? "Email Copied!" : "Copy Receipt Email"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentTab("transfer");
+                      scrollToElement("donate-checkout");
+                    }}
+                    className="btn btn-sm fw-semibold"
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: gbEarth,
+                      border: `1.5px solid ${gbGreen}`,
+                      borderRadius: "6rem",
+                      padding: "0.42rem 1.15rem",
+                      fontSize: "0.84rem",
+                    }}
+                  >
+                    Confirm a Transfer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. GREEN BOOTS SECTION 3 (.spenden-boxes): "What your donation will do"
+             Signature Impact Cards with Circular Green Price Badges
+         ===================================================================== */}
+      <section
+        id="spenden-boxes"
+        style={{
+          backgroundColor: "#f7faf6",
+          paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+          paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        }}
+      >
+        <div className="container" style={{ maxWidth: "1140px" }}>
+          <div className="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+            <div>
+              <h2
+                className="fw-bold mb-1"
+                style={{
+                  fontFamily: fontStack,
+                  color: gbEarth,
+                  fontSize: "clamp(1.75rem, 3.2vw, 2.4rem)",
+                  lineHeight: 1.2,
+                }}
+              >
+                What your donation will do
+              </h2>
+              <p className="mb-0" style={{ color: "#4a554c", fontSize: "0.98rem" }}>
+                Select any frontline project below to pre-fill your contribution.
+              </p>
+            </div>
+
+            {/* Currency Switcher for Price Circles */}
+            <div
+              className="d-inline-flex gap-1 p-1 bg-white"
+              style={{ borderRadius: "6rem", border: "1px solid #dce5d9" }}
+            >
+              {Object.keys(CURRENCIES).map((code) => {
+                const selected = currencyCode === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleCurrencyChange(code)}
+                    className="btn btn-sm fw-semibold"
+                    style={{
+                      backgroundColor: selected ? gbGreen : "transparent",
+                      color: selected ? "#ffffff" : gbEarth,
+                      border: "none",
+                      borderRadius: "6rem",
+                      padding: "6px 16px",
+                      fontSize: "0.84rem",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    {CURRENCIES[code].symbol} {code}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 5 Green Boots Signature Impact Cards (3 + 2 Centered Grid) */}
+          <div className="row g-4 justify-content-center align-items-stretch">
+            {IMPACT_BOXES.map((box) => {
+              const boxAmount = box.amounts[currencyCode];
+              const formattedPrice = `${activeCurrency.symbol}${boxAmount.toLocaleString()}`;
+              const isSelected = selectedBoxId === box.id;
+
+              return (
+                <div key={box.id} className="col-12 col-md-6 col-lg-4 d-flex">
+                  <article
+                    className="w-100 d-flex flex-column overflow-hidden bg-white"
+                    style={{
+                      borderRadius: "6px",
+                      border: isSelected ? `2px solid ${gbGreen}` : "1px solid #e2ebe0",
+                      boxShadow: "0 12px 32px rgba(16, 38, 14, 0.06)",
+                      transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = "translateY(-4px)";
+                      e.currentTarget.style.boxShadow = "0 18px 38px rgba(16, 38, 14, 0.1)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = "translateY(0)";
+                      e.currentTarget.style.boxShadow = "0 12px 32px rgba(16, 38, 14, 0.06)";
+                    }}
+                  >
+                    {/* Card Photo */}
+                    <div style={{ aspectRatio: "4 / 3", overflow: "hidden", position: "relative" }}>
+                      <img
+                        src={box.image}
+                        alt={box.title}
+                        loading="lazy"
+                        className="w-100 h-100 object-fit-cover"
+                        style={{ transition: "transform 0.45s ease" }}
+                      />
+                    </div>
+
+                    {/* Card Body with Overlapping Circular Price Badge (.price-circle) */}
+                    <div className="p-4 d-flex flex-column flex-grow-1 justify-content-between position-relative">
+                      {/* Signature Green Boots Circular Price Badge */}
+                      <div
+                        className="d-flex align-items-center justify-content-center text-white fw-bold text-center shadow-sm"
+                        style={{
+                          position: "absolute",
+                          top: "-42px",
+                          right: "20px",
+                          width: "82px",
+                          height: "82px",
+                          borderRadius: "50%",
+                          backgroundColor: gbGreen,
+                          border: "4px solid #ffffff",
+                          fontFamily: fontStack,
+                          fontSize: currencyCode === "NGN" ? "0.86rem" : "1.12rem",
+                          lineHeight: 1.1,
+                          padding: "6px",
+                        }}
+                      >
+                        <span>{formattedPrice}</span>
+                      </div>
+
+                      <div style={{ paddingTop: "1.6rem" }}>
+                        <h4
+                          className="fw-bold mb-3"
+                          style={{
+                            fontFamily: fontStack,
+                            color: gbEarth,
+                            fontSize: "1.2rem",
+                            lineHeight: 1.32,
+                          }}
+                        >
+                          {box.title}
+                        </h4>
+                        <p
+                          className="mb-4"
+                          style={{
+                            color: "#3a3a3a",
+                            fontSize: "0.93rem",
+                            lineHeight: 1.65,
+                          }}
+                        >
+                          {box.description}
+                        </p>
+                      </div>
+
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => handleChooseImpactBox(box)}
+                          className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                          style={{
+                            backgroundColor: gbGreen,
+                            border: "none",
+                            borderRadius: "6rem",
+                            padding: "0.7rem 1.65rem",
+                            fontFamily: fontStack,
+                            fontSize: "0.92rem",
+                            transition: "background-color 0.2s ease",
+                          }}
+                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = gbGreenHover)}
+                          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = gbGreen)}
+                        >
+                          <span>Donate now</span>
+                          <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. INTERACTIVE COMPLETE-YOUR-DONATION PANEL (#donate-checkout)
+             Works Live via EmailJS Bank/Wire Confirmation + Flutterwave/Selar
+         ===================================================================== */}
+      <section
+        id="donate-checkout"
+        className="bg-white"
+        style={{
+          paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+          paddingBottom: "clamp(3rem, 5vw, 4.5rem)",
+        }}
+      >
+        <div className="container" style={{ maxWidth: "820px" }}>
+          <div
+            className="p-4 p-md-5"
+            style={{
+              backgroundColor: gbSage,
+              borderRadius: "8px",
+              boxShadow: "0 14px 36px rgba(16, 38, 14, 0.06)",
+            }}
+          >
+            {paymentSuccess ? (
+              <div className="bg-white p-4 p-md-5 text-center" style={{ borderRadius: "6px" }}>
+                <div
+                  className="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 text-white"
+                  style={{ width: "62px", height: "62px", backgroundColor: gbGreen }}
+                >
+                  <iconify-icon icon="lucide:check" className="fs-2"></iconify-icon>
+                </div>
+                <h3
+                  className="fw-bold mb-2"
+                  style={{ fontFamily: fontStack, color: gbEarth }}
+                >
+                  Thank You for Supporting Cross River Rainforests!
+                </h3>
+                <p className="mb-4 mx-auto" style={{ color: "#3a3a3a", maxWidth: "520px", fontSize: "0.96rem" }}>
+                  {paymentSuccess.mode === "online" ? (
+                    <>
+                      Your gift of{" "}
+                      <strong>
+                        {paymentSuccess.currencySymbol}
+                        {paymentSuccess.amount.toLocaleString()} ({paymentSuccess.currencyCode})
+                      </strong>{" "}
+                      has been received.
+                    </>
+                  ) : (
+                    <>
+                      Your transfer confirmation for{" "}
+                      <strong>
+                        {paymentSuccess.currencySymbol}
+                        {paymentSuccess.amount.toLocaleString()} ({paymentSuccess.currencyCode})
+                      </strong>{" "}
+                      has been sent to <strong>{RECIPIENT_EMAIL}</strong>. We will verify and email
+                      your official receipt to <strong>{paymentSuccess.email}</strong>.
+                    </>
+                  )}
+                </p>
+                <div
+                  className="p-3 text-start mx-auto mb-4"
+                  style={{
+                    maxWidth: "480px",
+                    backgroundColor: "#f7faf6",
+                    border: "1px solid #dce5d9",
+                    borderRadius: "6px",
+                    fontSize: "0.88rem",
+                  }}
+                >
+                  <div className="mb-1">
+                    <strong>Reference:</strong> {paymentSuccess.reference}
+                  </div>
+                  <div className="mb-1">
+                    <strong>Project:</strong> {paymentSuccess.cause}
+                  </div>
+                  <div>
+                    <strong>Receipt Email:</strong> {paymentSuccess.email}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPaymentSuccess(null)}
+                  className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                  style={{
+                    backgroundColor: gbGreen,
+                    border: "none",
+                    borderRadius: "6rem",
+                    padding: "0.78rem 1.85rem",
+                    fontSize: "0.94rem",
+                  }}
+                >
+                  <span>Make Another Donation</span>
+                  <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="text-center mb-4">
+                  <h3
+                    className="fw-bold mb-2"
+                    style={{
+                      fontFamily: fontStack,
+                      color: gbEarth,
+                      fontSize: "clamp(1.5rem, 2.8vw, 2rem)",
+                    }}
+                  >
+                    Complete Your Contribution
+                  </h3>
+                  <p className="mb-0" style={{ color: "#3a3a3a", fontSize: "0.95rem" }}>
+                    Selected project: <strong style={{ color: gbEarth }}>{selectedCause}</strong>
+                  </p>
+                </div>
+
+                {/* Method Switcher */}
+                <div
+                  className="d-grid gap-2 mb-4 p-1 bg-white"
+                  style={{
+                    gridTemplateColumns: "1fr 1fr",
+                    borderRadius: "6px",
+                    border: "1px solid #dce5d9",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentTab("transfer");
+                      setErrorMessage("");
+                    }}
+                    className="btn fw-semibold py-2 px-3 d-flex align-items-center justify-content-center gap-2"
+                    style={{
+                      backgroundColor: paymentTab === "transfer" ? gbGreen : "transparent",
+                      color: paymentTab === "transfer" ? "#ffffff" : gbEarth,
+                      border: "none",
+                      borderRadius: "5px",
+                      fontSize: "0.88rem",
+                    }}
+                  >
+                    <iconify-icon icon="lucide:landmark" className="fs-6"></iconify-icon>
+                    <span>Direct Bank / Wire Transfer</span>
+                  </button>
 
                   <button
                     type="button"
-                    onClick={() => setPaymentSuccess(null)}
-                    className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
-                    style={{
-                      backgroundColor: "#6CA121",
-                      border: "none",
-                      borderRadius: "6rem",
-                      padding: "0.8rem 2rem",
-                      fontFamily: "'Roboto', sans-serif",
-                      fontSize: "0.95rem",
+                    onClick={() => {
+                      setPaymentTab("online");
+                      setErrorMessage("");
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#5b891c")}
-                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#6CA121")}
+                    className="btn fw-semibold py-2 px-3 d-flex align-items-center justify-content-center gap-2"
+                    style={{
+                      backgroundColor: paymentTab === "online" ? gbGreen : "transparent",
+                      color: paymentTab === "online" ? "#ffffff" : gbEarth,
+                      border: "none",
+                      borderRadius: "5px",
+                      fontSize: "0.88rem",
+                    }}
                   >
-                    <span>Make Another Donation</span>
-                    <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                    <iconify-icon icon="lucide:credit-card" className="fs-6"></iconify-icon>
+                    <span>Card / Google Pay / Apple Pay</span>
                   </button>
                 </div>
-              ) : (
-                <>
-                  {/* Payment Method Switcher Tabs */}
-                  <div
-                    className="d-grid gap-2 mb-4 p-1"
-                    style={{
-                      gridTemplateColumns: "1fr 1fr",
-                      backgroundColor: "#eef3ec",
-                      borderRadius: "6px",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveTab("transfer");
-                        setErrorMessage("");
-                      }}
-                      className="btn fw-semibold py-2 px-3 d-flex align-items-center justify-content-center gap-2"
-                      style={{
-                        backgroundColor: activeTab === "transfer" ? "#6CA121" : "transparent",
-                        color: activeTab === "transfer" ? "#ffffff" : "#1a1a1a",
-                        border: "none",
-                        borderRadius: "5px",
-                        fontSize: "0.88rem",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <iconify-icon icon="lucide:landmark" className="fs-6"></iconify-icon>
-                      <span>Bank / Wire Transfer</span>
-                    </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveTab("online");
-                        setErrorMessage("");
-                      }}
-                      className="btn fw-semibold py-2 px-3 d-flex align-items-center justify-content-center gap-2"
-                      style={{
-                        backgroundColor: activeTab === "online" ? "#6CA121" : "transparent",
-                        color: activeTab === "online" ? "#ffffff" : "#1a1a1a",
-                        border: "none",
-                        borderRadius: "5px",
-                        fontSize: "0.88rem",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <iconify-icon icon="lucide:credit-card" className="fs-6"></iconify-icon>
-                      <span>Card / Google Pay</span>
-                    </button>
-                  </div>
-
-                  {/* Step 1: Currency + Amount Selection */}
-                  <div className="mb-4">
-                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                      <label style={{ ...labelStyle, marginBottom: 0 }}>
-                        1. Choose Currency &amp; Amount
+                <form
+                  onSubmit={
+                    paymentTab === "online" ? handleOnlinePayment : handleBankTransferConfirm
+                  }
+                  className="bg-white p-4 d-flex flex-column gap-3"
+                  style={{ borderRadius: "6px", border: "1px solid #dce5d9" }}
+                  noValidate
+                >
+                  {/* Amount & Currency Row */}
+                  <div className="row g-3">
+                    <div className="col-sm-4">
+                      <label htmlFor="donate-currency" style={labelStyle}>
+                        Currency
                       </label>
-                      <div className="d-inline-flex gap-1">
-                        {Object.keys(CURRENCIES).map((code) => {
-                          const selected = currencyCode === code;
-                          return (
-                            <button
-                              key={code}
-                              type="button"
-                              onClick={() => handleCurrencyChange(code)}
-                              className="btn btn-sm fw-semibold"
-                              style={{
-                                backgroundColor: selected ? "#6CA121" : "#f1f5f0",
-                                color: selected ? "#ffffff" : "#1a1a1a",
-                                border: "none",
-                                borderRadius: "4px",
-                                padding: "4px 12px",
-                                fontSize: "0.8rem",
-                              }}
-                            >
-                              {CURRENCIES[code].symbol} {code}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Preset Amount Grid */}
-                    <div className="row g-2 mb-3">
-                      {activeCurrency.presets.map((preset) => {
-                        const isSelected = !customAmount && amount === preset.value;
-                        return (
-                          <div key={preset.value} className="col-6 col-sm-4">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAmount(preset.value);
-                                setCustomAmount("");
-                                setErrorMessage("");
-                              }}
-                              className="w-100 p-2 p-sm-3 text-start h-100"
-                              style={{
-                                borderRadius: "6px",
-                                backgroundColor: isSelected ? "#eef3ec" : "#ffffff",
-                                border: isSelected
-                                  ? "2px solid #6CA121"
-                                  : "1.5px solid #dce5d9",
-                                cursor: "pointer",
-                                transition: "all 0.15s ease",
-                              }}
-                            >
-                              <span
-                                className="d-block fw-bold"
-                                style={{
-                                  color: isSelected ? "#5b891c" : "#000000",
-                                  fontSize: "1.02rem",
-                                }}
-                              >
-                                {preset.label}
-                              </span>
-                              <small
-                                className="d-block mt-1"
-                                style={{ color: "#5c685e", fontSize: "0.76rem", lineHeight: 1.3 }}
-                              >
-                                {preset.desc}
-                              </small>
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Custom Amount Input */}
-                    <div className="input-group">
-                      <span
-                        className="input-group-text fw-bold"
-                        style={{
-                          backgroundColor: "#eef3ec",
-                          border: "1.5px solid #d8e2d5",
-                          borderRight: "none",
-                          borderRadius: "6px 0 0 6px",
-                          color: "#000000",
-                        }}
+                      <select
+                        id="donate-currency"
+                        className="form-select padic-contact-input"
+                        value={currencyCode}
+                        onChange={(e) => handleCurrencyChange(e.target.value)}
                       >
-                        {activeCurrency.symbol}
-                      </span>
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="NGN">₦ NGN</option>
+                      </select>
+                    </div>
+                    <div className="col-sm-8">
+                      <label htmlFor="donate-amount" style={labelStyle}>
+                        Donation Amount ({activeCurrency.symbol})
+                      </label>
                       <input
+                        id="donate-amount"
                         type="number"
                         min={activeCurrency.min}
                         className="form-control padic-contact-input"
-                        style={{ borderRadius: "0 6px 6px 0" }}
-                        placeholder={`Or enter custom ${activeCurrency.code} amount (min ${activeCurrency.symbol}${activeCurrency.min.toLocaleString()})`}
-                        value={customAmount}
+                        value={customAmount !== "" ? customAmount : amount}
                         onChange={(e) => {
                           setCustomAmount(e.target.value);
                           setErrorMessage("");
@@ -717,308 +1051,217 @@ export default function Donate() {
                     </div>
                   </div>
 
-                  {/* Step 2: Designated Impact Area */}
-                  <div className="mb-4">
-                    <label htmlFor="donate-cause" style={labelStyle}>
-                      2. Designate Impact Area
+                  {/* Cause Selector */}
+                  <div>
+                    <label htmlFor="donate-project" style={labelStyle}>
+                      Designated Impact Project
                     </label>
                     <select
-                      id="donate-cause"
+                      id="donate-project"
                       className="form-select padic-contact-input"
-                      value={cause}
-                      onChange={(e) => setCause(e.target.value)}
+                      value={selectedCause}
+                      onChange={(e) => setSelectedCause(e.target.value)}
                     >
-                      {IMPACT_CAUSES.map((item) => (
-                        <option key={item.value} value={item.value}>
-                          {item.label}
+                      {IMPACT_BOXES.map((b) => (
+                        <option key={b.id} value={b.title}>
+                          {b.title}
                         </option>
                       ))}
+                      <option value="Where Most Needed (Frontline Rainforest Defense)">
+                        Where Most Needed (Frontline Rainforest Defense)
+                      </option>
                     </select>
                   </div>
 
-                  {/* TAB A: Direct Bank / International Wire Transfer (Live Today via EmailJS) */}
-                  {activeTab === "transfer" && (
-                    <form onSubmit={handleBankTransferConfirm} noValidate>
-                      <div className="mb-4">
-                        <label style={labelStyle}>3. Institutional Transfer Channels (0% Fees)</label>
-                        <div className="d-flex flex-column gap-2">
-                          {BANK_ACCOUNTS.map((acct) => (
-                            <div
-                              key={acct.id}
-                              className="p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2"
-                              style={{
-                                backgroundColor: "#f7faf6",
-                                border: "1.5px solid #dce5d9",
-                                borderRadius: "6px",
-                              }}
-                            >
-                              <div style={{ fontSize: "0.84rem", lineHeight: 1.5 }}>
-                                <div className="fw-bold" style={{ color: "#6CA121", fontSize: "0.78rem" }}>
-                                  {acct.badge}
-                                </div>
-                                <div className="fw-bold" style={{ color: "#000000" }}>
-                                  {acct.bank}
-                                </div>
-                                <div style={{ color: "#3a3a3a" }}>{acct.accountName}</div>
-                                <div style={{ color: "#5c685e", fontSize: "0.8rem" }}>
-                                  {acct.accountDetail}
-                                </div>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => handleCopy(acct.id, acct.copyValue)}
-                                className="btn btn-sm fw-semibold text-white flex-shrink-0"
-                                style={{
-                                  backgroundColor: copiedId === acct.id ? "#10260e" : "#6CA121",
-                                  border: "none",
-                                  borderRadius: "4px",
-                                  padding: "6px 12px",
-                                  fontSize: "0.78rem",
-                                }}
-                              >
-                                {copiedId === acct.id ? "Copied!" : acct.copyLabel}
-                              </button>
-                            </div>
-                          ))}
-                        </div>
+                  {/* Donor Name & Email */}
+                  <div className="row g-3">
+                    <div className="col-sm-6">
+                      <label htmlFor="donor-name" style={labelStyle}>
+                        Full Name <span style={{ color: "#7a867c", fontWeight: 400 }}>(optional)</span>
+                      </label>
+                      <input
+                        id="donor-name"
+                        type="text"
+                        className="form-control padic-contact-input"
+                        placeholder="Your full name"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                      />
+                    </div>
+                    <div className="col-sm-6">
+                      <label htmlFor="donor-email" style={labelStyle}>
+                        Email Address (for receipt) <span style={{ color: "#dc2626" }}>*</span>
+                      </label>
+                      <input
+                        id="donor-email"
+                        type="email"
+                        required
+                        className="form-control padic-contact-input"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Extra fields for Bank/Wire Transfer */}
+                  {paymentTab === "transfer" && (
+                    <div className="row g-3">
+                      <div className="col-sm-6">
+                        <label htmlFor="sender-bank" style={labelStyle}>
+                          Sender Bank / Wise / App{" "}
+                          <span style={{ color: "#7a867c", fontWeight: 400 }}>(optional)</span>
+                        </label>
+                        <input
+                          id="sender-bank"
+                          type="text"
+                          className="form-control padic-contact-input"
+                          placeholder="e.g. GTBank, First Bank, Wise"
+                          value={senderBank}
+                          onChange={(e) => setSenderBank(e.target.value)}
+                        />
                       </div>
-
-                      {/* Donor Receipt Details */}
-                      <div className="mb-4">
-                        <label style={labelStyle}>4. Confirm Your Transfer / Request Account Details</label>
-                        <div className="row g-3">
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control padic-contact-input"
-                              placeholder="Your Full Name (optional)"
-                              value={fullName}
-                              onChange={(e) => setFullName(e.target.value)}
-                            />
-                          </div>
-                          <div className="col-sm-6">
-                            <input
-                              type="email"
-                              required
-                              className="form-control padic-contact-input"
-                              placeholder="Email Address (for receipt) *"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                            />
-                          </div>
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control padic-contact-input"
-                              placeholder="Sender Bank / Wise / App (optional)"
-                              value={senderBank}
-                              onChange={(e) => setSenderBank(e.target.value)}
-                            />
-                          </div>
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control padic-contact-input"
-                              placeholder="Transfer Reference (if already sent)"
-                              value={transferRef}
-                              onChange={(e) => setTransferRef(e.target.value)}
-                            />
-                          </div>
-                        </div>
+                      <div className="col-sm-6">
+                        <label htmlFor="transfer-ref" style={labelStyle}>
+                          Transfer Reference{" "}
+                          <span style={{ color: "#7a867c", fontWeight: 400 }}>(optional)</span>
+                        </label>
+                        <input
+                          id="transfer-ref"
+                          type="text"
+                          className="form-control padic-contact-input"
+                          placeholder="Reference ID (if already sent)"
+                          value={transferRef}
+                          onChange={(e) => setTransferRef(e.target.value)}
+                        />
                       </div>
-
-                      {errorMessage && (
-                        <div
-                          className="alert alert-danger py-2 px-3 mb-3"
-                          role="alert"
-                          style={{ borderRadius: "6px", fontSize: "0.88rem" }}
-                        >
-                          {errorMessage}
-                        </div>
-                      )}
-
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                        <button
-                          type="submit"
-                          disabled={isProcessing}
-                          className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
-                          style={{
-                            backgroundColor: "#6CA121",
-                            border: "none",
-                            borderRadius: "6rem",
-                            padding: "0.85rem 2rem",
-                            fontFamily: "'Roboto', sans-serif",
-                            fontSize: "0.95rem",
-                            opacity: isProcessing ? 0.8 : 1,
-                          }}
-                          onMouseEnter={(e) => {
-                            if (!isProcessing) e.currentTarget.style.backgroundColor = "#5b891c";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (!isProcessing) e.currentTarget.style.backgroundColor = "#6CA121";
-                          }}
-                        >
-                          {isProcessing ? (
-                            <>
-                              <span className="spinner-border spinner-border-sm" role="status"></span>
-                              <span>Sending Confirmation...</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>
-                                Notify Secretariat ({activeCurrency.symbol}
-                                {(effectiveAmount || 0).toLocaleString()})
-                              </span>
-                              <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
-                            </>
-                          )}
-                        </button>
-
-                        <Link
-                          to="/contact"
-                          className="text-decoration-none fw-semibold"
-                          style={{ color: "#6CA121", fontSize: "0.86rem" }}
-                        >
-                          Need grant wire instructions?
-                        </Link>
-                      </div>
-                    </form>
+                    </div>
                   )}
 
-                  {/* TAB B: Online Card / Google Pay / Apple Pay (Flutterwave or Hosted Link) */}
-                  {activeTab === "online" && (
-                    <form onSubmit={handleOnlinePayment} noValidate>
-                      <div className="mb-4">
-                        <label style={labelStyle}>3. Donor Details</label>
-                        <div className="row g-3">
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control padic-contact-input"
-                              placeholder="Your Full Name (optional)"
-                              value={fullName}
-                              onChange={(e) => setFullName(e.target.value)}
-                            />
-                          </div>
-                          <div className="col-sm-6">
-                            <input
-                              type="email"
-                              required
-                              className="form-control padic-contact-input"
-                              placeholder="Email Address (for receipt) *"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      {!hasOnlineCheckout && (
-                        <div
-                          className="p-3 mb-4 d-flex flex-column gap-2"
-                          style={{
-                            backgroundColor: "#f7faf6",
-                            border: "1.5px solid #dce5d9",
-                            borderRadius: "6px",
-                            fontSize: "0.88rem",
-                            color: "#2c2c2c",
-                          }}
-                        >
-                          <div className="fw-semibold" style={{ color: "#000000" }}>
-                            Card &amp; Google Pay Gateway Ready to Activate
-                          </div>
-                          <div>
-                            Add your <strong>Flutterwave Public Key</strong> (for Google Pay, Apple
-                            Pay &amp; Cards) or a <strong>Selar checkout link</strong> in{" "}
-                            <code>.env</code> to enable instant online checkout here. In the
-                            meantime, donors can give immediately with zero fees via Direct Bank /
-                            Wire Transfer.
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveTab("transfer");
-                                setErrorMessage("");
-                              }}
-                              className="btn btn-sm fw-semibold text-white"
-                              style={{
-                                backgroundColor: "#6CA121",
-                                border: "none",
-                                borderRadius: "4px",
-                                padding: "5px 14px",
-                                fontSize: "0.82rem",
-                              }}
-                            >
-                              Switch to Direct Bank / Wire Transfer
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                      {errorMessage && (
-                        <div
-                          className="alert alert-danger py-2 px-3 mb-3"
-                          role="alert"
-                          style={{ borderRadius: "6px", fontSize: "0.88rem" }}
-                        >
-                          {errorMessage}
-                        </div>
-                      )}
-
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                        <button
-                          type="submit"
-                          disabled={isProcessing}
-                          className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
-                          style={{
-                            backgroundColor: "#6CA121",
-                            border: "none",
-                            borderRadius: "6rem",
-                            padding: "0.85rem 2.1rem",
-                            fontFamily: "'Roboto', sans-serif",
-                            fontSize: "0.95rem",
-                            opacity: isProcessing ? 0.8 : 1,
-                          }}
-                          onMouseEnter={(e) => {
-                            if (!isProcessing) e.currentTarget.style.backgroundColor = "#5b891c";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (!isProcessing) e.currentTarget.style.backgroundColor = "#6CA121";
-                          }}
-                        >
-                          {isProcessing ? (
-                            <>
-                              <span className="spinner-border spinner-border-sm" role="status"></span>
-                              <span>Opening Checkout...</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>
-                                Donate {activeCurrency.symbol}
-                                {(effectiveAmount || 0).toLocaleString()} Now
-                              </span>
-                              <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
-                            </>
-                          )}
-                        </button>
-
-                        <span
-                          className="d-inline-flex align-items-center gap-1"
-                          style={{ color: "#5c685e", fontSize: "0.82rem" }}
-                        >
-                          <iconify-icon
-                            icon="lucide:shield-check"
-                            style={{ color: "#6CA121", fontSize: "1rem" }}
-                          ></iconify-icon>
-                          <span>Google Pay &bull; Apple Pay &bull; Card &bull; Transfer</span>
-                        </span>
-                      </div>
-                    </form>
+                  {paymentTab === "online" && !hasOnlineCheckout && (
+                    <div
+                      className="p-3"
+                      style={{
+                        backgroundColor: "#f7faf6",
+                        border: "1px solid #dce5d9",
+                        borderRadius: "6px",
+                        fontSize: "0.86rem",
+                        color: "#2c2c2c",
+                      }}
+                    >
+                      Online Card &amp; Google Pay checkout will activate automatically as soon as a{" "}
+                      <strong>Flutterwave Public Key</strong> or <strong>Selar link</strong> is
+                      added to <code>.env</code>. You can donate right away with 0% fees using the{" "}
+                      <strong>Direct Bank / Wire Transfer</strong> tab.
+                    </div>
                   )}
-                </>
-              )}
-            </div>
+
+                  {errorMessage && (
+                    <div
+                      className="alert alert-danger py-2 px-3 mb-0"
+                      role="alert"
+                      style={{ borderRadius: "6px", fontSize: "0.88rem" }}
+                    >
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  <div className="pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <button
+                      type="submit"
+                      disabled={isProcessing}
+                      className="btn fw-semibold text-white d-inline-flex align-items-center gap-2"
+                      style={{
+                        backgroundColor: gbGreen,
+                        border: "none",
+                        borderRadius: "6rem",
+                        padding: "0.85rem 2.1rem",
+                        fontFamily: fontStack,
+                        fontSize: "0.96rem",
+                        opacity: isProcessing ? 0.8 : 1,
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!isProcessing) e.currentTarget.style.backgroundColor = gbGreenHover;
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isProcessing) e.currentTarget.style.backgroundColor = gbGreen;
+                      }}
+                    >
+                      {isProcessing ? (
+                        <>
+                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <span>Processing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>
+                            {paymentTab === "online"
+                              ? `Donate ${activeCurrency.symbol}${(effectiveAmount || 0).toLocaleString()} Now`
+                              : `Notify Secretariat (${activeCurrency.symbol}${(effectiveAmount || 0).toLocaleString()})`}
+                          </span>
+                          <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+                        </>
+                      )}
+                    </button>
+
+                    <span style={{ color: "#5c685e", fontSize: "0.84rem" }}>
+                      Official receipt desk: <strong>{RECIPIENT_EMAIL}</strong>
+                    </span>
+                  </div>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. GREEN BOOTS SECTION 4 (.donors-launch): Thanks to Our Supporters
+         ===================================================================== */}
+      <section
+        className="py-5 mb-4"
+        style={{ backgroundColor: "#ffffff" }}
+      >
+        <div className="container" style={{ maxWidth: "960px" }}>
+          <div
+            className="p-4 p-md-5 text-center"
+            style={{
+              backgroundColor: gbSage,
+              borderRadius: "8px",
+            }}
+          >
+            <p
+              className="mx-auto mb-3"
+              style={{
+                fontFamily: fontStack,
+                color: "#1a1a1a",
+                fontSize: "clamp(1.1rem, 1.8vw, 1.32rem)",
+                lineHeight: 1.65,
+                maxWidth: "740px",
+              }}
+            >
+              Thanks to the support of numerous people, indigenous communities, and conservation
+              institutions, we have been able to achieve lasting protection for Cross River’s
+              rainforests.
+            </p>
+            <Link
+              to="/partners"
+              className="btn fw-semibold text-white d-inline-flex align-items-center gap-2 text-decoration-none"
+              style={{
+                backgroundColor: gbGreen,
+                border: "none",
+                borderRadius: "6rem",
+                padding: "0.8rem 2rem",
+                fontFamily: fontStack,
+                fontSize: "0.96rem",
+                transition: "background-color 0.2s ease",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = gbGreenHover)}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = gbGreen)}
+            >
+              <span>Click here for our sponsors and supporters</span>
+              <iconify-icon icon="lucide:arrow-right" className="fs-6"></iconify-icon>
+            </Link>
           </div>
         </div>
       </section>

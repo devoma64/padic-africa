@@ -95,14 +95,15 @@ export default function TrustVerificationRibbon() {
             </div>
 
             {/* Right Photographic Image */}
-            <div className="col-12 col-lg-6 position-relative" style={{ minHeight: "360px" }}>
+            <div className="col-12 col-lg-6 position-relative" style={{ minHeight: "360px", maxHeight: "480px", overflow: "hidden" }}>
               <img
-                src="/assets/images/wildlife/african-forest-elephant.jpg"
-                alt="Endangered African Forest Elephant protected by PADIC-Africa"
+                src="/assets/images/team/eco-guard-waterfall-patrol.jpg"
+                alt="PADIC-Africa Community Eco-Guard patrolling a Cross River rainforest waterfall"
                 className="w-100 h-100 object-fit-cover"
                 style={{
                   minHeight: "360px",
-                  filter: "brightness(0.95)",
+                  objectPosition: "center 48%",
+                  filter: "brightness(1.04) contrast(1.03)",
                 }}
               />
             </div>
@@ -129,11 +130,12 @@ export default function TrustVerificationRibbon() {
               {/* Card Photo */}
               <div style={{ height: "240px", overflow: "hidden" }}>
                 <img
-                  src="/assets/images/portfolio/forest-management-patrol.jpg"
+                  src="/assets/images/backgrounds/subhero-eco-guards-stream.jpg"
                   alt="Community Forest Conservation Assembly"
                   className="w-100 h-100 object-fit-cover"
                   style={{
-                    filter: "brightness(0.95)",
+                    objectPosition: "center 40%",
+                    filter: "brightness(0.98)",
                     transition: "transform 0.4s ease",
                   }}
                 />

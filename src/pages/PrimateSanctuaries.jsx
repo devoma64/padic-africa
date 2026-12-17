@@ -62,7 +62,6 @@ export default function PrimateSanctuaries() {
         subtitle="Protecting Africa’s rarest primates—Cross River gorillas, drill monkeys, and Nigeria-Cameroon chimpanzees—through grassroots sanctuaries."
         ctaLabel="Support primate protection"
         ctaTo="/donate"
-        bgImage="/assets/images/wildlife/cross-river-gorilla.jpg"
       />
 
       {/* Narrative + Sanctuary Metrics */}

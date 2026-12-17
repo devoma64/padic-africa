@@ -31,7 +31,6 @@ export default function Projects() {
       <BannerInner
         title="Conservation & Livelihood Programs"
         subtitle="Field-verified initiatives linking primary rainforest protection, primate sanctuaries, and dignified rural enterprise across Cross River State."
-        bgImage="/assets/images/nursery/community-nursery-tending.jpg"
       />
 
       <section className="py-5" style={{ paddingTop: "3.5rem" }}>

@@ -13,7 +13,6 @@ export default function Team() {
       <BannerInner
         title="Our Team & Indigenous Forest Guardians"
         subtitle="Seasoned environmental leaders, scientific advisors, and community-elected Eco-Guards protecting Cross River’s primary rainforests."
-        bgImage="/assets/images/team/padic-eco-guards-elephant-monument.jpg"
       />
 
       <section className="py-5" style={{ paddingTop: "4rem" }}>

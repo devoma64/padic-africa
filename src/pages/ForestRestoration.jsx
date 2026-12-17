@@ -64,7 +64,6 @@ export default function ForestRestoration() {
         subtitle="Cultivating 25,000+ native hardwood seedlings through community-managed shaded nurseries to reconnect fragmented rainforest corridors."
         ctaLabel="Sponsor native seedlings"
         ctaTo="/donate"
-        bgImage="/assets/images/portfolio/forest-restoration-canopy.jpg"
       />
 
       {/* Narrative + Milestones */}

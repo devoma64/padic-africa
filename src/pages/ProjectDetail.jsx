@@ -18,7 +18,6 @@ export default function ProjectDetail() {
       <BannerInner
         title={project.title}
         subtitle={`${project.funder} • ${project.location}`}
-        bgImage={project.image}
       />
 
       <section className="py-5" style={{ paddingTop: "3.5rem" }}>

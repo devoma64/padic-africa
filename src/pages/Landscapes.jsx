@@ -15,7 +15,6 @@ export default function Landscapes() {
       <BannerInner
         titleTop="PROTECTED RAINFOREST"
         titleAccent="LANDSCAPES"
-        bgImage="/assets/images/landscapes/afi-mountain-forest.jpg"
       />
 
       {/* =====================================================================
